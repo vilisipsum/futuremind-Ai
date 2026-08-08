@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { BentoGridSection } from "@/components/BentoGridSection";
 import { CurriculumSection } from "@/components/CurriculumSection";
+import { StudentGallerySection } from "@/components/StudentGallerySection";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ComparisonMatrix } from "@/components/ComparisonMatrix";
 import { ParentExperience } from "@/components/ParentExperience";
@@ -39,6 +40,9 @@ export default function Home() {
 
       {/* 4-Level 3D Curriculum Explorer */}
       <CurriculumSection />
+
+      {/* Real Student Showcase Gallery & Upload Feature */}
+      <StudentGallerySection />
 
       {/* Flagship 6-Month Real Project Roadmap */}
       <ProjectShowcase />

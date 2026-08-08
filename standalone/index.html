@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FutureMinds AI | Agra — AI, Coding & Technology for Kids</title>
+<meta name="description" content="Personalized AI, Coding & Digital Technology education for children aged 8–17 in Agra."/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{background:"#030712"}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+html{scroll-behavior:smooth}
+body{background:#030712;color:#f8fafc;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.gradient-text{background:linear-gradient(135deg,#a5b4fc,#22d3ee,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glow-text{text-shadow:0 0 40px rgba(99,102,241,.35),0 0 80px rgba(34,211,238,.2)}
+.hero-gradient{background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(99,102,241,.25),transparent),radial-gradient(ellipse 60% 40% at 80% 50%,rgba(34,211,238,.08),transparent),#030712}
+.section-gradient{background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(99,102,241,.08),transparent)}
+.glow-border{box-shadow:0 0 0 1px rgba(99,102,241,.3),0 0 40px -10px rgba(99,102,241,.35)}
+.nav-scrolled{background:rgba(3,7,18,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body class="antialiased">
+<header id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+<div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+<a href="#" class="flex items-center gap-2">
+<div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-lg shadow-indigo-500/30 text-white text-lg">✦</div>
+<span class="text-lg font-semibold">FutureMinds <span class="text-indigo-400">AI</span></span>
+</a>
+<nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+<a href="#programs" class="hover:text-white transition">Programs</a>
+<a href="#projects" class="hover:text-white transition">Projects</a>
+<a href="#how" class="hover:text-white transition">How it works</a>
+<a href="#pricing" class="hover:text-white transition">Pricing</a>
+</nav>
+<a href="#book" class="rounded-full bg-indigo-500 hover:bg-indigo-400 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-indigo-500/25 transition">Free Discovery Class</a>
+</div>
+</header>
+
+<section class="relative hero-gradient min-h-screen flex items-center overflow-hidden pt-24">
+<div class="absolute inset-0 opacity-[0.04]" style="background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:60px 60px"></div>
+<div id="hero" class="relative z-10 mx-auto max-w-6xl px-5 py-20 text-center opacity-0 translate-y-8 transition-all duration-1000">
+<div class="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-sm text-indigo-300">📍 Now in Agra · Personalized Home Classes</div>
+<h1 class="mx-auto max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+Don't just teach your child to <span class="gradient-text glow-text">use</span> technology.<br/>
+Teach them to <span class="gradient-text glow-text">create</span> with it.
+</h1>
+<p class="mx-auto mt-6 max-w-2xl text-lg text-slate-400 sm:text-xl">Personalized AI, Coding & Digital Technology education for ages 8–17. Project-based. Home-based. Future-ready.</p>
+<div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+<a href="#book" class="rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-indigo-500/30 hover:scale-[1.03] transition">Book Free 60-min Discovery Class →</a>
+<a href="#programs" class="rounded-full border border-white/10 bg-white/5 px-8 py-4 text-base font-medium text-slate-200 hover:bg-white/10 transition">See Programs</a>
+</div>
+<div class="mt-16 flex flex-wrap justify-center gap-8 text-sm text-slate-500">
+<span>Ages 8–17</span><span>Home / Small groups</span><span>Project showcase</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#030712] to-transparent"></div>
+</section>
+
+<section class="py-24 section-gradient">
+<div class="mx-auto max-w-6xl px-5">
+<div class="text-center mb-16 reveal">
+<p class="text-indigo-400 font-medium text-sm tracking-widest uppercase mb-3">Why FutureMinds</p>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">AI is the assistant.<br/><span class="gradient-text">Not the student.</span></h2>
+<p class="mt-5 max-w-2xl mx-auto text-slate-400 text-lg">Think → Ask → Verify → Improve → Create. Responsible AI literacy and real projects.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-7 glow-border reveal"><div class="text-2xl mb-4">🧠</div><h3 class="text-xl font-semibold mb-3">Create, don't just consume</h3><p class="text-slate-400">Every month ends with a real project parents can see.</p></div>
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-7 glow-border reveal"><div class="text-2xl mb-4">🛡️</div><h3 class="text-xl font-semibold mb-3">Responsible AI use</h3><p class="text-slate-400">Never "make my homework." Use AI to understand and improve.</p></div>
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-7 glow-border reveal"><div class="text-2xl mb-4">🚀</div><h3 class="text-xl font-semibold mb-3">Future readiness</h3><p class="text-slate-400">From Scratch to Python to portfolios — skills that compound.</p></div>
+</div>
+</div>
+</section>
+
+<section id="programs" class="py-24">
+<div class="mx-auto max-w-6xl px-5">
+<div class="text-center mb-16 reveal">
+<p class="text-indigo-400 font-medium text-sm tracking-widest uppercase mb-3">Age-based curriculum</p>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">Four levels. One journey.</h2>
+</div>
+<div class="grid sm:grid-cols-2 gap-6">
+<div class="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900/40 p-7 reveal"><div class="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-emerald-400 to-teal-500"></div><span class="text-xs font-semibold uppercase text-emerald-400">Level 1</span><h3 class="mt-1 text-2xl font-bold">Digital Explorers</h3><p class="text-slate-400 text-sm mt-1 mb-4">8–10 years</p><ul class="space-y-2 text-sm text-slate-300"><li>✓ Computer & internet basics</li><li>✓ Online safety & what is AI?</li><li>✓ Prompting, AI stories & images</li><li>✓ Scratch, games & creative projects</li></ul></div>
+<div class="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900/40 p-7 reveal"><div class="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-sky-400 to-blue-500"></div><span class="text-xs font-semibold uppercase text-sky-400">Level 2</span><h3 class="mt-1 text-2xl font-bold">AI Creators</h3><p class="text-slate-400 text-sm mt-1 mb-4">11–13 years</p><ul class="space-y-2 text-sm text-slate-300"><li>✓ Advanced prompting & AI research</li><li>✓ HTML/CSS, JS, intro Python</li><li>✓ AI-assisted coding & websites</li><li>✓ Cyber safety & fact-checking</li></ul></div>
+<div class="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900/40 p-7 reveal"><div class="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-violet-400 to-purple-500"></div><span class="text-xs font-semibold uppercase text-violet-400">Level 3</span><h3 class="mt-1 text-2xl font-bold">Young AI Builders</h3><p class="text-slate-400 text-sm mt-1 mb-4">14–16 years</p><ul class="space-y-2 text-sm text-slate-300"><li>✓ Python & AI-assisted programming</li><li>✓ APIs, automation & chatbots</li><li>✓ Data & basic ML concepts</li><li>✓ Git/GitHub & portfolio</li></ul></div>
+<div class="relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900/40 p-7 reveal"><div class="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-amber-400 to-orange-500"></div><span class="text-xs font-semibold uppercase text-amber-400">Level 4</span><h3 class="mt-1 text-2xl font-bold">Future Innovators</h3><p class="text-slate-400 text-sm mt-1 mb-4">16–18 years</p><ul class="space-y-2 text-sm text-slate-300"><li>✓ AI development & web apps</li><li>✓ AI agents & SaaS concepts</li><li>✓ Entrepreneurship & freelancing</li><li>✓ Building real products</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="projects" class="py-24 section-gradient">
+<div class="mx-auto max-w-6xl px-5">
+<div class="text-center mb-16 reveal">
+<p class="text-indigo-400 font-medium text-sm tracking-widest uppercase mb-3">Flagship program</p>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">AI Future Kids — Foundation</h2>
+<p class="mt-4 text-slate-400 text-lg">6 months · 2 classes/week · ~48 sessions</p>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-6 reveal"><p class="text-xs text-indigo-400 font-medium mb-1">Month 1</p><h3 class="font-semibold text-lg">My First AI Assistant</h3></div>
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-6 reveal"><p class="text-xs text-indigo-400 font-medium mb-1">Month 2</p><h3 class="font-semibold text-lg">Create Your Own AI Comic</h3></div>
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-6 reveal"><p class="text-xs text-indigo-400 font-medium mb-1">Month 3</p><h3 class="font-semibold text-lg">Build a Game</h3></div>
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-6 reveal"><p class="text-xs text-indigo-400 font-medium mb-1">Month 4</p><h3 class="font-semibold text-lg">Create Your Own Website</h3></div>
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-6 reveal"><p class="text-xs text-indigo-400 font-medium mb-1">Month 5</p><h3 class="font-semibold text-lg">Build an AI Chatbot</h3></div>
+<div class="rounded-2xl border border-white/5 bg-slate-900/50 p-6 reveal"><p class="text-xs text-indigo-400 font-medium mb-1">Month 6</p><h3 class="font-semibold text-lg">Build Your First AI App</h3></div>
+</div>
+<p class="mt-12 text-center text-slate-400 reveal">Ends with a <span class="text-white font-medium">Student Project Showcase</span> — far stronger than a certificate.</p>
+</div>
+</section>
+
+<section id="how" class="py-24">
+<div class="mx-auto max-w-6xl px-5">
+<div class="text-center mb-16 reveal"><p class="text-indigo-400 font-medium text-sm tracking-widest uppercase mb-3">Simple process</p><h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">How it works</h2></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="relative rounded-2xl border border-white/5 bg-slate-900/30 p-6 reveal"><span class="text-4xl font-bold text-indigo-500/20 absolute top-4 right-5">01</span><h3 class="text-lg font-semibold mb-2">Free Discovery Class</h3><p class="text-slate-400 text-sm">60-min session. Child learns what AI is and builds a mini project.</p></div>
+<div class="relative rounded-2xl border border-white/5 bg-slate-900/30 p-6 reveal"><span class="text-4xl font-bold text-indigo-500/20 absolute top-4 right-5">02</span><h3 class="text-lg font-semibold mb-2">Skill Assessment</h3><p class="text-slate-400 text-sm">Understand the child's level and interests.</p></div>
+<div class="relative rounded-2xl border border-white/5 bg-slate-900/30 p-6 reveal"><span class="text-4xl font-bold text-indigo-500/20 absolute top-4 right-5">03</span><h3 class="text-lg font-semibold mb-2">Personalized Roadmap</h3><p class="text-slate-400 text-sm">Custom path based on age and goals.</p></div>
+<div class="relative rounded-2xl border border-white/5 bg-slate-900/30 p-6 reveal"><span class="text-4xl font-bold text-indigo-500/20 absolute top-4 right-5">04</span><h3 class="text-lg font-semibold mb-2">Weekly Classes</h3><p class="text-slate-400 text-sm">2 classes/week, project-focused at home.</p></div>
+<div class="relative rounded-2xl border border-white/5 bg-slate-900/30 p-6 reveal"><span class="text-4xl font-bold text-indigo-500/20 absolute top-4 right-5">05</span><h3 class="text-lg font-semibold mb-2">Monthly Progress Report</h3><p class="text-slate-400 text-sm">Skill ratings + teacher comments for parents.</p></div>
+<div class="relative rounded-2xl border border-white/5 bg-slate-900/30 p-6 reveal"><span class="text-4xl font-bold text-indigo-500/20 absolute top-4 right-5">06</span><h3 class="text-lg font-semibold mb-2">Student Portfolio</h3><p class="text-slate-400 text-sm">Real projects the child can show the world.</p></div>
+</div>
+</div>
+</section>
+
+<section id="pricing" class="py-24 section-gradient">
+<div class="mx-auto max-w-6xl px-5">
+<div class="text-center mb-16 reveal"><p class="text-indigo-400 font-medium text-sm tracking-widest uppercase mb-3">Transparent pricing</p><h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">Invest in creation, not just tuition</h2></div>
+<div class="grid md:grid-cols-3 gap-6 items-stretch">
+<div class="rounded-2xl border border-white/5 bg-slate-900/40 p-8 flex flex-col reveal"><h3 class="text-lg font-semibold">1-to-1 Home Program</h3><div class="mt-4 mb-6"><span class="text-4xl font-bold">₹3,499</span><span class="text-slate-400 text-sm">/month</span></div><ul class="space-y-3 mb-8 flex-1 text-sm text-slate-300"><li>✓ 2 classes/week (60–75 min)</li><li>✓ AI + Coding + Digital skills</li><li>✓ Monthly projects & report</li><li>✓ Home classes in Agra</li></ul><a href="#book" class="block text-center rounded-full py-3 font-medium border border-white/10 hover:bg-white/5 transition">Book Discovery Class</a></div>
+<div class="relative rounded-2xl border border-indigo-500/50 bg-indigo-500/10 p-8 flex flex-col shadow-xl shadow-indigo-500/10 scale-[1.02] reveal"><span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-indigo-500 px-3 py-1 text-xs font-semibold">Most popular</span><h3 class="text-lg font-semibold">Premium</h3><div class="mt-4 mb-6"><span class="text-4xl font-bold">₹4,999</span><span class="text-slate-400 text-sm">/month</span></div><ul class="space-y-3 mb-8 flex-1 text-sm text-slate-300"><li>✓ Everything in 1-to-1</li><li>✓ 75–90 min sessions</li><li>✓ Personalized roadmap & portfolio</li><li>✓ Parent consultation</li></ul><a href="#book" class="block text-center rounded-full py-3 font-medium bg-indigo-500 hover:bg-indigo-400 text-white transition">Book Discovery Class</a></div>
+<div class="rounded-2xl border border-white/5 bg-slate-900/40 p-8 flex flex-col reveal"><h3 class="text-lg font-semibold">Small Group</h3><div class="mt-4 mb-6"><span class="text-4xl font-bold">₹1,999</span><span class="text-slate-400 text-sm">/student/month</span></div><ul class="space-y-3 mb-8 flex-1 text-sm text-slate-300"><li>✓ 3–5 children nearby</li><li>✓ Project-based learning</li><li>✓ Peer collaboration</li><li>✓ Progress reports</li></ul><a href="#book" class="block text-center rounded-full py-3 font-medium border border-white/10 hover:bg-white/5 transition">Book Discovery Class</a></div>
+</div>
+</div>
+</section>
+
+<section id="book" class="py-24">
+<div class="mx-auto max-w-3xl px-5 text-center">
+<div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-sm text-indigo-300 mb-6 reveal">✦ Limited founding-student places</div>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 reveal">Free 60-minute AI Discovery Class</h2>
+<p class="text-slate-400 text-lg mb-10 max-w-xl mx-auto reveal">Your child explores AI and builds a mini project. Then we talk with parents.</p>
+<div class="rounded-2xl border border-white/10 bg-slate-900/60 p-8 text-left glow-border reveal">
+<form id="f" class="space-y-5">
+<div class="grid sm:grid-cols-2 gap-5">
+<div><label class="block text-sm text-slate-400 mb-1.5">Parent name</label><input required type="text" placeholder="Your name" class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/50"/></div>
+<div><label class="block text-sm text-slate-400 mb-1.5">WhatsApp / Phone</label><input required type="tel" placeholder="+91 …" class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/50"/></div>
+</div>
+<div class="grid sm:grid-cols-2 gap-5">
+<div><label class="block text-sm text-slate-400 mb-1.5">Child's name</label><input required type="text" placeholder="Child's name" class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/50"/></div>
+<div><label class="block text-sm text-slate-400 mb-1.5">Child's age</label><select required class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3 text-white focus:outline-none focus:border-indigo-500/50"><option value="">Select age</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option></select></div>
+</div>
+<div><label class="block text-sm text-slate-400 mb-1.5">Area in Agra (optional)</label><input type="text" placeholder="e.g. Civil Lines, Tajganj…" class="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/50"/></div>
+<button type="submit" class="w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 py-4 font-semibold text-white shadow-lg shadow-indigo-500/30 hover:scale-[1.01] transition">Request Free Discovery Class</button>
+</form>
+<p class="mt-4 text-center text-xs text-slate-500">We'll reply on WhatsApp. No obligation.</p>
+</div>
+</div>
+</section>
+
+<footer class="border-t border-white/5 py-12">
+<div class="mx-auto max-w-6xl px-5 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-2"><div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 text-white text-sm">✦</div><span class="font-semibold">FutureMinds <span class="text-indigo-400">AI</span></span></div>
+<p class="text-sm text-slate-500">Personalized AI & Technology education for children in Agra.</p>
+<div class="text-sm text-slate-400">Agra</div>
+</div>
+<p class="mt-8 text-center text-xs text-slate-600">© 2026 FutureMinds AI. Built for the next generation of creators.</p>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('nav-scrolled',window.scrollY>40)});
+requestAnimationFrame(()=>{const h=document.getElementById('hero');h.classList.remove('opacity-0','translate-y-8');h.classList.add('opacity-100','translate-y-0')});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();alert("Thank you! We'll contact you on WhatsApp to schedule the free Discovery Class.")});
+</script>
+</body>
+</html>

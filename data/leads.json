@@ -1,0 +1,16 @@
+[
+  {
+    "bookingId": "FM-MSKW6AL5",
+    "timestamp": "Sunday, 9 August 2026 at 3:04:40 am",
+    "recipient": "asifahmed959@gmail.com",
+    "parentName": "Test Parent",
+    "phone": "+919876543210",
+    "childName": "Test Child",
+    "childAge": "12",
+    "locality": "Civil Lines",
+    "timing": "Weekend Morning (10 AM - 1 PM)",
+    "selectedInterests": [
+      "AI & Machine Learning"
+    ]
+  }
+]

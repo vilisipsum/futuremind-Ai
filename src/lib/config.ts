@@ -1,9 +1,11 @@
-// Central configuration for FutureMinds AI contact details and email notifications
+// Central configuration for FutureMinds AI contact details and security
 
 export const SITE_CONFIG = {
   name: "FutureMinds AI",
   city: "Agra",
   adminEmail: "asifahmed959@gmail.com",
+  // Secret passcode to unlock Instructor Project Upload modal
+  instructorPasscode: "futureminds7017",
   // WhatsApp concierge number
   whatsappNumber: "917017813285", 
   displayPhone: "+91 70178 13285",

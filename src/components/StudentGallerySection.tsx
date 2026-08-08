@@ -14,6 +14,10 @@ import {
   CheckCircle2,
   Code2,
   FolderGit2,
+  Lock,
+  Unlock,
+  KeyRound,
+  ShieldAlert,
 } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { SITE_CONFIG } from "@/lib/config";
@@ -136,7 +140,13 @@ const categories = [
 export function StudentGallerySection() {
   const [projects, setProjects] = useState<ProjectItem[]>(initialSeedProjects);
   const [selectedCategory, setSelectedCategory] = useState("All Projects");
-  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Authentication & Modal States
+  const [isInstructorAuth, setIsInstructorAuth] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+  const [passcodeAttempt, setPasscodeAttempt] = useState("");
+  const [authError, setAuthError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
 
@@ -155,8 +165,18 @@ export function StudentGallerySection() {
     metrics: "Tested live on student domain",
   });
 
-  // Fetch live projects from API
+  // Check existing session authorization
   useEffect(() => {
+    try {
+      const savedAuth = sessionStorage.getItem("futureminds_instructor_auth");
+      if (savedAuth === "true") {
+        setIsInstructorAuth(true);
+      }
+    } catch {
+      // Safe fallback
+    }
+
+    // Fetch live projects from API
     fetch("/api/projects")
       .then((res) => res.json())
       .then((data) => {
@@ -165,9 +185,44 @@ export function StudentGallerySection() {
         }
       })
       .catch(() => {
-        // Safe fallback to initial seed
+        // Fallback to seed
       });
   }, []);
+
+  const handleAuthSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passcodeAttempt === SITE_CONFIG.instructorPasscode) {
+      setIsInstructorAuth(true);
+      setIsAuthModalOpen(false);
+      setPasscodeAttempt("");
+      setAuthError("");
+      try {
+        sessionStorage.setItem("futureminds_instructor_auth", "true");
+      } catch {
+        // Safe fallback
+      }
+      setIsUploadModalOpen(true);
+    } else {
+      setAuthError("Incorrect passcode. Only authorized instructors may upload.");
+    }
+  };
+
+  const handleLogout = () => {
+    setIsInstructorAuth(false);
+    try {
+      sessionStorage.removeItem("futureminds_instructor_auth");
+    } catch {
+      // Safe fallback
+    }
+  };
+
+  const handleOpenUpload = () => {
+    if (isInstructorAuth) {
+      setIsUploadModalOpen(true);
+    } else {
+      setIsAuthModalOpen(true);
+    }
+  };
 
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -179,6 +234,7 @@ export function StudentGallerySection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...newProject,
+          passcode: SITE_CONFIG.instructorPasscode,
           techStack: newProject.techStack.split(",").map((s) => s.trim()).filter(Boolean),
         }),
       });
@@ -188,7 +244,7 @@ export function StudentGallerySection() {
         setProjects((prev) => [resData.project, ...prev]);
         setShowSuccessToast(true);
         setTimeout(() => setShowSuccessToast(false), 4000);
-        setIsModalOpen(false);
+        setIsUploadModalOpen(false);
         // Reset form
         setNewProject({
           title: "",
@@ -203,6 +259,8 @@ export function StudentGallerySection() {
           githubUrl: "",
           metrics: "Tested live on student domain",
         });
+      } else {
+        alert(resData.error || "Upload failed.");
       }
     } catch (err) {
       console.error("Upload error:", err);
@@ -223,7 +281,7 @@ export function StudentGallerySection() {
       <div className="absolute bottom-10 left-10 w-[500px] h-[400px] bg-cyan-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="mx-auto max-w-6xl px-5">
-        {/* Header with Upload CTA */}
+        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold tracking-wider uppercase mb-4">
@@ -239,15 +297,34 @@ export function StudentGallerySection() {
             </p>
           </div>
 
-          {/* Upload Button */}
+          {/* Discreet Instructor Gate */}
           <div className="shrink-0 flex items-center gap-3">
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 font-bold text-white text-sm shadow-xl shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02] transition cursor-pointer"
-            >
-              <Plus className="h-4 w-4" />
-              Upload Student Project
-            </button>
+            {isInstructorAuth ? (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handleOpenUpload}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 font-bold text-white text-xs shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" />
+                  Upload Project (Active)
+                </button>
+                <button
+                  onClick={handleLogout}
+                  className="p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition text-xs"
+                  title="Lock Instructor Mode"
+                >
+                  <Unlock className="h-4 w-4 text-emerald-400" />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={handleOpenUpload}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] text-slate-400 hover:text-slate-200 text-xs font-medium transition cursor-pointer group"
+              >
+                <Lock className="h-3.5 w-3.5 text-slate-500 group-hover:text-cyan-400 transition" />
+                <span>Instructor Portal</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -395,16 +472,99 @@ export function StudentGallerySection() {
         </motion.div>
       </div>
 
-      {/* Upload Project Modal Drawer */}
+      {/* 1. Instructor Passcode Authentication Modal */}
       <AnimatePresence>
-        {isModalOpen && (
+        {isAuthModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsAuthModalOpen(false)}
+              className="fixed inset-0 bg-black/80 backdrop-blur-md"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              className="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#080d20] p-7 shadow-2xl z-10 space-y-5"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-xl bg-indigo-500/20 text-cyan-400 border border-indigo-500/30">
+                    <KeyRound className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white">Instructor Authentication</h3>
+                    <p className="text-xs text-slate-400">Restricted to FutureMinds staff</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setIsAuthModalOpen(false)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-white transition"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <form onSubmit={handleAuthSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-2">
+                    Enter Instructor Passcode
+                  </label>
+                  <input
+                    required
+                    type="password"
+                    autoFocus
+                    placeholder="••••••••••••"
+                    value={passcodeAttempt}
+                    onChange={(e) => {
+                      setPasscodeAttempt(e.target.value);
+                      setAuthError("");
+                    }}
+                    className="w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+                  />
+                </div>
+
+                {authError && (
+                  <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+                    <ShieldAlert className="h-4 w-4 shrink-0" />
+                    <span>{authError}</span>
+                  </div>
+                )}
+
+                <div className="pt-2 flex items-center justify-end gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setIsAuthModalOpen(false)}
+                    className="px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 text-xs transition"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 font-bold text-white text-xs shadow-md shadow-indigo-500/30 transition hover:scale-[1.02]"
+                  >
+                    Unlock Terminal
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* 2. Upload Project Modal Drawer (Instructor Only) */}
+      <AnimatePresence>
+        {isUploadModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setIsModalOpen(false)}
+              onClick={() => setIsUploadModalOpen(false)}
               className="fixed inset-0 bg-black/80 backdrop-blur-md"
             />
 
@@ -419,16 +579,16 @@ export function StudentGallerySection() {
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-cyan-400 border border-indigo-500/30">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                     <FolderGit2 className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-white">Upload Student Project</h3>
-                    <p className="text-xs text-slate-400">Add a newly shipped project to the public showcase</p>
+                    <p className="text-xs text-slate-400">Authenticated as FutureMinds AI Mentor</p>
                   </div>
                 </div>
                 <button
-                  onClick={() => setIsModalOpen(false)}
+                  onClick={() => setIsUploadModalOpen(false)}
                   className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
                 >
                   <X className="h-5 w-5" />
@@ -596,7 +756,7 @@ export function StudentGallerySection() {
                 <div className="pt-3 flex items-center justify-end gap-3">
                   <button
                     type="button"
-                    onClick={() => setIsModalOpen(false)}
+                    onClick={() => setIsUploadModalOpen(false)}
                     className="px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium transition cursor-pointer"
                   >
                     Cancel
@@ -604,7 +764,7 @@ export function StudentGallerySection() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 font-bold text-white text-xs shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 font-bold text-white text-xs shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition flex items-center gap-2 cursor-pointer disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <>
@@ -614,7 +774,7 @@ export function StudentGallerySection() {
                     ) : (
                       <>
                         <Plus className="h-4 w-4" />
-                        Publish Project to Live Showcase
+                        Publish Project to Showcase
                       </>
                     )}
                   </button>

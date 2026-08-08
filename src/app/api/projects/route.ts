@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { SITE_CONFIG } from "@/lib/config";
 import fs from "fs";
 import path from "path";
 
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const {
+      passcode,
       title,
       studentName,
       studentAge,
@@ -41,6 +43,15 @@ export async function POST(request: Request) {
       githubUrl,
       metrics,
     } = body;
+
+    // Security Gate: Verify Instructor Passcode
+    const validPasscode = process.env.INSTRUCTOR_PASSCODE || SITE_CONFIG.instructorPasscode;
+    if (passcode !== validPasscode) {
+      return NextResponse.json(
+        { error: "Unauthorized: Invalid instructor passcode." },
+        { status: 401 }
+      );
+    }
 
     if (!title || !studentName || !description) {
       return NextResponse.json(

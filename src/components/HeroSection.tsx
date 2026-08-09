@@ -1,171 +1,181 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import {
   Sparkles,
-  MapPin,
   ArrowRight,
-  Users,
   ShieldCheck,
-  Award,
-  Layers,
+  CheckCircle2,
+  Clock,
+  UserCheck,
+  Flame,
 } from "lucide-react";
 import { HeroConsole } from "./HeroConsole";
+import { SpotlightCard } from "./ui/SpotlightCard";
+import { SITE_CONFIG } from "@/lib/config";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 export function HeroSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      // Smooth GSAP entrance sequence optimized for mobile & desktop
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-      tl.from(badgeRef.current, {
-        y: -15,
-        opacity: 0,
-        duration: 0.7,
-      })
-        .from(
-          headlineRef.current,
-          {
-            y: 25,
-            opacity: 0,
-            duration: 0.8,
-          },
-          "-=0.4"
-        )
-        .from(
-          ".hero-subtitle",
-          {
-            y: 15,
-            opacity: 0,
-            duration: 0.6,
-          },
-          "-=0.5"
-        )
-        .from(
-          ctaRef.current,
-          {
-            y: 15,
-            opacity: 0,
-            scale: 0.96,
-            duration: 0.7,
-          },
-          "-=0.4"
-        )
-        .from(
-          ".hero-trust-badge",
-          {
-            opacity: 0,
-            y: 10,
-            stagger: 0.1,
-            duration: 0.5,
-          },
-          "-=0.3"
-        );
-
-      // Ambient GSAP pulse on background glow
-      gsap.to(".aurora-glow-orb", {
-        scale: 1.15,
-        opacity: 0.75,
-        duration: 4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
+      gsap.fromTo(
+        ".hero-animate",
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.12,
+          duration: 0.8,
+          ease: "power2.out",
+        }
+      );
     },
-    { scope: containerRef }
+    { scope: heroRef }
   );
 
   return (
-    <section
-      ref={containerRef}
-      className="relative min-h-[90vh] flex flex-col justify-center items-center pt-24 sm:pt-32 pb-12 sm:pb-20 overflow-hidden aurora-bg"
-    >
-      {/* Cyber Grid Texture Overlay */}
-      <div className="absolute inset-0 cyber-grid opacity-25 pointer-events-none" />
+    <section ref={heroRef} className="relative pt-24 sm:pt-32 pb-16 sm:pb-24 overflow-hidden bg-[#02040a]">
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[800px] h-[350px] sm:h-[600px] bg-gradient-to-tr from-indigo-600/20 via-cyan-500/20 to-purple-600/20 rounded-full blur-[120px] sm:blur-[160px] pointer-events-none -z-10" />
 
-      {/* Floating Aurora Glow Orbs */}
-      <div className="aurora-glow-orb absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[600px] md:w-[700px] h-[250px] sm:h-[400px] bg-gradient-to-r from-indigo-500/20 via-cyan-500/20 to-purple-500/20 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none -z-10" />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 text-center w-full">
-        {/* Top Floating Badge */}
-        <div
-          ref={badgeRef}
-          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-indigo-500/30 bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-purple-500/10 px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm text-indigo-200 backdrop-blur-xl shadow-lg shadow-indigo-500/10 mb-5 sm:mb-8 max-w-full text-left sm:text-center"
-        >
-          <span className="flex h-2 w-2 shrink-0 rounded-full bg-cyan-400 animate-ping" />
-          <MapPin className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
-          <span className="font-semibold text-white truncate sm:overflow-visible">Agra Exclusive</span>
-          <span className="hidden xs:inline">· In-Home Private Mentorship (Ages 8–17)</span>
-        </div>
-
-        {/* Cinematic Headline */}
-        <h1
-          ref={headlineRef}
-          className="mx-auto max-w-5xl text-3xl xs:text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.12] sm:leading-[1.1]"
-        >
-          Don&apos;t just let your child{" "}
-          <span className="text-slate-400 font-light">consume</span> AI. <br className="hidden sm:inline" />
-          Teach them to{" "}
-          <span className="gradient-text-cyan text-glow">architect</span> it.
-        </h1>
-
-        {/* Subtitle */}
-        <p className="hero-subtitle mx-auto mt-4 sm:mt-6 max-w-2xl text-sm sm:text-lg md:text-xl text-slate-300 font-normal leading-relaxed">
-          Bespoke 1-on-1 AI engineering, Python programming, and computational thinking delivered directly to your residence in Agra.
-        </p>
-
-        {/* CTA Button Group */}
-        <div
-          ref={ctaRef}
-          className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto"
-        >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Announcement Banner */}
+        <div className="hero-animate text-center mb-6 sm:mb-8">
           <a
             href="#book"
-            className="w-full sm:w-auto group flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-indigo-500 via-indigo-600 to-cyan-500 px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-semibold hover:bg-amber-500/20 transition cursor-pointer"
           >
-            <Sparkles className="h-4 w-4" />
-            Book Free In-Home Discovery Class
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />
-          </a>
-          <a
-            href="#curriculum"
-            className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-slate-200 hover:bg-white/10 backdrop-blur-md transition hover:scale-[1.01] cursor-pointer"
-          >
-            <Layers className="h-4 w-4 text-cyan-400" />
-            Explore Curriculum
+            <Flame className="h-3.5 w-3.5 text-amber-400 animate-bounce" />
+            <span>Agra&apos;s #1 In-Home AI Mentorship — Limited Founding Cohort Open!</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </div>
 
-        {/* Trust Badges */}
-        <div className="mt-8 sm:mt-12 mb-8 sm:mb-16 flex flex-wrap items-center justify-center gap-4 sm:gap-10 text-xs sm:text-sm font-medium text-slate-400">
-          <div className="hero-trust-badge flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-            <span>100% In-Home &amp; Safe</span>
+        {/* Hero Main Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center mb-12 sm:mb-16">
+          {/* Left Column: Headlines & CTA */}
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-left">
+            <div className="hero-animate inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-mono uppercase tracking-wider">
+              <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+              <span>📍 {SITE_CONFIG.city} · Ages 8–17</span>
+            </div>
+
+            <h1 className="hero-animate text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
+              Your child stops scrolling and <br className="hidden sm:inline" />
+              <span className="gradient-text-cyan">starts building with AI.</span>
+            </h1>
+
+            <p className="hero-animate text-slate-300 text-base sm:text-xl leading-relaxed max-w-2xl font-normal">
+              Personalized AI and technology classes at your home in Agra. No boring theory, no memorization — children learn by building real projects they are proud to show you.
+            </p>
+
+            {/* Buttons */}
+            <div className="hero-animate flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+              <a
+                href="#book"
+                className="px-7 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-indigo-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                Claim the free 60-min class <ArrowRight className="h-5 w-5" />
+              </a>
+              <a
+                href="#curriculum"
+                className="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                See the curriculum
+              </a>
+            </div>
+
+            {/* Quick Badges Row */}
+            <div className="hero-animate pt-4 grid grid-cols-3 gap-3 border-t border-white/10 max-w-lg">
+              <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-center">
+                <UserCheck className="h-4 w-4 text-cyan-400 mx-auto mb-1" />
+                <div className="text-xs font-bold text-white">1-on-1</div>
+                <div className="text-[10px] text-slate-400">Personalized</div>
+              </div>
+              <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-center">
+                <Clock className="h-4 w-4 text-emerald-400 mx-auto mb-1" />
+                <div className="text-xs font-bold text-white">60 min</div>
+                <div className="text-[10px] text-slate-400">Free demo</div>
+              </div>
+              <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/5 text-center">
+                <ShieldCheck className="h-4 w-4 text-indigo-400 mx-auto mb-1" />
+                <div className="text-xs font-bold text-white">8–17</div>
+                <div className="text-[10px] text-slate-400">Age-based</div>
+              </div>
+            </div>
           </div>
-          <div className="hero-trust-badge flex items-center gap-2">
-            <Users className="h-4 w-4 text-cyan-400 shrink-0" />
-            <span>1:1 Dedicated Mentor</span>
-          </div>
-          <div className="hero-trust-badge flex items-center gap-2">
-            <Award className="h-4 w-4 text-amber-400 shrink-0" />
-            <span>Real Shipped Software</span>
+
+          {/* Right Column: Real Hero Photo Card */}
+          <div className="lg:col-span-5 hero-animate">
+            <SpotlightCard className="p-2.5 bg-slate-900/80 border-white/15 rounded-3xl shadow-2xl relative overflow-hidden">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
+                <Image
+                  src="/hero-kids.jpg"
+                  alt="Children learning AI coding at home in Agra"
+                  fill
+                  priority
+                  className="object-cover hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
+
+                {/* Floating Project Badge Overlay */}
+                <div className="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/15 flex items-center justify-between">
+                  <div>
+                    <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      <span>Project #1: Arcade Game</span>
+                    </div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">
+                      Built in week one by FutureMinds student
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                    Live App
+                  </span>
+                </div>
+              </div>
+            </SpotlightCard>
           </div>
         </div>
 
-        {/* 3D Interactive Console */}
-        <div className="w-full mt-2 sm:mt-4">
+        {/* Marquee Ticker Bar */}
+        <div className="hero-animate py-3.5 px-4 rounded-2xl bg-slate-950/80 border border-white/10 overflow-hidden mb-12">
+          <div className="flex items-center justify-between gap-4 text-xs font-mono text-slate-300 overflow-x-auto scrollbar-none whitespace-nowrap">
+            <span className="flex items-center gap-2 text-cyan-300 font-semibold">
+              <span className="h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
+              PROJECT-BASED LEARNING
+            </span>
+            <span className="text-slate-600">·</span>
+            <span className="flex items-center gap-2 text-emerald-300 font-semibold">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+              PARENT PROGRESS UPDATES
+            </span>
+            <span className="text-slate-600">·</span>
+            <span className="flex items-center gap-2 text-amber-300 font-semibold">
+              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              FOUNDING-STUDENT PLACES
+            </span>
+            <span className="text-slate-600">·</span>
+            <span className="flex items-center gap-2 text-indigo-300 font-semibold">
+              <ShieldCheck className="h-3.5 w-3.5 text-indigo-400" />
+              FREE 60-MIN DISCOVERY CLASS
+            </span>
+          </div>
+        </div>
+
+        {/* Interactive Python Console Simulator */}
+        <div className="hero-animate pt-4">
+          <div className="text-center mb-6">
+            <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
+              ⚡ Try The Student Interactive Console Below
+            </span>
+          </div>
           <HeroConsole />
         </div>
       </div>
-
-      {/* Bottom Gradient Fade */}
-      <div className="absolute bottom-0 inset-x-0 h-20 sm:h-32 bg-gradient-to-t from-[#04060d] to-transparent pointer-events-none" />
     </section>
   );
 }

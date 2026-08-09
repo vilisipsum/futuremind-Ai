@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { CinematicCanvas } from "@/components/ui/CinematicCanvas";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { NineSkillsSection } from "@/components/NineSkillsSection";
+import { ApproachSection } from "@/components/ApproachSection";
 import { BentoGridSection } from "@/components/BentoGridSection";
 import { CurriculumSection } from "@/components/CurriculumSection";
 import { StudentGallerySection } from "@/components/StudentGallerySection";
@@ -32,13 +34,19 @@ export default function Home() {
       {/* Navigation Header */}
       <Navbar />
 
-      {/* Hero Section with 3D Interactive Console */}
+      {/* Hero Section with Real Photo & 3D Interactive Console */}
       <HeroSection />
+
+      {/* Nine Skills Section: What Children Learn */}
+      <NineSkillsSection />
+
+      {/* Pedagogy Approach Section: No Theory, Hands-On Building */}
+      <ApproachSection />
 
       {/* 21st.dev Luxury Bento Grid Advantage */}
       <BentoGridSection />
 
-      {/* 4-Level 3D Curriculum Explorer */}
+      {/* 4-Level Progressive Curriculum Explorer */}
       <CurriculumSection />
 
       {/* Real Student Showcase Gallery & Upload Feature */}

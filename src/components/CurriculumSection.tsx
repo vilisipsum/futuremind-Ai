@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useRef } from "react";
 import {
   Layers,
   CheckCircle2,
@@ -12,6 +11,7 @@ import {
   Rocket,
 } from "lucide-react";
 import { ThreeDTilt } from "./ui/ThreeDTilt";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 const levelsData = [
   {
@@ -78,173 +78,177 @@ const levelsData = [
     title: "Future Innovators & Product Founders",
     tagline: "Building production-grade AI micro-SaaS and university-ready capstone systems.",
     color: "from-amber-400 to-rose-500",
-    glow: "rgba(251, 146, 60, 0.2)",
+    glow: "rgba(245, 158, 11, 0.2)",
     icon: Rocket,
     topics: [
-      "Autonomous Multi-Agent AI Frameworks",
-      "Full-Stack Web Apps with Database Persistence",
-      "Fine-Tuning Domain-Specific Small Language Models",
-      "Product Strategy, UX Architecture & Lean Prototyping",
-      "Global Hackathon Preparation & College Portfolio Curation",
+      "Building & Deploying Next.js / React Web Applications",
+      "RAG Systems & Vector Database Integration (Pinecone/Chroma)",
+      "Fine-Tuning Open-Source LLMs for Domain Specific Use Cases",
+      "Ethical AI Governance, Data Privacy & Model Evaluation",
+      "Product Strategy, Pitch Deck Creation & Live Vercel Deployment",
     ],
-    capstone: "Full-Stack AI Productivity SaaS Deployed on Custom Domain",
-    tools: ["Next.js", "Python FastAPI", "Supabase", "Ollama/Local LLM", "Vercel"],
+    capstone: "Deployed Full-Stack AI Micro-SaaS App with Payment Mock",
+    tools: ["Next.js", "React", "Tailwind CSS", "Vercel", "OpenAI API"],
   },
 ];
 
 export function CurriculumSection() {
-  const [selectedId, setSelectedId] = useState("2");
-  const activeLevel = levelsData.find((l) => l.id === selectedId) || levelsData[1];
+  const [activeLevel, setActiveLevel] = useState("1");
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from(".curriculum-tab", {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+        },
+        y: 20,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.7,
+        ease: "power2.out",
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  const currentLevel = levelsData.find((l) => l.id === activeLevel) || levelsData[0];
+  const IconComponent = currentLevel.icon;
 
   return (
-    <section id="curriculum" className="relative py-32 bg-[#030611]/80">
+    <section ref={sectionRef} id="curriculum" className="relative py-32 bg-[#020409]">
       <div className="mx-auto max-w-6xl px-5">
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-4">
-            <Layers className="h-3.5 w-3.5" />
-            Structured Excellence
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold tracking-wider uppercase mb-4">
+            <Layers className="h-3.5 w-3.5 text-cyan-400" />
+            Comprehensive Progressive Roadmap
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-            Four Levels of Mastery. <br />
-            <span className="gradient-text-hero">Zero Fluff.</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
+            4-Level Masterclass Roadmap <br />
+            <span className="gradient-text-cyan">Tailored to Your Child&apos;s Age</span>
           </h2>
           <p className="mt-4 text-slate-400 text-base sm:text-lg">
-            A continuous, rigorous pathway that grows alongside your child—from elementary logic to full-stack AI engineering.
+            From first logic loops to deploying production AI micro-apps. Select a level to explore the curriculum.
           </p>
         </div>
 
-        {/* Level Selector Tabs */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
-          {levelsData.map((lvl) => {
-            const isSelected = lvl.id === selectedId;
-            const Icon = lvl.icon;
+        {/* Level Navigation Tabs */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mb-12">
+          {levelsData.map((l) => {
+            const isActive = activeLevel === l.id;
             return (
               <button
-                key={lvl.id}
-                onClick={() => setSelectedId(lvl.id)}
-                className={`relative p-5 rounded-2xl text-left border transition-all duration-300 ${
-                  isSelected
-                    ? "bg-slate-900 border-indigo-500/60 shadow-xl shadow-indigo-500/15"
-                    : "bg-slate-950/60 border-white/5 hover:border-white/20 hover:bg-slate-900/40"
+                key={l.id}
+                onClick={() => setActiveLevel(l.id)}
+                className={`curriculum-tab p-4 rounded-2xl border text-left transition-all duration-300 relative cursor-pointer ${
+                  isActive
+                    ? "bg-slate-900 border-cyan-500/50 shadow-xl shadow-cyan-500/10 text-white"
+                    : "bg-slate-950/60 border-white/5 text-slate-400 hover:border-white/20 hover:bg-slate-900/50"
                 }`}
               >
-                {isSelected && (
-                  <motion.div
-                    layoutId="level-glow-indicator"
-                    className="absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-500/15 to-cyan-500/15 -z-10"
-                  />
-                )}
-                <div className="flex items-center justify-between mb-2">
-                  <span className={`text-[11px] font-bold font-mono uppercase bg-gradient-to-r ${lvl.color} bg-clip-text text-transparent`}>
-                    {lvl.level}
+                <div className="flex items-center justify-between text-[11px] font-mono mb-1">
+                  <span className={isActive ? "text-cyan-400 font-bold" : "text-slate-500"}>
+                    {l.level}
                   </span>
-                  <span className="text-[11px] text-slate-400 font-medium px-2 py-0.5 rounded-md bg-white/5">
-                    {lvl.badge}
+                  <span className="px-2 py-0.5 rounded-md bg-white/5 text-slate-300">
+                    {l.badge}
                   </span>
                 </div>
-                <div className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
-                  <Icon className="h-4 w-4 text-slate-300" />
-                  {lvl.title.split("&")[0]}
+                <div className="font-bold text-sm sm:text-base tracking-tight truncate">
+                  {l.title.split("&")[0]}
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Active Level Deep-Dive Detail (3D Card) */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeLevel.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
-          >
-            <ThreeDTilt intensity={6}>
-              <div className="relative rounded-3xl border border-white/15 bg-slate-900/80 p-8 sm:p-12 backdrop-blur-2xl shadow-2xl overflow-hidden">
-                {/* Glow accent */}
-                <div
-                  className="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-40"
-                  style={{ background: activeLevel.glow }}
-                />
+        {/* Active Level Detail Display */}
+        <ThreeDTilt className="max-w-4xl mx-auto">
+          <div className="p-8 sm:p-12 rounded-3xl border border-white/10 bg-slate-900/80 backdrop-blur-xl relative overflow-hidden shadow-2xl">
+            {/* Ambient Top Glow */}
+            <div
+              className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[120px] pointer-events-none -z-10 transition-all duration-700"
+              style={{ background: currentLevel.glow }}
+            />
 
-                <div className="grid md:grid-cols-12 gap-8 items-start">
-                  {/* Left Column: Overview & Syllabus */}
-                  <div className="md:col-span-7 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-cyan-300">
-                      <span>{activeLevel.level}</span>
-                      <span>·</span>
-                      <span>{activeLevel.badge}</span>
-                    </div>
-
-                    <h3 className="text-3xl sm:text-4xl font-extrabold text-white">
-                      {activeLevel.title}
-                    </h3>
-                    <p className="text-slate-300 text-base leading-relaxed">
-                      {activeLevel.tagline}
-                    </p>
-
-                    <div className="space-y-3 pt-2">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                        Curriculum Highlights
-                      </h4>
-                      <ul className="space-y-2.5">
-                        {activeLevel.topics.map((topic) => (
-                          <li key={topic} className="flex items-start gap-3 text-slate-200 text-sm">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
-                            <span>{topic}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              {/* Left Column: Details */}
+              <div className="md:col-span-7 space-y-6">
+                <div className="flex items-center gap-3">
+                  <div className={`p-3 rounded-2xl bg-gradient-to-r ${currentLevel.color} text-slate-950 font-bold`}>
+                    <IconComponent className="h-6 w-6" />
                   </div>
-
-                  {/* Right Column: Capstone & Tools */}
-                  <div className="md:col-span-5 space-y-6">
-                    {/* Capstone Box */}
-                    <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-6">
-                      <div className="text-xs font-mono uppercase tracking-wider text-indigo-300 mb-2 flex items-center gap-1.5 font-bold">
-                        <Sparkles className="h-4 w-4 text-indigo-400" />
-                        Signature Capstone Project
-                      </div>
-                      <div className="text-lg font-bold text-white mb-2">
-                        {activeLevel.capstone}
-                      </div>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Presented live at the monthly parent showcase. Shipped to student&apos;s custom public portfolio.
-                      </p>
-                    </div>
-
-                    {/* Tools Mastered */}
-                    <div className="rounded-2xl border border-white/10 bg-slate-950/70 p-6">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                        Technologies &amp; Tooling
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {activeLevel.tools.map((tool) => (
-                          <span
-                            key={tool}
-                            className="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-medium text-slate-200"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <a
-                      href="#book"
-                      className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition hover:scale-[1.02]"
-                    >
-                      Enquire for this Age Group
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
+                  <div>
+                    <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
+                      {currentLevel.level} ({currentLevel.badge})
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                      {currentLevel.title}
+                    </h3>
                   </div>
                 </div>
+
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed italic border-l-2 border-cyan-500/40 pl-4">
+                  &ldquo;{currentLevel.tagline}&rdquo;
+                </p>
+
+                <div className="space-y-3">
+                  <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                    Core Learning Modules
+                  </h4>
+                  <ul className="space-y-2 text-sm text-slate-200">
+                    {currentLevel.topics.map((topic, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{topic}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </ThreeDTilt>
-          </motion.div>
-        </AnimatePresence>
+
+              {/* Right Column: Capstone & Tools */}
+              <div className="md:col-span-5 space-y-6 flex flex-col justify-between h-full border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8">
+                <div className="p-6 rounded-2xl bg-slate-950/80 border border-white/10 space-y-3">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-bold flex items-center gap-1.5">
+                    <Rocket className="h-3.5 w-3.5" /> Flagship Capstone
+                  </span>
+                  <div className="text-base font-bold text-white leading-snug">
+                    {currentLevel.capstone}
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Shipped and presented to parents during the final graduation showcase.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                    Stack &amp; Developer Tools
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {currentLevel.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-cyan-300"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <a
+                  href="#book"
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-bold text-sm flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-cyan-500/20 transition cursor-pointer"
+                >
+                  Enroll in {currentLevel.level} <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </ThreeDTilt>
       </div>
     </section>
   );

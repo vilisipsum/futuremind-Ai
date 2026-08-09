@@ -1,13 +1,27 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, Cookie, ShieldCheck, Check, Settings } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SITE_CONFIG } from "@/lib/config";
 
-export const metadata = {
-  title: "Cookie Policy | FutureMinds AI",
+export const metadata: Metadata = {
+  title: "Cookie Policy",
   description: "Cookie usage policy, digital hygiene, and preference management for FutureMinds AI.",
+  alternates: {
+    canonical: "https://futuremindsai.com/cookies",
+  },
+  openGraph: {
+    title: "Cookie Policy | FutureMinds AI",
+    description: "Cookie usage policy, digital hygiene, and preference management for FutureMinds AI.",
+    url: "https://futuremindsai.com/cookies",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cookie Policy | FutureMinds AI",
+    description: "Cookie usage policy, digital hygiene, and preference management for FutureMinds AI.",
+  },
 };
 
 export default function CookiesPage() {

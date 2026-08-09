@@ -1,13 +1,27 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, ShieldCheck, Heart, UserCheck, EyeOff, Sparkles, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SITE_CONFIG } from "@/lib/config";
 
-export const metadata = {
-  title: "Child Safety & AI Ethics Charter | FutureMinds AI",
+export const metadata: Metadata = {
+  title: "Child Safety & AI Ethics Charter",
   description: "Our comprehensive safety protocol, verified mentor standards, and ethical AI curriculum for kids in Agra.",
+  alternates: {
+    canonical: "https://futuremindsai.com/child-safety",
+  },
+  openGraph: {
+    title: "Child Safety & AI Ethics Charter | FutureMinds AI",
+    description: "Our comprehensive safety protocol, verified mentor standards, and ethical AI curriculum for kids in Agra.",
+    url: "https://futuremindsai.com/child-safety",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Child Safety & AI Ethics Charter | FutureMinds AI",
+    description: "Our comprehensive safety protocol, verified mentor standards, and ethical AI curriculum for kids in Agra.",
+  },
 };
 
 export default function ChildSafetyPage() {

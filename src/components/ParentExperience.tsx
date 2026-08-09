@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
+import { SITE_CONFIG } from "@/lib/config";
 
 const pillars = [
   {
@@ -31,18 +32,6 @@ const pillars = [
     title: "Dedicated Parent WhatsApp Concierge",
     desc: "Direct, high-priority communication with your child's lead instructor for scheduling flexibility, progress reviews, and advice.",
   },
-];
-
-const neighborhoods = [
-  "Civil Lines",
-  "Dayalbagh",
-  "Fatehabad Road",
-  "Kamla Nagar",
-  "Khandari",
-  "Sanjay Place",
-  "Shastripuram",
-  "Tajganj",
-  "Sikandra",
 ];
 
 export function ParentExperience() {
@@ -97,7 +86,7 @@ export function ParentExperience() {
             </div>
 
             <div className="flex flex-wrap gap-2 max-w-md">
-              {neighborhoods.map((n) => (
+              {SITE_CONFIG.primaryLocalities.map((n) => (
                 <span
                   key={n}
                   className="px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-medium text-slate-200"

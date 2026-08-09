@@ -1,13 +1,27 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, BookOpen, Clock, ShieldCheck, Scale, Award } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SITE_CONFIG } from "@/lib/config";
 
-export const metadata = {
-  title: "Terms of Service & Enrollment Agreement | FutureMinds AI",
+export const metadata: Metadata = {
+  title: "Terms of Service & Enrollment Agreement",
   description: "Terms of service, in-home class policies, and student intellectual property rights for FutureMinds AI.",
+  alternates: {
+    canonical: "https://futuremindsai.com/terms",
+  },
+  openGraph: {
+    title: "Terms of Service & Enrollment Agreement | FutureMinds AI",
+    description: "Terms of service, in-home class policies, and student intellectual property rights for FutureMinds AI.",
+    url: "https://futuremindsai.com/terms",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service & Enrollment Agreement | FutureMinds AI",
+    description: "Terms of service, in-home class policies, and student intellectual property rights for FutureMinds AI.",
+  },
 };
 
 export default function TermsPage() {

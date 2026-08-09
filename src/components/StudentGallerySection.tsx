@@ -621,7 +621,7 @@ export function StudentGallerySection() {
                       onChange={(e) => setNewProject({ ...newProject, studentAge: e.target.value })}
                       className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"
                     >
-                      {[8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map((age) => (
+                      {SITE_CONFIG.targetAges.map((age) => (
                         <option key={age} value={age}>
                           {age} Years Old
                         </option>

@@ -233,7 +233,7 @@ export function InteractiveBooking() {
                         onChange={(e) => setFormData({ ...formData, childAge: e.target.value })}
                         className="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition"
                       >
-                        {[8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map((age) => (
+                        {SITE_CONFIG.targetAges.map((age) => (
                           <option key={age} value={age}>
                             {age} Years Old
                           </option>

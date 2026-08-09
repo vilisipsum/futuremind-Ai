@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,7 +15,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://futuremindsai.com"),
-  title: "FutureMinds AI | Agra — AI, Coding & Technology for Kids",
+  title: {
+    default: "FutureMinds AI | Premier 1-on-1 AI & Coding Mentorship in Agra",
+    template: "%s | FutureMinds AI",
+  },
   description:
     "Personalized AI, Coding & Digital Technology education for children aged 8–17 in Agra. Project-based in-home classes. Don't just use technology — architect with it.",
   keywords: [
@@ -25,6 +29,9 @@ export const metadata: Metadata = {
     "FutureMinds AI",
     "robotics and AI for kids Agra",
   ],
+  alternates: {
+    canonical: "https://futuremindsai.com",
+  },
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
@@ -34,9 +41,12 @@ export const metadata: Metadata = {
     apple: "/icon.png",
   },
   openGraph: {
-    title: "FutureMinds AI — Agra's Elite 1-on-1 AI Mentorship for Kids",
+    title: "FutureMinds AI | Premier 1-on-1 AI & Coding Mentorship in Agra",
     description:
-      "Teach your child to create with AI. Personalized in-home masterclasses for ages 8–17.",
+      "Teach your child to create with AI. Personalized in-home masterclasses for ages 8–17 in Agra.",
+    url: "https://futuremindsai.com",
+    siteName: "FutureMinds AI",
+    locale: "en_IN",
     type: "website",
     images: [
       {
@@ -46,6 +56,25 @@ export const metadata: Metadata = {
         alt: "FutureMinds AI Logo",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FutureMinds AI | Premier 1-on-1 AI & Coding Mentorship in Agra",
+    description:
+      "Teach your child to create with AI. Personalized in-home masterclasses for ages 8–17 in Agra.",
+    creator: "@FutureMindsAI",
+    images: ["/logo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -57,6 +86,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#04060d] text-slate-50">
+        <JsonLd />
         {children}
       </body>
     </html>

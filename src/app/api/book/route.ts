@@ -43,7 +43,64 @@ export async function POST(request: Request) {
       selectedInterests: selectedInterests || [],
     };
 
-    // Save lead record safely to local server data store
+    // 1. Dispatch Email via Resend API if API Key is configured in Vercel environment
+    let emailDispatched = false;
+    if (process.env.RESEND_API_KEY) {
+      try {
+        const resendRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: process.env.RESEND_FROM_EMAIL || "FutureMinds AI <onboarding@resend.dev>",
+            to: [SITE_CONFIG.adminEmail],
+            subject: `🚀 New Booking #${bookingId} — ${childName} (${locality}, Agra)`,
+            html: `
+              <h2>New In-Home Discovery Class Reservation</h2>
+              <p><strong>Booking ID:</strong> ${bookingId}</p>
+              <p><strong>Timestamp:</strong> ${timestamp}</p>
+              <hr />
+              <p><strong>Parent Name:</strong> ${parentName}</p>
+              <p><strong>Phone:</strong> ${phone}</p>
+              <p><strong>Student Name:</strong> ${childName} (Age: ${childAge})</p>
+              <p><strong>Locality:</strong> ${locality}</p>
+              <p><strong>Preferred Timing:</strong> ${timing}</p>
+              <p><strong>Interests:</strong> ${(selectedInterests || []).join(", ")}</p>
+            `,
+          }),
+        });
+
+        if (resendRes.ok) {
+          emailDispatched = true;
+          console.log(`[Resend] Successfully dispatched booking notification email to ${SITE_CONFIG.adminEmail}`);
+        } else {
+          const errText = await resendRes.text();
+          console.warn(`[Resend API Error]: ${errText}`);
+        }
+      } catch (resendErr) {
+        console.error("[Resend Dispatch Error]:", resendErr);
+      }
+    }
+
+    // 2. Dispatch Webhook Notification if WEBHOOK_URL / DISCORD_WEBHOOK_URL is set
+    const webhookUrl = process.env.DISCORD_WEBHOOK_URL || process.env.BOOKING_WEBHOOK_URL;
+    if (webhookUrl) {
+      try {
+        await fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            content: `🚀 **New Discovery Class Booking!**\n**ID:** ${bookingId}\n**Parent:** ${parentName} (${phone})\n**Student:** ${childName} (Age: ${childAge})\n**Locality:** ${locality}\n**Timing:** ${timing}\n**Interests:** ${(selectedInterests || []).join(", ")}`,
+          }),
+        });
+      } catch (whErr) {
+        console.warn("[Webhook Dispatch Warning]:", whErr);
+      }
+    }
+
+    // 3. Save lead record safely to local disk store (graceful fallback for Vercel read-only system)
     try {
       const dataDir = path.join(process.cwd(), "data");
       if (!fs.existsSync(dataDir)) {
@@ -62,10 +119,11 @@ export async function POST(request: Request) {
       leads.unshift(leadRecord);
       fs.writeFileSync(filePath, JSON.stringify(leads, null, 2), "utf-8");
     } catch (err) {
-      console.warn("Local lead logging note:", err);
+      // Vercel serverless environment operates on read-only file system
+      console.log("Serverless filesystem notice (leads logged via API & console):", err);
     }
 
-    // Console notification for development/production monitoring
+    // Log to server output
     console.log(
       `\n========================================\n` +
       `🚀 NEW IN-HOME DISCOVERY CLASS BOOKING!\n` +
@@ -75,7 +133,7 @@ export async function POST(request: Request) {
       `Student: ${childName} (Age: ${childAge})\n` +
       `Locality: ${locality} | Timing: ${timing}\n` +
       `Interests: ${(selectedInterests || []).join(", ")}\n` +
-      `Timestamp: ${timestamp}\n` +
+      `Email Dispatched: ${emailDispatched ? "YES" : "Logged (RESEND_API_KEY required for live SMTP)"}\n` +
       `========================================\n`
     );
 
@@ -84,7 +142,8 @@ export async function POST(request: Request) {
       bookingId,
       adminEmail: SITE_CONFIG.adminEmail,
       timestamp,
-      message: `Booking received! Details dispatched to ${SITE_CONFIG.adminEmail}.`,
+      emailDispatched,
+      message: `Booking received! Details logged for ${SITE_CONFIG.adminEmail}.`,
     });
   } catch (error) {
     console.error("Booking API error:", error);

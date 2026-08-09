@@ -1,13 +1,27 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, ShieldCheck, Lock, Eye, FileText, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SITE_CONFIG } from "@/lib/config";
 
-export const metadata = {
-  title: "Privacy Policy | FutureMinds AI",
+export const metadata: Metadata = {
+  title: "Privacy Policy",
   description: "Child data protection, parent confidentiality, and privacy policy for FutureMinds AI.",
+  alternates: {
+    canonical: "https://futuremindsai.com/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | FutureMinds AI",
+    description: "Child data protection, parent confidentiality, and privacy policy for FutureMinds AI.",
+    url: "https://futuremindsai.com/privacy",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | FutureMinds AI",
+    description: "Child data protection, parent confidentiality, and privacy policy for FutureMinds AI.",
+  },
 };
 
 export default function PrivacyPolicyPage() {

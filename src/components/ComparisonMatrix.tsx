@@ -76,6 +76,10 @@ export function ComparisonMatrix() {
           </p>
         </div>
 
+        <div className="sm:hidden text-center text-[11px] font-mono text-cyan-400 mb-3 flex items-center justify-center gap-1.5">
+          <span>👈 Swipe table horizontally to compare 👉</span>
+        </div>
+
         <SpotlightCard className="p-0 sm:p-0 overflow-x-auto border-white/15 bg-slate-950/80 rounded-3xl shadow-2xl">
           <div className="min-w-[600px]">
             <table className="w-full text-left border-collapse">

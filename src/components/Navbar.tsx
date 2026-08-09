@@ -85,7 +85,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-x-0 top-[68px] z-40 bg-[#04060d]/95 backdrop-blur-2xl border-b border-white/10 p-6 md:hidden space-y-4"
+            className="fixed inset-x-0 top-[68px] z-40 bg-[#04060d]/95 backdrop-blur-2xl border-b border-white/10 p-6 md:hidden space-y-4 max-h-[calc(100vh-70px)] overflow-y-auto shadow-2xl shadow-black/80"
           >
             <Link
               href="/#curriculum"

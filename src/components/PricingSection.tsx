@@ -1,11 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { CheckCircle2, Sparkles, ArrowRight, Shield } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 export function PricingSection() {
   const [isQuarterly, setIsQuarterly] = useState(true);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from(".pricing-card", {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 85%",
+        },
+        y: 30,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+    },
+    { scope: sectionRef }
+  );
 
   const tiers = [
     {
@@ -58,133 +77,144 @@ export function PricingSection() {
       features: [
         "2 interactive sessions / week at one residence",
         "Collaborative team projects & pair programming",
-        "Multiplayer coding games & friendly challenges",
-        "Individual student portfolios and reports",
-        "Curriculum tailored to age-matched peer group",
+        "Full AI & Python masterclass curriculum",
+        "Peer hackathon challenges & multiplayer games",
+        "Monthly parent progress updates",
+        "All hardware & software tools provided",
       ],
     },
   ];
 
   return (
-    <section id="pricing" className="relative py-32 bg-[#030612]">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-4">
-            <Sparkles className="h-3.5 w-3.5" />
-            Transparent Investment
+    <section ref={sectionRef} id="pricing" className="relative py-16 sm:py-24 md:py-32 bg-[#030612]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
+            <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+            Transparent Investment in Your Child&apos;s Future
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-            An Investment in Real Creation, <br />
-            <span className="gradient-text-hero">Not Just Passive Tuition.</span>
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Select Your Preferred Mentorship Tier
           </h2>
-          <p className="mt-4 text-slate-400 text-base sm:text-lg">
-            Guaranteed high-standard private in-home mentorship in Agra. Zero hidden charges.
+          <p className="mt-3 sm:mt-4 text-slate-400 text-sm sm:text-lg">
+            All plans include 100% in-home instruction in Agra, all hardware lab modules, and guaranteed deployed monthly projects.
           </p>
 
-          {/* Monthly / Quarterly Toggle */}
-          <div className="mt-10 inline-flex items-center gap-3 p-1.5 rounded-full bg-slate-900 border border-white/10">
+          {/* Quarterly / Monthly Toggle */}
+          <div className="mt-6 sm:mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-slate-950 border border-white/10 text-xs font-medium">
             <button
               onClick={() => setIsQuarterly(false)}
-              className={`px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-                !isQuarterly
-                  ? "bg-indigo-500 text-white shadow-md shadow-indigo-500/30"
-                  : "text-slate-400 hover:text-white"
+              className={`px-4 py-2 rounded-full transition cursor-pointer ${
+                !isQuarterly ? "bg-indigo-600 text-white font-bold shadow" : "text-slate-400 hover:text-white"
               }`}
             >
               Monthly Billing
             </button>
             <button
               onClick={() => setIsQuarterly(true)}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-                isQuarterly
-                  ? "bg-indigo-500 text-white shadow-md shadow-indigo-500/30"
-                  : "text-slate-400 hover:text-white"
+              className={`px-4 py-2 rounded-full transition flex items-center gap-1.5 cursor-pointer ${
+                isQuarterly ? "bg-indigo-600 text-white font-bold shadow" : "text-slate-400 hover:text-white"
               }`}
             >
-              Quarterly Immersion
-              <span className="px-2 py-0.5 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-extrabold uppercase">
+              <span>Quarterly Term</span>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
                 Save 15%
               </span>
             </button>
           </div>
         </div>
 
-        {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-8 items-stretch">
+        {/* Pricing Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
           {tiers.map((tier) => (
             <SpotlightCard
               key={tier.name}
-              className={`flex flex-col justify-between ${
+              className={`pricing-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between relative transition-all duration-300 ${
                 tier.highlight
-                  ? "border-indigo-500/60 bg-gradient-to-b from-indigo-950/40 via-slate-900/80 to-slate-900/80 shadow-2xl shadow-indigo-500/20 md:-translate-y-2"
-                  : "border-white/10 bg-slate-900/40"
+                  ? "bg-slate-900/90 border-cyan-500/50 shadow-2xl shadow-cyan-500/20 ring-1 ring-cyan-500/30"
+                  : "bg-slate-950/60 border-white/10"
               }`}
-              spotlightColor={tier.highlight ? "rgba(99, 102, 241, 0.25)" : "rgba(6, 182, 212, 0.15)"}
             >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider font-mono ${
-                      tier.highlight
-                        ? "bg-indigo-500 text-white shadow-md shadow-indigo-500/40"
-                        : "bg-white/10 text-slate-300"
-                    }`}
-                  >
-                    {tier.badge}
-                  </span>
+              {tier.highlight && (
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-bold text-[11px] uppercase tracking-wider shadow-lg">
+                  ⚡ {tier.badge}
+                </div>
+              )}
+
+              <div className="space-y-6">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-xl font-bold text-white">{tier.name}</h3>
+                    {!tier.highlight && (
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">
+                        {tier.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{tier.desc}</p>
                 </div>
 
-                <h3 className="text-2xl font-bold text-white mb-2">{tier.name}</h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-                  {tier.desc}
-                </p>
-
-                <div className="mb-6 pb-6 border-b border-white/10">
+                <div className="border-y border-white/10 py-5">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+                    <span className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                       {isQuarterly ? tier.quarterlyPrice : tier.monthlyPrice}
                     </span>
-                    <span className="text-slate-400 text-sm">{tier.period}</span>
+                    <span className="text-xs text-slate-400 font-mono">{tier.period}</span>
                   </div>
-                  <div className="text-xs text-indigo-300 font-mono mt-2">
+                  <div className="text-[11px] text-indigo-300 font-mono mt-1">
                     {tier.billingNote}
                   </div>
                 </div>
 
-                <div className="space-y-3 mb-8">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                    What&apos;s Included
-                  </div>
-                  {tier.features.map((feat) => (
-                    <div key={feat} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
+                <div className="space-y-3">
+                  <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                    Included in Mentorship:
+                  </span>
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                    {tier.features.map((f, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
-              <a
-                href="#book"
-                className={`w-full py-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition hover:scale-[1.02] cursor-pointer ${
-                  tier.highlight
-                    ? "bg-gradient-to-r from-indigo-500 via-indigo-600 to-cyan-500 text-white shadow-xl shadow-indigo-500/30 hover:shadow-indigo-500/50"
-                    : "border border-white/15 bg-white/5 text-white hover:bg-white/10"
-                }`}
-              >
-                Apply for Free Discovery Class
-                <ArrowRight className="h-4 w-4" />
-              </a>
+              <div className="mt-8 pt-4">
+                <a
+                  href="#book"
+                  className={`w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg cursor-pointer ${
+                    tier.highlight
+                      ? "bg-gradient-to-r from-indigo-500 via-cyan-500 to-indigo-500 text-white shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:scale-[1.02]"
+                      : "bg-white/10 hover:bg-white/15 text-white border border-white/15"
+                  }`}
+                >
+                  Book Free In-Home Discovery Class <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
             </SpotlightCard>
           ))}
         </div>
 
-        {/* 100% Satisfaction Guarantee */}
-        <div className="mt-16 text-center max-w-2xl mx-auto p-6 rounded-2xl border border-white/10 bg-white/[0.02] flex items-center justify-center gap-4">
-          <Shield className="h-8 w-8 text-cyan-400 shrink-0" />
-          <div className="text-left text-xs sm:text-sm text-slate-300">
-            <span className="font-bold text-white">Discovery Class Guarantee:</span> The 60-minute in-home discovery session is 100% complimentary and zero obligation. Experience the mentorship quality firsthand before enrolling.
+        {/* Bottom Trust Guarantee */}
+        <div className="mt-12 p-6 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div className="flex items-center gap-3">
+            <Shield className="h-6 w-6 text-emerald-400 shrink-0" />
+            <div>
+              <div className="text-sm font-bold text-white">100% Satisfaction Guarantee</div>
+              <div className="text-xs text-slate-400">
+                If after your first discovery class you feel our mentorship isn&apos;t the perfect fit, pay absolutely zero.
+              </div>
+            </div>
           </div>
+          <a
+            href="#book"
+            className="px-6 py-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/20 transition whitespace-nowrap"
+          >
+            Claim Free Discovery Class
+          </a>
         </div>
       </div>
     </section>

@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useRef } from "react";
 import {
   MessageSquareCode,
   BookOpen,
@@ -13,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 const showcaseProjects = [
   {
@@ -58,21 +58,21 @@ const showcaseProjects = [
   {
     month: "Month 05",
     title: "Intelligent Neural Chatbot",
-    category: "RAG & Vector Knowledge",
-    desc: "A custom chatbot connected to private PDFs and documents that answers questions strictly from verified sources without hallucinations.",
+    category: "API Integration & NLP",
+    desc: "A conversational assistant connected to live web APIs that answers real-time weather, news, or specialized academic queries with citations.",
     icon: BrainCircuit,
-    skills: ["Document Ingestion", "Embeddings", "Safety Guardrails"],
-    previewText: "Document 'Solar_System_Encyclopedia.pdf' indexed (142 chunks).",
+    skills: ["REST APIs", "JSON Parsing", "Async Functions"],
+    previewText: "User: 'What is the AQI in Agra right now?' → Chatbot: '142 PM2.5 (Moderate)'",
     accent: "from-indigo-500 to-purple-500",
   },
   {
     month: "Month 06",
-    title: "Autonomous Agent Capstone",
-    category: "Production AI Showcase",
-    desc: "The final magnum opus presented live at the Parents Demo Day: an autonomous multi-step software system published on the student's personal portfolio.",
+    title: "Autonomous Hardware / Vision System",
+    category: "Computer Vision & IoT",
+    desc: "Capstones vary by student interest: gesture-driven game controllers, webcam face mask detectors, or voice-activated home automation prototypes.",
     icon: Rocket,
-    skills: ["Multi-Agent Orchestration", "API Webhooks", "Public Showcase"],
-    previewText: "Final Demo Rating: 99.5% · Ready for Global Hackathon Entry",
+    skills: ["OpenCV", "MediaPipe", "Hardware Serial"],
+    previewText: "MediaPipe Landmarks: 21 points detected · Latency 14ms",
     accent: "from-amber-500 to-rose-500",
   },
 ];
@@ -80,26 +80,44 @@ const showcaseProjects = [
 export function ProjectShowcase() {
   const [activeIdx, setActiveIdx] = useState(0);
   const current = showcaseProjects[activeIdx];
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from(".showcase-month-btn", {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 85%",
+        },
+        y: 20,
+        opacity: 0,
+        stagger: 0.06,
+        duration: 0.6,
+        ease: "power2.out",
+      });
+    },
+    { scope: sectionRef }
+  );
 
   return (
-    <section id="projects" className="relative py-32 bg-[#02050f]">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-4">
+    <section ref={sectionRef} id="projects" className="relative py-16 sm:py-24 md:py-32 bg-[#02050f]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 md:mb-20">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
             <Sparkles className="h-3.5 w-3.5" />
             Flagship 6-Month Roadmap
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-            One Shipped Masterpiece <br />
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            One Shipped Masterpiece <br className="hidden sm:inline" />
             <span className="gradient-text-gold">Every Single Month.</span>
           </h2>
-          <p className="mt-4 text-slate-400 text-base sm:text-lg">
+          <p className="mt-3 sm:mt-4 text-slate-400 text-sm sm:text-lg">
             No endless theory worksheets. Every 4 weeks culminates in a working, tangible product you can test on your phone.
           </p>
         </div>
 
         {/* Timeline Bar */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-8 sm:mb-10">
           {showcaseProjects.map((p, idx) => {
             const isSelected = idx === activeIdx;
             const ItemIcon = p.icon;
@@ -107,19 +125,19 @@ export function ProjectShowcase() {
               <button
                 key={p.month}
                 onClick={() => setActiveIdx(idx)}
-                className={`p-4 rounded-2xl text-left border transition-all duration-300 flex flex-col justify-between ${
+                className={`showcase-month-btn p-3 sm:p-4 rounded-2xl text-left border transition-all duration-300 flex flex-col justify-between cursor-pointer ${
                   isSelected
-                    ? "bg-slate-900 border-indigo-500/60 shadow-lg shadow-indigo-500/20"
-                    : "bg-slate-950/60 border-white/5 hover:border-white/20 hover:bg-slate-900/40"
+                    ? "bg-slate-900 border-indigo-500/50 shadow-lg shadow-indigo-500/20 text-white"
+                    : "bg-slate-950/60 border-white/5 text-slate-400 hover:border-white/20 hover:bg-slate-900/50"
                 }`}
               >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-mono font-bold text-indigo-400">
+                <div className="flex items-center justify-between mb-2">
+                  <span className={`text-[10px] sm:text-xs font-mono ${isSelected ? "text-cyan-400 font-bold" : "text-slate-500"}`}>
                     {p.month}
                   </span>
                   <ItemIcon className={`h-4 w-4 ${isSelected ? "text-cyan-400" : "text-slate-500"}`} />
                 </div>
-                <div className="text-xs font-bold text-white line-clamp-2">
+                <div className="font-bold text-xs sm:text-sm tracking-tight truncate">
                   {p.title}
                 </div>
               </button>
@@ -127,78 +145,59 @@ export function ProjectShowcase() {
           })}
         </div>
 
-        {/* Showcase Feature Card */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.month}
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.3 }}
-          >
-            <SpotlightCard className="p-8 sm:p-12 border-white/15 bg-slate-900/70">
-              <div className="grid md:grid-cols-12 gap-8 items-center">
-                <div className="md:col-span-7 space-y-5">
-                  <div className="flex items-center gap-3">
-                    <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold">
-                      {current.month}
+        {/* Active Project Highlight Card */}
+        <SpotlightCard className="p-6 sm:p-10 rounded-3xl bg-slate-900/80 border border-white/10 max-w-4xl mx-auto shadow-2xl">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div className="md:col-span-7 space-y-4 sm:space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cyan-300 text-xs font-mono">
+                <span>{current.month}</span> · <span>{current.category}</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                {current.title}
+              </h3>
+              <p className="text-slate-300 text-xs sm:text-base leading-relaxed">
+                {current.desc}
+              </p>
+
+              <div className="space-y-2 pt-1">
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                  Key Engineering Concepts Mastered:
+                </span>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                  {current.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-[11px] sm:text-xs font-mono"
+                    >
+                      {skill}
                     </span>
-                    <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">
-                      {current.category}
-                    </span>
-                  </div>
-
-                  <h3 className="text-3xl sm:text-4xl font-extrabold text-white">
-                    {current.title}
-                  </h3>
-
-                  <p className="text-slate-300 text-base leading-relaxed">
-                    {current.desc}
-                  </p>
-
-                  <div className="pt-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                      Skills Compounded
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {current.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="px-3 py-1 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-200"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="md:col-span-5">
-                  <div className="rounded-2xl border border-white/15 bg-black/60 p-6 space-y-4 shadow-2xl">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                      <div className="flex items-center gap-2">
-                        <div className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
-                        <span className="font-mono text-xs text-slate-300">Live Simulation</span>
-                      </div>
-                      <span className="text-[11px] text-indigo-400 font-mono">Build v1.4</span>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-slate-900/90 border border-white/5 font-mono text-xs text-slate-300 leading-relaxed min-h-[100px] flex items-center">
-                      {current.previewText}
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs text-slate-400 pt-2">
-                      <span>Showcase Ready</span>
-                      <span className="text-cyan-400 flex items-center gap-1">
-                        Parents Demo Day <ArrowRight className="h-3 w-3" />
-                      </span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
-            </SpotlightCard>
-          </motion.div>
-        </AnimatePresence>
+            </div>
+
+            <div className="md:col-span-5 p-5 sm:p-6 rounded-2xl bg-slate-950 border border-white/10 space-y-4 font-mono text-xs">
+              <div className="flex items-center justify-between text-slate-400 border-b border-white/10 pb-3 text-[11px]">
+                <span className="flex items-center gap-1.5 text-cyan-400 font-bold">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                  LIVE DEMO PREVIEW
+                </span>
+                <span>VERCEL HOSTED</span>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-900 border border-white/5 text-slate-300 text-xs leading-relaxed italic">
+                &ldquo;{current.previewText}&rdquo;
+              </div>
+
+              <a
+                href="#book"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-bold text-xs flex items-center justify-center gap-2 hover:shadow-lg transition cursor-pointer"
+              >
+                Reserve Month 1 Seat <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </SpotlightCard>
       </div>
     </section>
   );

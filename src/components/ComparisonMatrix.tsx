@@ -1,7 +1,9 @@
 "use client";
 
-import { Check, X, Sparkles, ShieldAlert, Crown } from "lucide-react";
+import { useRef } from "react";
+import { Check, X, ShieldAlert, Crown } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 const comparisons = [
   {
@@ -32,65 +34,86 @@ const comparisons = [
 ];
 
 export function ComparisonMatrix() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from(".matrix-row", {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 85%",
+        },
+        y: 20,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.7,
+        ease: "power2.out",
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="relative py-32 overflow-hidden">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-4">
+    <section ref={sectionRef} className="relative py-16 sm:py-24 md:py-32 overflow-hidden">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 md:mb-20">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
             <Crown className="h-3.5 w-3.5 text-amber-400" />
             The Elite Standard
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
             How We Compare
           </h2>
-          <p className="mt-4 text-slate-400 text-base sm:text-lg">
+          <p className="mt-3 sm:mt-4 text-slate-400 text-sm sm:text-lg">
             A transparent contrast between traditional mass tuition and FutureMinds private mentorship.
           </p>
         </div>
 
-        <SpotlightCard className="p-0 sm:p-0 overflow-x-auto border-white/15 bg-slate-950/80">
-          <table className="w-full text-left border-collapse min-w-[640px]">
-            <thead>
-              <tr className="border-b border-white/10 bg-white/[0.02]">
-                <th className="p-6 text-sm font-semibold text-slate-400 uppercase tracking-wider w-1/4">
-                  Criterion
-                </th>
-                <th className="p-6 text-sm font-semibold text-slate-400 uppercase tracking-wider w-3/8">
-                  <div className="flex items-center gap-2 text-rose-400">
-                    <ShieldAlert className="h-4 w-4" />
-                    Standard Tuition / Online Courses
-                  </div>
-                </th>
-                <th className="p-6 text-sm font-semibold text-indigo-300 uppercase tracking-wider w-3/8 bg-indigo-500/10 border-l border-r border-indigo-500/20">
-                  <div className="flex items-center gap-2 text-cyan-300">
-                    <Sparkles className="h-4 w-4 text-cyan-400" />
-                    FutureMinds AI Private Mentorship
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5 text-sm">
-              {comparisons.map((row) => (
-                <tr key={row.feature} className="hover:bg-white/[0.02] transition">
-                  <td className="p-6 font-semibold text-white align-top">
-                    {row.feature}
-                  </td>
-                  <td className="p-6 text-slate-400 align-top">
-                    <div className="flex items-start gap-3">
-                      <X className="h-4 w-4 text-rose-400 shrink-0 mt-1" />
-                      <span>{row.others}</span>
+        <SpotlightCard className="p-0 sm:p-0 overflow-x-auto border-white/15 bg-slate-950/80 rounded-3xl shadow-2xl">
+          <div className="min-w-[600px]">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-white/10 bg-white/[0.02]">
+                  <th className="p-4 sm:p-6 text-xs sm:text-sm font-semibold text-slate-400 uppercase tracking-wider w-1/4">
+                    Criterion
+                  </th>
+                  <th className="p-4 sm:p-6 text-xs sm:text-sm font-semibold text-slate-400 uppercase tracking-wider w-3/8">
+                    <div className="flex items-center gap-2 text-rose-400">
+                      <ShieldAlert className="h-4 w-4 shrink-0" />
+                      <span>Traditional Coding Classes</span>
                     </div>
-                  </td>
-                  <td className="p-6 text-slate-100 align-top bg-indigo-500/[0.04] border-l border-r border-indigo-500/20">
-                    <div className="flex items-start gap-3 font-medium">
-                      <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-1" />
-                      <span>{row.futureminds}</span>
+                  </th>
+                  <th className="p-4 sm:p-6 text-xs sm:text-sm font-semibold text-cyan-300 uppercase tracking-wider w-3/8 bg-indigo-500/10">
+                    <div className="flex items-center gap-2">
+                      <Crown className="h-4 w-4 text-amber-400 shrink-0" />
+                      <span>FutureMinds In-Home AI</span>
                     </div>
-                  </td>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-white/5">
+                {comparisons.map((c) => (
+                  <tr key={c.feature} className="matrix-row hover:bg-white/[0.02] transition">
+                    <td className="p-4 sm:p-6 text-xs sm:text-sm font-bold text-white">
+                      {c.feature}
+                    </td>
+                    <td className="p-4 sm:p-6 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <div className="flex items-start gap-2">
+                        <X className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
+                        <span>{c.others}</span>
+                      </div>
+                    </td>
+                    <td className="p-4 sm:p-6 text-xs sm:text-sm text-slate-100 font-medium leading-relaxed bg-indigo-500/5">
+                      <div className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{c.futureminds}</span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </SpotlightCard>
       </div>
     </section>

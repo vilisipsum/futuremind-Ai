@@ -275,12 +275,12 @@ export function StudentGallerySection() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="gallery" className="relative py-32 bg-[#02050e] overflow-hidden">
+    <section id="gallery" className="relative py-16 sm:py-24 md:py-32 bg-[#02050e] overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/3 right-0 w-[600px] h-[500px] bg-indigo-600/10 rounded-full blur-[160px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-10 w-[500px] h-[400px] bg-cyan-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-0 w-[320px] sm:w-[600px] h-[300px] sm:h-[500px] bg-indigo-600/10 rounded-full blur-[100px] sm:blur-[160px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-10 w-[300px] sm:w-[500px] h-[250px] sm:h-[400px] bg-cyan-600/10 rounded-full blur-[90px] sm:blur-[140px] pointer-events-none -z-10" />
 
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div className="max-w-2xl">

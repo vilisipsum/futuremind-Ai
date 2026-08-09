@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HelpCircle, ChevronDown } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 const faqs = [
   {
@@ -34,50 +35,66 @@ const faqs = [
 
 export function FAQSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.from(".faq-card", {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 85%",
+        },
+        y: 20,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.6,
+        ease: "power2.out",
+      });
+    },
+    { scope: sectionRef }
+  );
 
   const toggle = (idx: number) => {
     setOpenIdx(openIdx === idx ? null : idx);
   };
 
   return (
-    <section id="faq" className="relative py-32 bg-[#04060d]">
-      <div className="mx-auto max-w-4xl px-5">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-4">
+    <section ref={sectionRef} id="faq" className="relative py-16 sm:py-24 md:py-32 bg-[#04060d]">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
             <HelpCircle className="h-3.5 w-3.5" />
             Common Questions
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
             Frequently Asked <span className="gradient-text-hero">Questions</span>
           </h2>
-          <p className="mt-4 text-slate-400 text-base">
+          <p className="mt-3 sm:mt-4 text-slate-400 text-sm sm:text-base">
             Everything you need to know about our in-home AI &amp; tech masterclasses in Agra.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
               <SpotlightCard
                 key={faq.q}
-                className="p-6 cursor-pointer border-white/10 bg-slate-900/60"
-                onClick={() => toggle(idx)}
+                className="faq-card border-white/10 bg-slate-900/60 overflow-hidden transition rounded-2xl sm:rounded-3xl"
               >
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-base sm:text-lg font-bold text-white">
-                    {faq.q}
-                  </h3>
-                  <motion.div
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="h-8 w-8 rounded-full bg-white/5 flex items-center justify-center shrink-0 text-slate-400"
-                  >
-                    <ChevronDown className="h-4 w-4" />
-                  </motion.div>
-                </div>
+                <button
+                  onClick={() => toggle(idx)}
+                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-cyan-300 transition cursor-pointer"
+                >
+                  <span>{faq.q}</span>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 text-cyan-400 transition-transform duration-300 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
 
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
@@ -86,9 +103,9 @@ export function FAQSection() {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-4 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-white/5 mt-4">
+                      <div className="p-4 sm:p-6 pt-0 text-slate-300 text-xs sm:text-sm leading-relaxed border-t border-white/5 mt-1">
                         {faq.a}
-                      </p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

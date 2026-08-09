@@ -138,26 +138,26 @@ export function InteractiveBooking() {
   };
 
   return (
-    <section id="book" className="relative py-32 overflow-hidden">
+    <section id="book" className="relative py-16 sm:py-24 md:py-32 overflow-hidden">
       {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-cyan-600/10 rounded-full blur-[160px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] h-[300px] sm:h-[500px] bg-cyan-600/10 rounded-full blur-[100px] sm:blur-[160px] pointer-events-none -z-10" />
 
-      <div className="mx-auto max-w-4xl px-5">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold tracking-wider uppercase mb-4">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
             <Sparkles className="h-3.5 w-3.5" />
             Limited Founding Cohort ({SITE_CONFIG.city})
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-            Schedule Your Free <br />
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Schedule Your Free <br className="hidden sm:inline" />
             <span className="gradient-text-cyan">60-Min In-Home Discovery Class</span>
           </h2>
-          <p className="mt-4 text-slate-400 text-base sm:text-lg">
+          <p className="mt-3 sm:mt-4 text-slate-400 text-sm sm:text-lg">
             Our lead mentor visits your residence in Agra. Your child builds their very first AI project on the spot. Zero fee, zero obligation.
           </p>
         </div>
 
-        <SpotlightCard className="p-8 sm:p-12 border-white/15 bg-slate-900/80 backdrop-blur-2xl">
+        <SpotlightCard className="p-6 sm:p-10 md:p-12 border-white/15 bg-slate-900/80 backdrop-blur-2xl rounded-3xl">
           <AnimatePresence mode="wait">
             {!isSubmitted ? (
               <motion.form

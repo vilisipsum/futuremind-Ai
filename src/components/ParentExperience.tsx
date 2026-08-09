@@ -41,23 +41,30 @@ export function ParentExperience() {
 
   useGSAP(
     () => {
-      gsap.from(".pillar-card", {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-        },
-        y: 25,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.7,
-        ease: "power2.out",
+      const cards = gsap.utils.toArray<HTMLElement>(".pillar-card");
+      cards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 25 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 90%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
       });
     },
     { scope: sectionRef }
   );
 
   return (
-    <section ref={sectionRef} className="relative py-16 sm:py-24 md:py-32 overflow-hidden">
+    <section ref={sectionRef} className="relative pt-24 sm:pt-32 pb-16 sm:pb-24 md:pb-32 overflow-hidden scroll-mt-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 md:mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">

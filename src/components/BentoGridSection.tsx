@@ -17,24 +17,31 @@ export function BentoGridSection() {
 
   useGSAP(
     () => {
-      // GSAP ScrollTrigger for Bento Grid Cards Reveal (Mobile & Desktop)
-      gsap.from(".bento-card", {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-        },
-        y: 35,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: "power3.out",
+      // Individual GSAP ScrollTrigger for each card to ensure zero dark/hidden rendering bugs
+      const cards = gsap.utils.toArray<HTMLElement>(".bento-card");
+      cards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 90%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
       });
     },
     { scope: sectionRef }
   );
 
   return (
-    <section ref={sectionRef} className="relative py-16 sm:py-24 md:py-32 overflow-hidden">
+    <section ref={sectionRef} className="relative pt-24 sm:pt-32 pb-16 sm:pb-24 md:pb-32 overflow-hidden scroll-mt-28">
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[600px] md:w-[800px] h-[300px] sm:h-[500px] bg-indigo-600/10 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none -z-10" />
 

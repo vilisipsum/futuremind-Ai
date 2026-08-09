@@ -138,7 +138,7 @@ export function InteractiveBooking() {
   };
 
   return (
-    <section id="book" className="relative py-16 sm:py-24 md:py-32 overflow-hidden">
+    <section id="book" className="relative pt-24 sm:pt-32 pb-16 sm:pb-24 md:pb-32 overflow-hidden scroll-mt-28">
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] h-[300px] sm:h-[500px] bg-cyan-600/10 rounded-full blur-[100px] sm:blur-[160px] pointer-events-none -z-10" />
 

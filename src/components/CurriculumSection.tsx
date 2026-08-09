@@ -98,16 +98,23 @@ export function CurriculumSection() {
 
   useGSAP(
     () => {
-      gsap.from(".curriculum-tab", {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 85%",
-        },
-        y: 20,
-        opacity: 0,
-        stagger: 0.08,
-        duration: 0.6,
-        ease: "power2.out",
+      const tabs = gsap.utils.toArray<HTMLElement>(".curriculum-tab");
+      tabs.forEach((tab) => {
+        gsap.fromTo(
+          tab,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: tab,
+              start: "top 90%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
       });
     },
     { scope: sectionRef }
@@ -117,7 +124,7 @@ export function CurriculumSection() {
   const IconComponent = currentLevel.icon;
 
   return (
-    <section ref={sectionRef} id="curriculum" className="relative py-16 sm:py-24 md:py-32 bg-[#020409]">
+    <section ref={sectionRef} id="curriculum" className="relative pt-24 sm:pt-32 pb-16 sm:pb-24 md:pb-32 bg-[#020409] scroll-mt-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, MessageCircle, Mail, ShieldCheck } from "lucide-react";
+import { MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "./ui/BrandLogo";
 import { SITE_CONFIG } from "@/lib/config";
 
@@ -103,10 +103,6 @@ export function Footer() {
                 <MessageCircle className="h-4 w-4 text-emerald-400" />
                 WhatsApp: {SITE_CONFIG.displayPhone}
               </a>
-              <div className="flex items-center gap-2 text-xs text-slate-400 px-1">
-                <Mail className="h-3.5 w-3.5 text-indigo-400" />
-                {SITE_CONFIG.email}
-              </div>
             </div>
           </div>
         </div>

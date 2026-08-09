@@ -20,7 +20,7 @@ export function WhatsAppConcierge() {
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.95 }}
       aria-label="Chat with Agra Mentor on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full bg-emerald-500 px-4 py-3 text-white font-semibold text-xs shadow-2xl shadow-emerald-500/40 hover:bg-emerald-400 transition cursor-pointer"
+      className="fixed bottom-5 left-5 sm:bottom-6 sm:left-6 z-40 flex items-center gap-2.5 rounded-full bg-emerald-500 px-3.5 sm:px-4 py-2.5 sm:py-3 text-white font-semibold text-xs shadow-2xl shadow-emerald-500/40 hover:bg-emerald-400 transition cursor-pointer border border-emerald-400/30"
     >
       <span className="relative flex h-2.5 w-2.5">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -88,11 +89,23 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[#04060d] text-slate-50">
         <JsonLd />
         {children}
         <Analytics />
         <SpeedInsights />
+        <Script
+          src="https://chatzy-kb-store.s3.amazonaws.com/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c"
+          id="e9687285-2e74-4f23-8560-25aa36ae7daa"
+          className="chatzy_widget_script"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

@@ -275,7 +275,7 @@ export function StudentGallerySection() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="gallery" className="relative py-16 sm:py-24 md:py-32 bg-[#02050e] overflow-hidden">
+    <section id="gallery" className="relative pt-20 sm:pt-28 md:pt-32 pb-12 sm:pb-24 bg-[#02050e] overflow-hidden scroll-mt-28">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 right-0 w-[320px] sm:w-[600px] h-[300px] sm:h-[500px] bg-indigo-600/10 rounded-full blur-[100px] sm:blur-[160px] pointer-events-none -z-10" />
       <div className="absolute bottom-10 left-10 w-[300px] sm:w-[500px] h-[250px] sm:h-[400px] bg-cyan-600/10 rounded-full blur-[90px] sm:blur-[140px] pointer-events-none -z-10" />

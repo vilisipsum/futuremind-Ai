@@ -99,7 +99,7 @@ export function NineSkillsSection() {
             ease: "power2.out",
             scrollTrigger: {
               trigger: card,
-              start: "top 90%",
+              start: "top 92%",
               toggleActions: "play none none none",
             },
           }
@@ -110,18 +110,18 @@ export function NineSkillsSection() {
   );
 
   return (
-    <section ref={sectionRef} className="relative pt-20 sm:pt-28 pb-16 sm:pb-24 bg-[#030611] overflow-hidden scroll-mt-28">
+    <section ref={sectionRef} className="relative pt-16 sm:pt-24 pb-12 sm:pb-20 bg-[#030611] overflow-hidden scroll-mt-28">
       {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] h-[300px] sm:h-[450px] bg-indigo-600/10 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[600px] md:w-[700px] h-[280px] sm:h-[450px] bg-indigo-600/10 rounded-full blur-[90px] sm:blur-[140px] pointer-events-none -z-10" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
-            <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+            <Sparkles className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
             What Children Learn
           </div>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight break-words">
             Nine Skills That Shape <br className="hidden sm:inline" />
             <span className="gradient-text-cyan">The Next Ten Years.</span>
           </h2>
@@ -131,24 +131,24 @@ export function NineSkillsSection() {
         </div>
 
         {/* 3x3 Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {skillsData.map((skill) => {
             const Icon = skill.icon;
             return (
               <SpotlightCard
                 key={skill.title}
-                className="skill-card p-6 sm:p-7 rounded-3xl border-white/10 bg-slate-950/70 flex flex-col justify-between"
+                className="skill-card p-5 sm:p-7 rounded-3xl border-white/10 bg-slate-950/70 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className={`flex h-11 w-11 items-center justify-center rounded-2xl border ${skill.accent}`}>
+                  <div className="flex items-center justify-between mb-4 sm:mb-5">
+                    <div className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border ${skill.accent}`}>
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">
+                    <span className="text-[10px] sm:text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">
                       {skill.tag}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2 leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-white mb-2 leading-snug">
                     {skill.title}
                   </h3>
                   <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">

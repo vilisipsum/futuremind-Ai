@@ -80,6 +80,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  other: {
+    "geo.region": "IN-UP",
+    "geo.placename": "Agra, Uttar Pradesh, India",
+    "geo.position": "27.1767;78.0081",
+    ICBM: "27.1767, 78.0081",
+  },
 };
 
 export default function RootLayout({

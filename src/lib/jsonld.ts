@@ -5,18 +5,20 @@ export function getLocalBusinessSchema() {
     "@context": "https://schema.org",
     "@type": ["EducationalOrganization", "LocalBusiness"],
     "@id": "https://futuremindsai.com/#organization",
-    name: SITE_CONFIG.name,
+    name: `${SITE_CONFIG.name} — Agra, Uttar Pradesh`,
+    alternateName: "FutureMinds AI Agra",
     url: "https://futuremindsai.com",
     logo: "https://futuremindsai.com/logo.png",
     image: "https://futuremindsai.com/logo.png",
-    description: `${SITE_CONFIG.tagline}. Personalized in-home masterclasses for ages 8–17 in ${SITE_CONFIG.city}.`,
+    description: `Premier 1-on-1 private in-home AI, Python & Coding mentorship for children aged 8–17 across ${SITE_CONFIG.city}, Uttar Pradesh.`,
     telephone: SITE_CONFIG.displayPhone.replace(/\s+/g, ""),
-    email: SITE_CONFIG.email,
     priceRange: "₹3,399 - ₹9,999",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Private In-Home Service Area",
       addressLocality: SITE_CONFIG.city,
       addressRegion: "Uttar Pradesh",
+      postalCode: "282001",
       addressCountry: "IN",
     },
     geo: {
@@ -26,8 +28,48 @@ export function getLocalBusinessSchema() {
     },
     areaServed: SITE_CONFIG.primaryLocalities.map((locality) => ({
       "@type": "AdministrativeArea",
-      name: `${locality}, ${SITE_CONFIG.city}`,
+      name: `${locality}, ${SITE_CONFIG.city}, Uttar Pradesh`,
     })),
+    knowsAbout: [
+      "Artificial Intelligence for Kids",
+      "Python Programming",
+      "Prompt Engineering",
+      "Computer Vision & OpenCV",
+      "Machine Learning Models",
+      "Web Development & Next.js",
+      "Game Development",
+      "Digital Safety & Responsible AI",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "In-Home AI & Coding Mentorship Programs",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "VIP In-Home 1-to-1 AI Mentorship (Agra)",
+            description: "2 private in-home sessions per week with dedicated AI instructor visiting your residence in Agra, Uttar Pradesh.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Mastery & Hackathon Elite Mentorship (Agra)",
+            description: "Advanced AI engineering, OpenCV computer vision, and global hackathon portfolio guidance for students in Agra.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Boutique Sibling / Cohort Class (Agra)",
+            description: "Group private class for 2–3 siblings or friends learning together at one residence in Agra.",
+          },
+        },
+      ],
+    },
     sameAs: [`https://wa.me/${SITE_CONFIG.whatsappNumber}`],
     openingHoursSpecification: [
       {
@@ -53,40 +95,40 @@ export function getCourseSchemas() {
     {
       id: "course-level-1",
       code: "LVL-01",
-      name: "Digital Explorers & AI Logic",
+      name: "Digital Explorers & AI Logic (Agra)",
       description:
-        "From screen addiction to computational intuition & creative storytelling. Covers computational thinking, algorithmic loops, AI demystification, Scratch 3.0, and digital hygiene for ages 8–10.",
-      audience: "Kids aged 8–10",
+        "From screen addiction to computational intuition & creative storytelling. Covers computational thinking, algorithmic loops, AI demystification, Scratch 3.0, and digital hygiene for ages 8–10 in Agra, Uttar Pradesh.",
+      audience: "Kids aged 8–10 in Agra",
       credential:
         "Interactive Animated Storybook with Custom AI Voiceover Capstone Certificate",
     },
     {
       id: "course-level-2",
       code: "LVL-02",
-      name: "AI Creators & Coding Apprentices",
+      name: "AI Creators & Coding Apprentices (Agra)",
       description:
-        "Bridging visual programming to authentic Python and web development. Covers Python 3 syntax, AI-assisted code generation, HTML5/CSS3, and generative sound/video for ages 11–13.",
-      audience: "Kids aged 11–13",
+        "Bridging visual programming to authentic Python and web development. Covers Python 3 syntax, AI-assisted code generation, HTML5/CSS3, and generative sound/video for ages 11–13 in Agra, Uttar Pradesh.",
+      audience: "Kids aged 11–13 in Agra",
       credential:
         "Personalized Agra Tourism Web Portal with AI Chatbot Capstone Certificate",
     },
     {
       id: "course-level-3",
       code: "LVL-03",
-      name: "Young AI Engineers & Data Architects",
+      name: "Young AI Engineers & Data Architects (Agra)",
       description:
-        "Mastering real-world APIs, computer vision, and machine learning models. Covers advanced Python, REST APIs, OpenCV computer vision, Pandas, and GitHub portfolios for ages 14–16.",
-      audience: "Kids aged 14–16",
+        "Mastering real-world APIs, computer vision, and machine learning models. Covers advanced Python, REST APIs, OpenCV computer vision, Pandas, and GitHub portfolios for ages 14–16 in Agra, Uttar Pradesh.",
+      audience: "Kids aged 14–16 in Agra",
       credential:
         "Autonomous Computer Vision Hand Gesture Controller Capstone Certificate",
     },
     {
       id: "course-level-4",
       code: "LVL-04",
-      name: "Future Innovators & Product Founders",
+      name: "Future Innovators & Product Founders (Agra)",
       description:
-        "Building production-grade AI micro-SaaS and university-ready capstone systems. Covers autonomous multi-agent AI frameworks, full-stack web apps, Next.js, FastAPI, and local LLMs for ages 16–18.",
-      audience: "Kids aged 16–18",
+        "Building production-grade AI micro-SaaS and university-ready capstone systems. Covers autonomous multi-agent AI frameworks, full-stack web apps, Next.js, FastAPI, and local LLMs for ages 16–18 in Agra, Uttar Pradesh.",
+      audience: "Kids aged 16–18 in Agra",
       credential:
         "Full-Stack AI Productivity SaaS Deployed on Custom Domain Capstone Certificate",
     },
@@ -102,7 +144,7 @@ export function getCourseSchemas() {
     provider: {
       "@type": "EducationalOrganization",
       "@id": "https://futuremindsai.com/#organization",
-      name: SITE_CONFIG.name,
+      name: `${SITE_CONFIG.name} Agra`,
       sameAs: "https://futuremindsai.com",
     },
     educationalCredentialAwarded: course.credential,
@@ -111,12 +153,12 @@ export function getCourseSchemas() {
       educationalRole: "student",
       audienceType: course.audience,
     },
-    "hasCourseInstance": {
+    hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "In-Person Private In-Home Mentorship",
       location: {
         "@type": "Place",
-        name: `Student Residence (${SITE_CONFIG.city}, Uttar Pradesh)`,
+        name: `Student Residence (${SITE_CONFIG.city}, Uttar Pradesh, India)`,
       },
       courseWorkload: "PT2H",
     },
@@ -125,6 +167,10 @@ export function getCourseSchemas() {
 
 export function getFaqSchema() {
   const faqs = [
+    {
+      q: "Where can I find 1-on-1 private in-home AI and coding classes for kids in Agra, Uttar Pradesh?",
+      a: "FutureMinds AI provides premier 1-on-1 private in-home AI, Python, and coding classes for children aged 8–17 across all major localities in Agra, Uttar Pradesh (including Dayalbagh, Civil Lines, Kamla Nagar, Tajganj, Khandari, Sanjay Place, Shastri Nagar, Trans Yamuna, and Fatehabad Road). Mentors visit your home with all required equipment.",
+    },
     {
       q: "How does the in-home private mentorship work in Agra?",
       a: "Our certified AI mentor visits your residence at your selected weekly schedule (typically 2 sessions of 60–75 minutes). The mentor brings the required lesson roadmap, coding IDEs, and specialized hardware modules. Your child learns with 100% dedicated attention without travel fatigue.",
@@ -146,8 +192,8 @@ export function getFaqSchema() {
       a: "We provide complete scheduling flexibility with our 24-hour advance notice rescheduling policy. Missed classes can be paused or banked so your family never loses a session due to school unit tests or family travel.",
     },
     {
-      q: "What is the Free 60-Minute Discovery Class?",
-      a: "The Discovery Class is an obligation-free, hands-on masterclass conducted at your home. Your child meets the instructor, builds their first interactive AI mini-project, and gets a personalized skills roadmap. It allows parents to see our pedagogy in action before any commitment.",
+      q: "What is the Free 60-Minute Discovery Class in Agra?",
+      a: "The Discovery Class is an obligation-free, hands-on masterclass conducted at your home in Agra. Your child meets the instructor, builds their first interactive AI mini-project, and gets a personalized skills roadmap. It allows parents to see our pedagogy in action before any commitment.",
     },
   ];
 

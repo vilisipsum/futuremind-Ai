@@ -133,28 +133,28 @@ export function PricingSection() {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch pt-4">
           {tiers.map((tier) => (
             <SpotlightCard
               key={tier.name}
-              className={`pricing-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between relative transition-all duration-300 ${
+              className={`pricing-card rounded-3xl flex flex-col justify-between relative transition-all duration-300 ${
                 tier.highlight
-                  ? "bg-slate-900/90 border-cyan-500/50 shadow-2xl shadow-cyan-500/20 ring-1 ring-cyan-500/30"
-                  : "bg-slate-950/60 border-white/10"
+                  ? "bg-slate-900/90 border-cyan-500/50 shadow-2xl shadow-cyan-500/20 ring-1 ring-cyan-500/30 px-6 pb-6 pt-9 sm:px-8 sm:pb-8 sm:pt-10"
+                  : "bg-slate-950/60 border-white/10 p-6 sm:p-8"
               }`}
             >
               {tier.highlight && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-bold text-[11px] uppercase tracking-wider shadow-lg">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-bold text-[11px] uppercase tracking-wider shadow-lg z-10 whitespace-nowrap">
                   ⚡ {tier.badge}
                 </div>
               )}
 
               <div className="space-y-6">
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-xl font-bold text-white">{tier.name}</h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 className="text-xl font-bold text-white leading-tight">{tier.name}</h3>
                     {!tier.highlight && (
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400">
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400 shrink-0">
                         {tier.badge}
                       </span>
                     )}

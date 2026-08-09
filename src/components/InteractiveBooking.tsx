@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   MapPin,
   User,
-  Mail,
   Copy,
   Check,
   RotateCcw,
@@ -369,8 +368,8 @@ export function InteractiveBooking() {
                     transition={{ delay: 0.2 }}
                     className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono"
                   >
-                    <Mail className="h-3.5 w-3.5" />
-                    Sent to: {SITE_CONFIG.adminEmail}
+                    <Check className="h-3.5 w-3.5" />
+                    Reservation Submitted Successfully
                   </motion.div>
 
                   <motion.h3

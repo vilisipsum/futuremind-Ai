@@ -7,7 +7,6 @@ import {
   Compass,
   CheckCircle2,
   ChevronDown,
-  Sparkles,
   Award,
   MonitorCheck,
   Target,
@@ -75,10 +74,6 @@ export function ApproachSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
-            <Sparkles className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
-            Our Mentorship Pedagogy
-          </div>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight break-words">
             No Theory. No Rote Learning. <br className="hidden sm:inline" />
             <span className="gradient-text-gold">Only Hands-On Building.</span>

@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   Cpu,
   Presentation,
-  Sparkles,
 } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -117,10 +116,6 @@ export function NineSkillsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
-            <Sparkles className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
-            What Children Learn
-          </div>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight break-words">
             Nine Skills That Shape <br className="hidden sm:inline" />
             <span className="gradient-text-cyan">The Next Ten Years.</span>

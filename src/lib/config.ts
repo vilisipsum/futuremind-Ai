@@ -80,9 +80,9 @@ export const SITE_CONFIG = {
   adminEmail: "asifahmed959@gmail.com",
   // Secret passcode to unlock Instructor Project Upload modal
   instructorPasscode: "futureminds7017",
-  // WhatsApp concierge number (update to your +91 Agra number for Google Business Profile NAP)
-  whatsappNumber: "17025095220",
-  displayPhone: "+1 (702) 509-5220",
+  // WhatsApp concierge number (Agra +91)
+  whatsappNumber: "917017813285",
+  displayPhone: "+91 70178 13285",
   email: "asifahmed959@gmail.com",
   tagline: "Agra's Premier 1-on-1 AI & Technology Mentorship for Kids",
   targetAges: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17],

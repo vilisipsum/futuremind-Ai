@@ -132,6 +132,27 @@ export function PricingSection() {
           </div>
         </div>
 
+        {/* December 2026 Winter AI Bootcamp Callout */}
+        <div className="mb-8 p-5 sm:p-6 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-indigo-500/10 to-cyan-500/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              <Sparkles className="h-3.5 w-3.5" /> December 2026 Winter Break Special (Agra)
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold text-white">
+              2-Week Winter AI &amp; Python Bootcamp — ₹4,999 / student
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300">
+              Small neighborhood cohorts (5–8 kids) in Civil Lines, Dayalbagh &amp; Tajganj. Build &amp; deploy a live AI project before Jan 1.
+            </p>
+          </div>
+          <a
+            href="#book"
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20"
+          >
+            Claim Winter Seat <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
           {tiers.map((tier) => (

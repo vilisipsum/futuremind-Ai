@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
@@ -32,9 +31,13 @@ export const metadata: Metadata = {
     "FutureMinds AI",
     "robotics and AI for kids Agra",
   ],
-  alternates: {
-    canonical: "https://futuremindsai.com",
-  },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+        },
+      }
+    : {}),
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
@@ -102,7 +105,6 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#04060d] text-slate-50">
-        <JsonLd />
         {children}
         <Analytics />
         <SpeedInsights />

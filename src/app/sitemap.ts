@@ -1,8 +1,16 @@
 import type { MetadataRoute } from "next";
+import { AGRA_LOCALITIES } from "@/lib/config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://futuremindsai.com";
-  const lastModified = new Date();
+  const lastModified = new Date("2026-11-30T00:00:00.000Z");
+
+  const localityEntries: MetadataRoute.Sitemap = AGRA_LOCALITIES.map((loc) => ({
+    url: `${baseUrl}/agra/${loc.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
 
   return [
     {
@@ -11,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1.0,
     },
+    ...localityEntries,
     {
       url: `${baseUrl}/child-safety`,
       lastModified,

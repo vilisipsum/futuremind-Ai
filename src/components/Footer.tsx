@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "./ui/BrandLogo";
-import { SITE_CONFIG } from "@/lib/config";
+import { AGRA_LOCALITIES, SITE_CONFIG } from "@/lib/config";
 
 export function Footer() {
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
@@ -21,8 +21,19 @@ export function Footer() {
               Agra&apos;s premier personalized in-home AI, Coding, and Algorithmic Thinking Academy for students aged 8–17.
             </p>
             <div className="flex items-center gap-2 text-xs text-indigo-300 font-mono">
-              <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+              <MapPin className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
               Serving Civil Lines, Dayalbagh, Fatehabad Rd &amp; Greater Agra
+            </div>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {AGRA_LOCALITIES.map((loc) => (
+                <Link
+                  key={loc.slug}
+                  href={`/agra/${loc.slug}`}
+                  className="text-[11px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/30 transition"
+                >
+                  {loc.name}
+                </Link>
+              ))}
             </div>
           </div>
 

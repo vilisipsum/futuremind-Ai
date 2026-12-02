@@ -4,7 +4,7 @@ import { HomeClient } from "@/components/HomeClient";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "https://futuremindsai.com",
+    canonical: "https://www.futuremindsai.online",
   },
 };
 

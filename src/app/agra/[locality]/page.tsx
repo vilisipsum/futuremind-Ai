@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: LocalityPageProps): Promise<M
   const info = AGRA_LOCALITIES.find((l) => l.slug === locality);
   if (!info) return {};
 
-  const url = `https://futuremindsai.com/agra/${info.slug}`;
+  const url = `https://www.futuremindsai.online/agra/${info.slug}`;
   const title = `1-on-1 AI & Coding Home Tuition in ${info.name}, Agra`;
   const description = `Private in-home AI, Python, and Coding mentorship for kids aged 8-17 in ${info.name}, Agra (${info.landmarks}). Book a free 60-min discovery class at your residence.`;
 
@@ -72,10 +72,10 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
   const localJsonLd = {
     "@context": "https://schema.org",
     "@type": ["EducationalOrganization", "LocalBusiness"],
-    "@id": `https://futuremindsai.com/agra/${info.slug}#business`,
+    "@id": `https://www.futuremindsai.online/agra/${info.slug}#business`,
     name: `${SITE_CONFIG.name} - ${info.name}, Agra`,
-    url: `https://futuremindsai.com/agra/${info.slug}`,
-    image: "https://futuremindsai.com/logo.png",
+    url: `https://www.futuremindsai.online/agra/${info.slug}`,
+    image: "https://www.futuremindsai.online/logo.png",
     telephone: SITE_CONFIG.displayPhone.replace(/\s+/g, ""),
     priceRange: "₹3,399 - ₹9,999",
     address: {

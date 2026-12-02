@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://futuremindsai.com"),
+  metadataBase: new URL("https://www.futuremindsai.online"),
   title: {
     default: "FutureMinds AI | Premier 1-on-1 AI & Coding Mentorship in Agra",
     template: "%s | FutureMinds AI",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: "FutureMinds AI | Premier 1-on-1 AI & Coding Mentorship in Agra",
     description:
       "Teach your child to create with AI. Personalized in-home masterclasses for ages 8–17 in Agra.",
-    url: "https://futuremindsai.com",
+    url: "https://www.futuremindsai.online",
     siteName: "FutureMinds AI",
     locale: "en_IN",
     type: "website",

@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "Child Safety & AI Ethics Charter",
   description: "Our comprehensive safety protocol, verified mentor standards, and ethical AI curriculum for kids in Agra.",
   alternates: {
-    canonical: "https://futuremindsai.com/child-safety",
+    canonical: "https://www.futuremindsai.online/child-safety",
   },
   openGraph: {
     title: "Child Safety & AI Ethics Charter | FutureMinds AI",
     description: "Our comprehensive safety protocol, verified mentor standards, and ethical AI curriculum for kids in Agra.",
-    url: "https://futuremindsai.com/child-safety",
+    url: "https://www.futuremindsai.online/child-safety",
   },
   twitter: {
     card: "summary_large_image",

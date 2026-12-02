@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://futuremindsai.com/sitemap.xml",
+    sitemap: "https://www.futuremindsai.online/sitemap.xml",
   };
 }

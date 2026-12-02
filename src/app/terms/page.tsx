@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "Terms of Service & Enrollment Agreement",
   description: "Terms of service, in-home class policies, and student intellectual property rights for FutureMinds AI.",
   alternates: {
-    canonical: "https://futuremindsai.com/terms",
+    canonical: "https://www.futuremindsai.online/terms",
   },
   openGraph: {
     title: "Terms of Service & Enrollment Agreement | FutureMinds AI",
     description: "Terms of service, in-home class policies, and student intellectual property rights for FutureMinds AI.",
-    url: "https://futuremindsai.com/terms",
+    url: "https://www.futuremindsai.online/terms",
   },
   twitter: {
     card: "summary_large_image",

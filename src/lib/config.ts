@@ -76,6 +76,7 @@ export const AGRA_LOCALITIES: AgraLocalityInfo[] = [
 
 export const SITE_CONFIG = {
   name: "FutureMinds AI",
+  siteUrl: "https://www.futuremindsai.online",
   city: "Agra",
   adminEmail: "asifahmed959@gmail.com",
   // Secret passcode to unlock Instructor Project Upload modal

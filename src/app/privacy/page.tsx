@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Child data protection, parent confidentiality, and privacy policy for FutureMinds AI.",
   alternates: {
-    canonical: "https://futuremindsai.com/privacy",
+    canonical: "https://www.futuremindsai.online/privacy",
   },
   openGraph: {
     title: "Privacy Policy | FutureMinds AI",
     description: "Child data protection, parent confidentiality, and privacy policy for FutureMinds AI.",
-    url: "https://futuremindsai.com/privacy",
+    url: "https://www.futuremindsai.online/privacy",
   },
   twitter: {
     card: "summary_large_image",

@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "Cookie Policy",
   description: "Cookie usage policy, digital hygiene, and preference management for FutureMinds AI.",
   alternates: {
-    canonical: "https://futuremindsai.com/cookies",
+    canonical: "https://www.futuremindsai.online/cookies",
   },
   openGraph: {
     title: "Cookie Policy | FutureMinds AI",
     description: "Cookie usage policy, digital hygiene, and preference management for FutureMinds AI.",
-    url: "https://futuremindsai.com/cookies",
+    url: "https://www.futuremindsai.online/cookies",
   },
   twitter: {
     card: "summary_large_image",

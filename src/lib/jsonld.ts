@@ -4,12 +4,12 @@ export function getLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
     "@type": ["EducationalOrganization", "LocalBusiness"],
-    "@id": "https://futuremindsai.com/#organization",
+    "@id": "https://www.futuremindsai.online/#organization",
     name: `${SITE_CONFIG.name} — Agra, Uttar Pradesh`,
     alternateName: "FutureMinds AI Agra",
-    url: "https://futuremindsai.com",
-    logo: "https://futuremindsai.com/logo.png",
-    image: "https://futuremindsai.com/logo.png",
+    url: "https://www.futuremindsai.online",
+    logo: "https://www.futuremindsai.online/logo.png",
+    image: "https://www.futuremindsai.online/logo.png",
     description: `Premier 1-on-1 private in-home AI, Python & Coding mentorship for children aged 8–17 across ${SITE_CONFIG.city}, Uttar Pradesh.`,
     telephone: SITE_CONFIG.displayPhone.replace(/\s+/g, ""),
     priceRange: "₹3,399 - ₹9,999",
@@ -137,15 +137,15 @@ export function getCourseSchemas() {
   return courses.map((course) => ({
     "@context": "https://schema.org",
     "@type": "Course",
-    "@id": `https://futuremindsai.com/#${course.id}`,
+    "@id": `https://www.futuremindsai.online/#${course.id}`,
     name: course.name,
     description: course.description,
     courseCode: course.code,
     provider: {
       "@type": "EducationalOrganization",
-      "@id": "https://futuremindsai.com/#organization",
+      "@id": "https://www.futuremindsai.online/#organization",
       name: `${SITE_CONFIG.name} Agra`,
-      sameAs: "https://futuremindsai.com",
+      sameAs: "https://www.futuremindsai.online",
     },
     educationalCredentialAwarded: course.credential,
     audience: {
@@ -200,7 +200,7 @@ export function getFaqSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://futuremindsai.com/#faq",
+    "@id": "https://www.futuremindsai.online/#faq",
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,

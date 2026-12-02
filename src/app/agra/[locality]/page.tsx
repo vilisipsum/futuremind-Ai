@@ -143,7 +143,7 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
         {/* Primary Actions */}
         <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
           <Link
-            href="/#book"
+            href={`/?locality=${encodeURIComponent(info.name)}#book`}
             className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm transition shadow-lg shadow-cyan-500/25"
           >
             <Calendar className="h-4 w-4" />

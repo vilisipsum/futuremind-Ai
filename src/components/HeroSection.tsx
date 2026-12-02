@@ -50,7 +50,7 @@ export function HeroSection() {
           >
             <Flame className="h-3.5 w-3.5 text-amber-400 animate-bounce shrink-0" />
             <span className="truncate max-w-[260px] xs:max-w-none">
-              Agra&apos;s #1 In-Home AI Mentorship — Founding Cohort Open!
+              Dec 2026 Winter AI Bootcamp &amp; 1-on-1 Slots Open in Agra!
             </span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </a>

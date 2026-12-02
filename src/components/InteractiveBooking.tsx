@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
@@ -23,6 +23,7 @@ const localities = SITE_CONFIG.primaryLocalities;
 const interests = [
   "AI & Machine Learning",
   "Python & Coding",
+  "Dec Winter AI Bootcamp (₹4,999)",
   "3D Game Development",
   "Websites & Portfolios",
   "Robotics & Hardware",
@@ -47,6 +48,24 @@ export function InteractiveBooking() {
     timestamp?: string;
   }>({});
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const locParam = params.get("locality");
+    const planParam = params.get("plan");
+    if (locParam && localities.includes(locParam)) {
+      setFormData((prev) => ({ ...prev, locality: locParam }));
+    }
+    if (planParam === "winter") {
+      setFormData((prev) => ({
+        ...prev,
+        selectedInterests: prev.selectedInterests.includes("Dec Winter AI Bootcamp (₹4,999)")
+          ? prev.selectedInterests
+          : ["Dec Winter AI Bootcamp (₹4,999)", ...prev.selectedInterests],
+      }));
+    }
+  }, []);
 
   const toggleInterest = (interest: string) => {
     setFormData((prev) => ({
@@ -105,9 +124,8 @@ export function InteractiveBooking() {
 
   const getConfirmationReceipt = () => {
     return (
-      `FUTUREMINDS AI — DISCOVERY CLASS RESERVATION\n` +
+      `FUTUREMINDS AI - DISCOVERY CLASS RESERVATION\n` +
       `Booking ID: ${bookingResult.bookingId || "CONFIRMED"}\n` +
-      `Recipient: ${SITE_CONFIG.adminEmail}\n` +
       `Parent: ${formData.parentName} (${formData.phone})\n` +
       `Student: ${formData.childName} (Age: ${formData.childAge})\n` +
       `Locality: ${formData.locality}, Agra\n` +

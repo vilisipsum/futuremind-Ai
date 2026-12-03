@@ -515,6 +515,18 @@ export function InteractiveBooking() {
                     Optional: Instant WhatsApp Desk
                   </a>
 
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(
+                      `Hi! I just booked a free 1-on-1 AI & Coding Discovery Class at home in ${formData.locality}, Agra with FutureMinds AI. If you want your child (8-17) to try it too, book here: ${SITE_CONFIG.siteUrl}/?locality=${encodeURIComponent(formData.locality)}#book (Bring a friend = ₹1,000 off both!)`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-amber-500/15 border border-amber-500/30 hover:bg-amber-500/25 text-amber-300 text-xs font-semibold flex items-center justify-center gap-2 transition"
+                  >
+                    <Sparkles className="h-4 w-4 text-amber-400" />
+                    Refer Agra Parent (₹1,000 Off)
+                  </a>
+
                   <button
                     type="button"
                     onClick={handleReset}

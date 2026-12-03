@@ -44,6 +44,11 @@ export function Footer() {
             </div>
             <ul className="space-y-2 text-sm">
               <li>
+                <Link href="/winter-bootcamp" className="text-amber-300 hover:text-amber-200 font-medium transition">
+                  Dec 2026 Winter AI Bootcamp
+                </Link>
+              </li>
+              <li>
                 <Link href="/#curriculum" className="hover:text-cyan-400 transition">
                   Level 1: Logic &amp; AI Storytelling
                 </Link>

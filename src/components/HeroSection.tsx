@@ -12,6 +12,7 @@ import {
   Flame,
 } from "lucide-react";
 import { HeroConsole } from "./HeroConsole";
+import { QuickCallbackBar } from "./QuickCallbackBar";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { SITE_CONFIG } from "@/lib/config";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -108,6 +109,9 @@ export function HeroSection() {
                 <div className="text-[9px] sm:text-[10px] text-slate-400 truncate">Age-based</div>
               </div>
             </div>
+
+            {/* 5-Second Local Callback Lead Capture */}
+            <QuickCallbackBar />
           </div>
 
           {/* Right Column: Real Hero Photo Card */}

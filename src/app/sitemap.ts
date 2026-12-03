@@ -19,6 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1.0,
     },
+    {
+      url: `${baseUrl}/winter-bootcamp`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
     ...localityEntries,
     {
       url: `${baseUrl}/child-safety`,

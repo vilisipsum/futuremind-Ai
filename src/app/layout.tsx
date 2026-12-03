@@ -18,18 +18,21 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.futuremindsai.online"),
   title: {
-    default: "FutureMinds AI | Premier 1-on-1 AI & Coding Mentorship in Agra",
+    default: "FutureMinds AI | 1-on-1 AI & Coding Home Tuition in Agra (Ages 8-17)",
     template: "%s | FutureMinds AI",
   },
   description:
-    "Personalized AI, Coding & Digital Technology education for children aged 8–17 in Agra. Project-based in-home classes. Don't just use technology — architect with it.",
+    "Private 1-on-1 in-home AI, Python & coding classes for kids aged 8-17 in Agra, UP. Book a free 60-min home demo or join our Dec Winter AI Bootcamp.",
   keywords: [
+    "coding classes for kids in Agra",
     "AI classes for kids Agra",
-    "coding for children Agra",
-    "AI Future Kids",
-    "home tuition AI coding Agra",
-    "FutureMinds AI",
+    "Python home tutor Agra",
+    "in-home coding tuition Agra",
+    "computer coding classes Civil Lines Agra",
+    "coding classes Dayalbagh Agra",
     "robotics and AI for kids Agra",
+    "winter coding camp Agra 2026",
+    "FutureMinds AI Agra",
   ],
   ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
     ? {

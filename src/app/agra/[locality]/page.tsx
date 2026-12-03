@@ -69,27 +69,72 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
     `Hello FutureMinds AI! I live in ${info.name}, Agra and would like to book a Free 60-Min In-Home Discovery Class / December Winter AI Bootcamp.`
   )}`;
 
-  const localJsonLd = {
-    "@context": "https://schema.org",
-    "@type": ["EducationalOrganization", "LocalBusiness"],
-    "@id": `https://www.futuremindsai.online/agra/${info.slug}#business`,
-    name: `${SITE_CONFIG.name} - ${info.name}, Agra`,
-    url: `https://www.futuremindsai.online/agra/${info.slug}`,
-    image: "https://www.futuremindsai.online/logo.png",
-    telephone: SITE_CONFIG.displayPhone.replace(/\s+/g, ""),
-    priceRange: "₹3,399 - ₹9,999",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: `${info.name}`,
-      addressLocality: "Agra",
-      addressRegion: "Uttar Pradesh",
-      addressCountry: "IN",
+  const localJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": ["EducationalOrganization", "LocalBusiness"],
+      "@id": `https://www.futuremindsai.online/agra/${info.slug}#business`,
+      name: `${SITE_CONFIG.name} - ${info.name}, Agra`,
+      url: `https://www.futuremindsai.online/agra/${info.slug}`,
+      image: "https://www.futuremindsai.online/logo.png",
+      telephone: SITE_CONFIG.displayPhone.replace(/\s+/g, ""),
+      priceRange: "₹3,399 - ₹9,999",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: `${info.name}`,
+        addressLocality: "Agra",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+      areaServed: {
+        "@type": "AdministrativeArea",
+        name: `${info.name}, Agra, Uttar Pradesh`,
+      },
     },
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: `${info.name}, Agra, Uttar Pradesh`,
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.futuremindsai.online/" },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: `${info.name}, Agra`,
+          item: `https://www.futuremindsai.online/agra/${info.slug}`,
+        },
+      ],
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: `How much do 1-on-1 AI and coding home tuition classes cost in ${info.name}, Agra?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `In ${info.name}, Agra, FutureMinds AI starts with a free 60-minute in-home discovery class. Ongoing plans are ₹3,399/month for sibling cohorts, ₹5,949/month for VIP 1-on-1 in-home mentorship (billed quarterly), or ₹4,999 for the 2-week December Winter AI Bootcamp.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `Do mentors visit homes near ${info.landmarks} in ${info.name}?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `Yes. Our vetted AI and Python mentors travel directly to residences across ${info.name} (${info.landmarks}) twice a week with all required coding roadmaps and hardware kits.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `Which age groups and school boards are supported in ${info.name}, Agra?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `We teach students aged 8 to 17 (Classes 3 to 12 across CBSE, ICSE, and IB schools such as ${info.schools}) with zero prior coding experience required.`,
+          },
+        },
+      ],
+    },
+  ];
 
   return (
     <main className="relative min-h-screen bg-[#04060d] text-slate-100 overflow-x-hidden">
@@ -115,6 +160,13 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
           <strong className="text-white">{info.name}</strong>. Ideal for students aged 8–17 from{" "}
           <span className="text-cyan-300">{info.schools}</span> who want to build real AI projects instead of passive screen time.
         </p>
+
+        {/* GEO Quick Answer Block (Front-Loaded for AI Overviews & Parents) */}
+        <div className="mt-6 p-4 sm:p-5 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 text-sm text-slate-200 leading-relaxed max-w-3xl">
+          <strong className="text-cyan-300">Quick Summary for {info.name} Parents:</strong>{" "}
+          FutureMinds AI sends a vetted 1-on-1 AI and Python mentor directly to your home in {info.name}, Agra ({info.landmarks}) for students aged 8–17. Every new family starts with a{" "}
+          <strong>free 60-minute in-home demo class</strong>. Quarterly 1-on-1 plans start at ₹5,949/month, sibling cohorts at ₹3,399/month, and the 2-week December Winter AI Bootcamp is ₹4,999. Call or WhatsApp {SITE_CONFIG.displayPhone}.
+        </div>
 
         {/* December Winter Bootcamp Callout */}
         <div className="mt-8 p-5 sm:p-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -183,6 +235,39 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
             <p className="text-sm text-slate-400 leading-relaxed">
               Vetted mentors, transparent bi-weekly video progress reports, and safe AI literacy instead of homework copying.
             </p>
+          </div>
+        </div>
+
+        {/* Visible Locality FAQ for SXO & AI Citations */}
+        <div className="mt-14 pt-10 border-t border-white/10 space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-white">
+            Frequently Asked Questions in {info.name}, Agra
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-1.5">
+              <h3 className="text-sm font-bold text-cyan-300">
+                What is the fee for home coding tuition in {info.name}?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Start with a free 60-min demo. Cohort plans are ₹3,399/mo, 1-on-1 VIP mentorship is ₹5,949/mo (quarterly), and the Dec Winter Bootcamp is ₹4,999.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-1.5">
+              <h3 className="text-sm font-bold text-cyan-300">
+                Do you cover {info.landmarks}?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Yes, mentors visit residences across {info.name} ({info.landmarks}) twice weekly with laptops/hardware lab kits.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-1.5">
+              <h3 className="text-sm font-bold text-cyan-300">
+                Does my child need prior coding experience?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                No prior coding is needed. Curriculum adapts for ages 8–17 across {info.schools} and CBSE/ICSE/IB boards.
+              </p>
+            </div>
           </div>
         </div>
 

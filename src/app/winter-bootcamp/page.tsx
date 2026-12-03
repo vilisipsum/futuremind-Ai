@@ -89,6 +89,11 @@ export default function WinterBootcampPage() {
           Turn December winter break into a career-defining milestone. In just 2 weeks, students aged 8–17 in Agra go from zero experience to deploying their own working AI chatbot or Python web app.
         </p>
 
+        <div className="mt-6 p-4 sm:p-5 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 text-sm text-slate-200 leading-relaxed max-w-3xl">
+          <strong className="text-cyan-300">Bootcamp Quick Summary:</strong>{" "}
+          The FutureMinds AI December 2026 Winter Bootcamp is a 2-week hands-on AI &amp; Python program for Agra students aged 8–17 priced at ₹4,999 per student (or ₹3,999 each when enrolling with a friend). Batches run in Civil Lines, Dayalbagh, and Tajganj. Call or WhatsApp {SITE_CONFIG.displayPhone}.
+        </div>
+
         <div className="mt-8 flex flex-col sm:flex-row gap-3.5">
           <Link
             href="/?plan=winter#book"

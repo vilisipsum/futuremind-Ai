@@ -23,7 +23,9 @@ const localities = SITE_CONFIG.primaryLocalities;
 const interests = [
   "AI & Machine Learning",
   "Python & Coding",
+  "₹999 3-Class Home Starter Pack",
   "Dec Winter AI Bootcamp (₹4,999)",
+  "CBSE/ICSE Python & AI Tuition",
   "3D Game Development",
   "Websites & Portfolios",
   "Robotics & Hardware",
@@ -63,6 +65,20 @@ export function InteractiveBooking() {
         selectedInterests: prev.selectedInterests.includes("Dec Winter AI Bootcamp (₹4,999)")
           ? prev.selectedInterests
           : ["Dec Winter AI Bootcamp (₹4,999)", ...prev.selectedInterests],
+      }));
+    } else if (planParam === "starter") {
+      setFormData((prev) => ({
+        ...prev,
+        selectedInterests: prev.selectedInterests.includes("₹999 3-Class Home Starter Pack")
+          ? prev.selectedInterests
+          : ["₹999 3-Class Home Starter Pack", ...prev.selectedInterests],
+      }));
+    } else if (planParam === "cbse") {
+      setFormData((prev) => ({
+        ...prev,
+        selectedInterests: prev.selectedInterests.includes("CBSE/ICSE Python & AI Tuition")
+          ? prev.selectedInterests
+          : ["CBSE/ICSE Python & AI Tuition", ...prev.selectedInterests],
       }));
     }
   }, []);

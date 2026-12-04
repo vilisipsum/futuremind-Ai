@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import Link from "next/link";
 import { CheckCircle2, Sparkles, ArrowRight, Shield } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -132,25 +133,47 @@ export function PricingSection() {
           </div>
         </div>
 
-        {/* December 2026 Winter AI Bootcamp Callout */}
-        <div className="mb-8 p-5 sm:p-6 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-indigo-500/10 to-cyan-500/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-              <Sparkles className="h-3.5 w-3.5" /> December 2026 Winter Break Special (Agra)
+        {/* December 2026 Tuition Offers: Winter Bootcamp + ₹999 Starter Pack */}
+        <div className="mb-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="p-5 sm:p-6 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-indigo-500/10 to-cyan-500/10 flex flex-col justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                <Sparkles className="h-3.5 w-3.5" /> December 2026 Winter Break Special
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-white">
+                2-Week Winter AI &amp; Python Bootcamp — ₹4,999
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300">
+                Small batches (5–8 kids) in Civil Lines, Dayalbagh &amp; Tajganj. Bring 1 friend = ₹1,000 off both!
+              </p>
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-white">
-              2-Week Winter AI &amp; Python Bootcamp — ₹4,999 / student
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Small neighborhood cohorts (5–8 kids) in Civil Lines, Dayalbagh &amp; Tajganj. Build &amp; deploy a live AI project before Jan 1.
-            </p>
+            <Link
+              href="/?plan=winter#book"
+              className="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20"
+            >
+              Claim Winter Seat <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <a
-            href="#book"
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20"
-          >
-            Claim Winter Seat <ArrowRight className="h-4 w-4" />
-          </a>
+
+          <div className="p-5 sm:p-6 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-slate-900 flex flex-col justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                <Sparkles className="h-3.5 w-3.5" /> Zero-Risk Trial Offer (Agra)
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-white">
+                3-Class In-Home Starter Pack — ₹999
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300">
+                Try 3 private 1-on-1 home sessions (Python, AI, or CBSE/ICSE Coding) before choosing a monthly/quarterly plan.
+              </p>
+            </div>
+            <Link
+              href="/?plan=starter#book"
+              className="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20"
+            >
+              Book ₹999 Starter Pack <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
         {/* Pricing Cards Grid */}

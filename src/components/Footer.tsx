@@ -49,6 +49,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/best-coding-classes-agra" className="text-cyan-300 hover:text-cyan-200 font-medium transition">
+                  Best Coding Classes in Agra (Guide)
+                </Link>
+              </li>
+              <li>
+                <Link href="/cbse-icse-python-tuition-agra" className="hover:text-cyan-400 transition">
+                  CBSE / ICSE Python &amp; AI Tuition
+                </Link>
+              </li>
+              <li>
                 <Link href="/#curriculum" className="hover:text-cyan-400 transition">
                   Level 1: Logic &amp; AI Storytelling
                 </Link>

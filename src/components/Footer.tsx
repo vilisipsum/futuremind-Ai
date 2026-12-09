@@ -59,6 +59,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/music-guitar-classes-agra" className="text-amber-300 hover:text-amber-200 font-medium transition">
+                  Guitar, Ukulele &amp; Singing (Nitin Nigam)
+                </Link>
+              </li>
+              <li>
                 <Link href="/#curriculum" className="hover:text-cyan-400 transition">
                   Level 1: Logic &amp; AI Storytelling
                 </Link>

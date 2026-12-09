@@ -10,6 +10,7 @@ import { BentoGridSection } from "@/components/BentoGridSection";
 import { CurriculumSection } from "@/components/CurriculumSection";
 import { StudentGallerySection } from "@/components/StudentGallerySection";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
+import { MusicMentorSection } from "@/components/MusicMentorSection";
 import { ComparisonMatrix } from "@/components/ComparisonMatrix";
 import { ParentExperience } from "@/components/ParentExperience";
 import { PricingSection } from "@/components/PricingSection";
@@ -54,6 +55,9 @@ export function HomeClient() {
 
       {/* Flagship 6-Month Real Project Roadmap */}
       <ProjectShowcase />
+
+      {/* Creative Arts Extension: Guitar, Ukulele & Singing with Nitin Nigam */}
+      <MusicMentorSection />
 
       {/* Comparison Matrix: Why Discerning Families Choose Us */}
       <ComparisonMatrix />

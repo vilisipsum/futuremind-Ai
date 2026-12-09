@@ -29,6 +29,8 @@ const interests = [
   "3D Game Development",
   "Websites & Portfolios",
   "Robotics & Hardware",
+  "Guitar / Ukulele Tuition",
+  "Singing & Vocal Coaching",
   "Safe Digital Skills",
 ];
 
@@ -79,6 +81,15 @@ export function InteractiveBooking() {
         selectedInterests: prev.selectedInterests.includes("CBSE/ICSE Python & AI Tuition")
           ? prev.selectedInterests
           : ["CBSE/ICSE Python & AI Tuition", ...prev.selectedInterests],
+      }));
+    } else if (planParam === "music") {
+      setFormData((prev) => ({
+        ...prev,
+        selectedInterests: [
+          "Guitar / Ukulele Tuition",
+          "Singing & Vocal Coaching",
+          "₹999 3-Class Home Starter Pack",
+        ],
       }));
     }
   }, []);

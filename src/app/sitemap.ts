@@ -37,6 +37,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.95,
     },
+    {
+      url: `${baseUrl}/music-guitar-classes-agra`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
     ...localityEntries,
     {
       url: `${baseUrl}/child-safety`,

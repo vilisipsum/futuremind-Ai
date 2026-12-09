@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
+import { WebMcpRegistration } from "@/components/WebMcpRegistration";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,11 +19,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.futuremindsai.online"),
   title: {
-    default: "FutureMinds AI | 1-on-1 AI & Coding Home Tuition in Agra (Ages 8-17)",
-    template: "%s | FutureMinds AI",
+    default: "Coding & AI Classes for Kids in Agra | Free 60-Min Home Demo | FutureMinds AI",
+    template: "%s | FutureMinds AI Agra",
   },
   description:
-    "Private 1-on-1 in-home AI, Python & coding classes for kids aged 8-17 in Agra, UP. Book a free 60-min home demo or join our Dec Winter AI Bootcamp.",
+    "1-on-1 in-home AI, Python & CBSE/ICSE coding tuition in Agra (Ages 8-17). Free 60-min home demo, ₹999 3-class starter pack & Dec Winter Bootcamp. Call +91 70178 13285.",
   keywords: [
     "coding classes for kids in Agra",
     "AI classes for kids Agra",
@@ -108,6 +109,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#04060d] text-slate-50">
+        <WebMcpRegistration />
         {children}
         <Analytics />
         <SpeedInsights />

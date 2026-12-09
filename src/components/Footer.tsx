@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, MessageCircle, ShieldCheck } from "lucide-react";
+import { MapPin, MessageCircle, ShieldCheck, Phone, Clock } from "lucide-react";
 import { BrandLogo } from "./ui/BrandLogo";
 import { AGRA_LOCALITIES, SITE_CONFIG } from "@/lib/config";
 
@@ -121,6 +121,13 @@ export function Footer() {
             </p>
             <div className="space-y-2 pt-1">
               <a
+                href={SITE_CONFIG.telHref}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 hover:bg-cyan-500/20 text-xs font-semibold transition"
+              >
+                <Phone className="h-4 w-4 text-cyan-400" />
+                Call Mentor: {SITE_CONFIG.displayPhone}
+              </a>
+              <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -129,6 +136,10 @@ export function Footer() {
                 <MessageCircle className="h-4 w-4 text-emerald-400" />
                 WhatsApp: {SITE_CONFIG.displayPhone}
               </a>
+              <div className="flex items-center gap-2 text-[11px] text-slate-400 pt-1">
+                <Clock className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                Open Daily: Mon–Sun, 9:00 AM – 8:00 PM IST
+              </div>
             </div>
           </div>
         </div>

@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X, Phone } from "lucide-react";
 import { BrandLogo } from "./ui/BrandLogo";
+import { SITE_CONFIG } from "@/lib/config";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -55,6 +56,13 @@ export function Navbar() {
 
           {/* Action CTAs */}
           <div className="hidden sm:flex items-center gap-3">
+            <a
+              href={SITE_CONFIG.telHref}
+              className="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200 transition"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              {SITE_CONFIG.displayPhone}
+            </a>
             <Link
               href="/#book"
               className="relative group overflow-hidden rounded-full p-[1px] font-semibold text-xs transition active:scale-95"
@@ -122,6 +130,13 @@ export function Navbar() {
             >
               FAQ
             </Link>
+            <a
+              href={SITE_CONFIG.telHref}
+              className="w-full text-center flex items-center justify-center gap-2 py-2.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-200 font-semibold text-xs"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              Call {SITE_CONFIG.displayPhone}
+            </a>
             <Link
               href="/#book"
               onClick={() => setMobileMenuOpen(false)}

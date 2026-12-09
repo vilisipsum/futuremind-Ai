@@ -95,6 +95,15 @@ export function QuickCallbackBar() {
         </button>
       </div>
       {error && <p className="text-[11px] text-rose-400 px-1">{error}</p>}
+      <div className="flex items-center justify-between text-[11px] text-slate-400 px-1 pt-0.5">
+        <span>Open Mon–Sun, 9 AM – 8 PM (Agra)</span>
+        <a
+          href={SITE_CONFIG.telHref}
+          className="text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2"
+        >
+          Call {SITE_CONFIG.displayPhone}
+        </a>
+      </div>
     </form>
   );
 }

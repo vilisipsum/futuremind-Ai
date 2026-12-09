@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
   Calendar,
+  Phone,
 } from "lucide-react";
 import { AGRA_LOCALITIES, SITE_CONFIG } from "@/lib/config";
 import { Navbar } from "@/components/Navbar";
@@ -29,8 +30,8 @@ export async function generateMetadata({ params }: LocalityPageProps): Promise<M
   if (!info) return {};
 
   const url = `https://www.futuremindsai.online/agra/${info.slug}`;
-  const title = `1-on-1 AI & Coding Home Tuition in ${info.name}, Agra`;
-  const description = `Private in-home AI, Python, and Coding mentorship for kids aged 8-17 in ${info.name}, Agra (${info.landmarks}). Book a free 60-min discovery class at your residence.`;
+  const title = `1-on-1 AI & Coding Home Tuition in ${info.name}, Agra (${info.pinCode}) | Free Demo`;
+  const description = `Private in-home AI, Python & CBSE/ICSE coding classes in ${info.name}, Agra (${info.landmarks}). Ages 8-17. Free 60-min demo or ₹999 3-class starter pack. Call +91 70178 13285.`;
 
   return {
     title,
@@ -162,10 +163,16 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
         </p>
 
         {/* GEO Quick Answer Block (Front-Loaded for AI Overviews & Parents) */}
-        <div className="mt-6 p-4 sm:p-5 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 text-sm text-slate-200 leading-relaxed max-w-3xl">
-          <strong className="text-cyan-300">Quick Summary for {info.name} Parents:</strong>{" "}
-          FutureMinds AI sends a vetted 1-on-1 AI and Python mentor directly to your home in {info.name}, Agra ({info.landmarks}) for students aged 8–17. Every new family starts with a{" "}
-          <strong>free 60-minute in-home demo class</strong>. Quarterly 1-on-1 plans start at ₹5,949/month, sibling cohorts at ₹3,399/month, and the 2-week December Winter AI Bootcamp is ₹4,999. Call or WhatsApp {SITE_CONFIG.displayPhone}.
+        <div className="mt-6 p-4 sm:p-5 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 text-sm text-slate-200 leading-relaxed max-w-3xl space-y-2">
+          <p>
+            <strong className="text-cyan-300">Quick Summary for {info.name} ({info.pinCode}) Parents:</strong>{" "}
+            FutureMinds AI sends a vetted 1-on-1 AI and Python mentor directly to your home in {info.name}, Agra ({info.landmarks}) for students aged 8–17. Every new family starts with a{" "}
+            <strong>free 60-minute in-home demo class</strong> or our <strong>₹999 3-Class Starter Pack</strong>. Quarterly 1-on-1 plans start at ₹5,949/month, sibling cohorts at ₹3,399/month, and the 2-week December Winter AI Bootcamp is ₹4,999.
+          </p>
+          <p className="text-slate-300">{info.areaProfile}</p>
+          <p className="text-xs text-amber-300 font-semibold">
+            Most Popular in {info.name}: {info.popularTrack}
+          </p>
         </div>
 
         {/* December Winter Bootcamp Callout */}
@@ -210,6 +217,13 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
           >
             <MessageCircle className="h-4 w-4 text-emerald-400" />
             WhatsApp {info.name} Mentor
+          </a>
+          <a
+            href={SITE_CONFIG.telHref}
+            className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-semibold text-sm transition"
+          >
+            <Phone className="h-4 w-4 text-cyan-400" />
+            Call {SITE_CONFIG.displayPhone}
           </a>
         </div>
 

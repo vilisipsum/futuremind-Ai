@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { SpotlightCard } from "./ui/SpotlightCard";
 import { SITE_CONFIG } from "@/lib/config";
+import { BOOKING_FALLBACK, submitBooking, type BookingAttempt, type BookingReceipt } from "@/lib/booking-client";
 
 const localities = SITE_CONFIG.primaryLocalities;
 
@@ -46,11 +47,9 @@ export function InteractiveBooking() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [bookingResult, setBookingResult] = useState<{
-    bookingId?: string;
-    timestamp?: string;
-  }>({});
+  const [bookingResult, setBookingResult] = useState<BookingReceipt | null>(null);
+  const [submissionError, setSubmissionError] = useState("");
+  const attempt = useRef<BookingAttempt | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -105,54 +104,26 @@ export function InteractiveBooking() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    const submittedForm = formData;
     setIsSubmitting(true);
-
+    setSubmissionError("");
     try {
-      // 1. Send submission to Next.js API Route for email dispatch & logging
-      const response = await fetch("/api/book", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      // 2. Cache in localStorage for client persistence
-      try {
-        const existing = JSON.parse(localStorage.getItem("futureminds_leads") || "[]");
-        const newLead = {
-          ...formData,
-          bookingId: data.bookingId || `FM-${Date.now()}`,
-          timestamp: new Date().toISOString(),
-        };
-        localStorage.setItem("futureminds_leads", JSON.stringify([...existing, newLead]));
-      } catch {
-        // Safe fallback
-      }
-
-      setBookingResult({
-        bookingId: data.bookingId || `FM-${Date.now().toString(36).toUpperCase()}`,
-        timestamp: data.timestamp || new Date().toLocaleTimeString(),
-      });
+      const receipt = await submitBooking(submittedForm, attempt);
+      setFormData(submittedForm);
+      setBookingResult(receipt);
     } catch {
-      // Fallback booking confirmation ID
-      setBookingResult({
-        bookingId: `FM-${Date.now().toString(36).toUpperCase()}`,
-        timestamp: new Date().toLocaleTimeString(),
-      });
+      setSubmissionError(BOOKING_FALLBACK);
     } finally {
-      // Smooth cinematic finish transition
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setIsSubmitted(true);
-      }, 700);
+      setIsSubmitting(false);
     }
   };
 
   const getConfirmationReceipt = () => {
+    if (!bookingResult) return "";
     return (
-      `FUTUREMINDS AI - DISCOVERY CLASS RESERVATION\n` +
-      `Booking ID: ${bookingResult.bookingId || "CONFIRMED"}\n` +
+      `FUTUREMINDS AI - DISCOVERY CLASS REQUEST\n` +
+      `Booking ID: ${bookingResult.bookingId}\n` +
       `Parent: ${formData.parentName} (${formData.phone})\n` +
       `Student: ${formData.childName} (Age: ${formData.childAge})\n` +
       `Locality: ${formData.locality}, Agra\n` +
@@ -168,8 +139,9 @@ export function InteractiveBooking() {
   };
 
   const handleReset = () => {
-    setIsSubmitted(false);
-    setBookingResult({});
+    setBookingResult(null);
+    setSubmissionError("");
+    attempt.current = null;
     setFormData({
       parentName: "",
       phone: "",
@@ -203,7 +175,7 @@ export function InteractiveBooking() {
 
         <SpotlightCard className="p-6 sm:p-10 md:p-12 border-white/15 bg-slate-900/80 backdrop-blur-2xl rounded-3xl">
           <AnimatePresence mode="wait">
-            {!isSubmitted ? (
+            {!bookingResult ? (
               <motion.form
                 key="form"
                 initial={{ opacity: 0, y: 15 }}
@@ -354,6 +326,19 @@ export function InteractiveBooking() {
                   </div>
                 </div>
 
+                {submissionError && (
+                  <div role="alert" className="rounded-xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-200">
+                    <p>{submissionError}</p>
+                    <a
+                      href={"https://wa.me/" + SITE_CONFIG.whatsappNumber}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block font-semibold underline underline-offset-2"
+                    >
+                      Contact FutureMinds AI on WhatsApp
+                    </a>
+                  </div>
+                )}
                 {/* Submit Action */}
                 <button
                   type="submit"
@@ -363,19 +348,19 @@ export function InteractiveBooking() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="h-5 w-5 animate-spin" />
-                      Dispatched to Agra Admissions Desk...
+                      Sending your request...
                     </>
                   ) : (
                     <>
                       <CalendarCheck className="h-5 w-5" />
-                      Confirm &amp; Book Free Discovery Class
+                      Request Free Discovery Class
                     </>
                   )}
                 </button>
 
                 <p className="text-center text-xs text-slate-500 flex items-center justify-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                  Your information is strictly private. Confirmation email dispatched directly to admissions.
+                  Your request goes to the admissions team. They’ll confirm the class with you.
                 </p>
               </motion.form>
             ) : (
@@ -414,7 +399,7 @@ export function InteractiveBooking() {
                     className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono"
                   >
                     <Check className="h-3.5 w-3.5" />
-                    Reservation Submitted Successfully
+                    Request Received
                   </motion.div>
 
                   <motion.h3
@@ -423,7 +408,7 @@ export function InteractiveBooking() {
                     transition={{ delay: 0.25 }}
                     className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
                   >
-                    Discovery Class Reserved!
+                    Discovery Class Request Received!
                   </motion.h3>
 
                   <motion.p
@@ -445,10 +430,10 @@ export function InteractiveBooking() {
                 >
                   <div className="flex items-center justify-between pb-3 border-b border-white/10 text-slate-400 text-[11px]">
                     <span className="text-cyan-400 font-bold uppercase tracking-wider">
-                      RESERVATION CONFIRMATION
+                      REQUEST RECEIPT
                     </span>
                     <span className="px-2 py-0.5 rounded bg-white/10 text-white font-bold">
-                      {bookingResult.bookingId || "CONFIRMED"}
+                      {bookingResult.bookingId}
                     </span>
                   </div>
 
@@ -494,7 +479,7 @@ export function InteractiveBooking() {
                       <span>2</span> Coordinator Call
                     </div>
                     <p className="text-[11px] text-slate-400 leading-tight">
-                      Confirmation WhatsApp call within 3 hours.
+                      The team will call or WhatsApp you to confirm a time.
                     </p>
                   </div>
                   <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 space-y-1">
@@ -502,7 +487,7 @@ export function InteractiveBooking() {
                       <span>3</span> In-Home Class
                     </div>
                     <p className="text-[11px] text-slate-400 leading-tight">
-                      Mentor arrives with custom AI hardware kit.
+                      Once confirmed, your mentor brings the kit for your session.
                     </p>
                   </div>
                 </motion.div>
@@ -525,14 +510,14 @@ export function InteractiveBooking() {
                       </>
                     ) : (
                       <>
-                        <Copy className="h-4 w-4 text-slate-400" /> Copy Reservation Receipt
+                        <Copy className="h-4 w-4 text-slate-400" /> Copy Request Receipt
                       </>
                     )}
                   </button>
 
                   <a
                     href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                      `Hello FutureMinds AI, I just submitted Discovery Class reservation #${bookingResult.bookingId} for ${formData.childName}.`
+                      `Hello FutureMinds AI, I just submitted Discovery Class request #${bookingResult.bookingId} for ${formData.childName}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -544,7 +529,7 @@ export function InteractiveBooking() {
 
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(
-                      `Hi! I just booked a free 1-on-1 AI & Coding Discovery Class at home in ${formData.locality}, Agra with FutureMinds AI. If you want your child (8-17) to try it too, book here: ${SITE_CONFIG.siteUrl}/?locality=${encodeURIComponent(formData.locality)}#book (Bring a friend = ₹1,000 off both!)`
+                      `Hi! I just requested a free 1-on-1 AI & Coding Discovery Class at home in ${formData.locality}, Agra with FutureMinds AI. If you want your child (8-17) to try it too, book here: ${SITE_CONFIG.siteUrl}/?locality=${encodeURIComponent(formData.locality)}#book (Bring a friend = ₹1,000 off both!)`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -559,7 +544,7 @@ export function InteractiveBooking() {
                     onClick={handleReset}
                     className="w-full sm:w-auto px-4 py-3.5 rounded-xl text-slate-400 hover:text-white text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" /> Book Another Class
+                    <RotateCcw className="h-3.5 w-3.5" /> Request Another Class
                   </button>
                 </motion.div>
               </motion.div>

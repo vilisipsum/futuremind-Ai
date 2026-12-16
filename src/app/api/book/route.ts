@@ -1,57 +1,57 @@
 import { NextResponse } from "next/server";
 import { SITE_CONFIG } from "@/lib/config";
-import fs from "fs";
-import path from "path";
+import { randomUUID } from "node:crypto";
+
+function cleanText(value: unknown, max: number): string {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[c]!);
+}
 
 export async function POST(request: Request) {
+  const body: Record<string, unknown> | null = await request.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "Invalid booking request." }, { status: 400 });
+  }
+
+  const parentName = cleanText(body.parentName, 100);
+  const phone = cleanText(body.phone, 32);
+  const phoneDigits = phone.replace(/[^0-9]/g, "");
+  const childName = cleanText(body.childName, 100);
+  const childAge = cleanText(body.childAge, 16);
+  const locality = cleanText(body.locality, 100);
+  const timing = cleanText(body.timing, 100);
+  const selectedInterests = Array.isArray(body.selectedInterests)
+    ? body.selectedInterests.slice(0, 12).map((value) => cleanText(value, 100)).filter(Boolean)
+    : [];
+  if (!parentName || !childName || !/^\+?[0-9 ()-]+$/.test(phone) || !/^\d{10,15}$/.test(phoneDigits)) {
+    return NextResponse.json(
+      { error: "Please check the names and enter a valid phone number." },
+      { status: 400 }
+    );
+  }
+
+  const submittedId = body.requestId;
+  if (submittedId !== undefined && (typeof submittedId !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submittedId))) {
+    return NextResponse.json({ error: "Invalid booking request reference." }, { status: 400 });
+  }
+  const requestId = typeof submittedId === "string" ? submittedId.toLowerCase() : randomUUID();
+  const bookingId = "FM-" + requestId.replace(/-/g, "").slice(0, 16).toUpperCase();
+  const timestamp = new Date().toISOString();
+  const contactNumber = phoneDigits.length === 10 ? "91" + phoneDigits : phoneDigits;
+
   try {
-    const body = await request.json();
-    const {
-      parentName,
-      phone,
-      childName,
-      childAge,
-      locality,
-      timing,
-      selectedInterests,
-    } = body;
-
-    if (!parentName || !phone || !childName) {
-      return NextResponse.json(
-        { error: "Parent Name, Phone, and Student Name are required." },
-        { status: 400 }
-      );
-    }
-
-    const bookingId = `FM-${Date.now().toString(36).toUpperCase()}`;
-    const timestamp = new Date().toLocaleString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      dateStyle: "full",
-      timeStyle: "medium",
-    });
-
-    const leadRecord = {
-      bookingId,
-      timestamp,
-      recipient: SITE_CONFIG.adminEmail,
-      parentName,
-      phone,
-      childName,
-      childAge,
-      locality,
-      timing,
-      selectedInterests: selectedInterests || [],
-    };
-
-    const cleanPhone = phone.replace(/[^0-9]/g, "");
-    const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-      `Hello ${parentName}, this is FutureMinds AI regarding your Discovery Class booking #${bookingId} for ${childName}.`
-    )}`;
+    const waUrl = `https://wa.me/${contactNumber}?text=${encodeURIComponent("Hello " + parentName + ", this is FutureMinds AI about your discovery-class request " + bookingId + ".")}`;
 
     const interestsTags = (selectedInterests || [])
       .map(
         (interest: string) =>
-          `<span style="display: inline-block; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); color: #34d399; padding: 4px 10px; border-radius: 8px; font-size: 12px; margin: 2px 4px 2px 0; font-weight: 600;">${interest}</span>`
+          `<span style="display: inline-block; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); color: #34d399; padding: 4px 10px; border-radius: 8px; font-size: 12px; margin: 2px 4px 2px 0; font-weight: 600;">${escapeHtml(interest)}</span>`
       )
       .join(" ");
 
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
                 New Discovery Class Booking!
               </h1>
               <p style="margin: 6px 0 0 0; font-size: 13px; color: #94a3b8;">
-                Ref ID: <span style="font-family: monospace; color: #a5b4fc; font-weight: bold;">${bookingId}</span> · ${timestamp}
+                Ref ID: <span style="font-family: monospace; color: #a5b4fc; font-weight: bold;">${bookingId}</span>
               </p>
             </td>
           </tr>
@@ -91,21 +91,21 @@ export async function POST(request: Request) {
                 <tr>
                   <td style="padding-bottom: 14px;">
                     <div style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; letter-spacing: 0.5px;">Parent / Contact</div>
-                    <div style="font-size: 17px; font-weight: 700; color: #ffffff; margin-top: 2px;">${parentName}</div>
-                    <div style="font-size: 14px; color: #38bdf8; font-family: monospace; margin-top: 2px;">📱 ${phone}</div>
+                    <div style="font-size: 17px; font-weight: 700; color: #ffffff; margin-top: 2px;">${escapeHtml(parentName)}</div>
+                    <div style="font-size: 14px; color: #38bdf8; font-family: monospace; margin-top: 2px;">📱 ${escapeHtml(phone)}</div>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); padding-bottom: 14px;">
                     <div style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; letter-spacing: 0.5px;">Student Profile</div>
-                    <div style="font-size: 17px; font-weight: 700; color: #ffffff; margin-top: 2px;">${childName} <span style="font-size: 13px; font-weight: normal; color: #cbd5e1;">(Age: ${childAge} years)</span></div>
+                    <div style="font-size: 17px; font-weight: 700; color: #ffffff; margin-top: 2px;">${escapeHtml(childName)} <span style="font-size: 13px; font-weight: normal; color: #cbd5e1;">(Age: ${escapeHtml(childAge)} years)</span></div>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); padding-bottom: 14px;">
                     <div style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; letter-spacing: 0.5px;">Location &amp; Preferred Time</div>
-                    <div style="font-size: 15px; font-weight: 600; color: #e2e8f0; margin-top: 2px;">📍 ${locality}, Agra</div>
-                    <div style="font-size: 13px; color: #a5b4fc; margin-top: 2px;">⏰ ${timing}</div>
+                    <div style="font-size: 15px; font-weight: 600; color: #e2e8f0; margin-top: 2px;">📍 ${escapeHtml(locality)}, Agra</div>
+                    <div style="font-size: 13px; color: #a5b4fc; margin-top: 2px;">⏰ ${escapeHtml(timing)}</div>
                   </td>
                 </tr>
                 <tr>
@@ -121,7 +121,7 @@ export async function POST(request: Request) {
                 <tr>
                   <td align="center">
                     <a href="${waUrl}" target="_blank" style="display: inline-block; padding: 15px 30px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; font-size: 14px; font-weight: bold; text-decoration: none; border-radius: 14px; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);">
-                      💬 Open Direct WhatsApp Chat with ${parentName}
+                      💬 Open Direct WhatsApp Chat with ${escapeHtml(parentName)}
                     </a>
                   </td>
                 </tr>
@@ -144,96 +144,81 @@ export async function POST(request: Request) {
 </html>
     `;
 
-    // 1. Dispatch Email via Resend API if API Key is configured in Vercel environment
-    let emailDispatched = false;
-    if (process.env.RESEND_API_KEY) {
+    // A receipt means a configured destination accepted the request.
+    // Never fall back to the read-only filesystem, browser storage, or logs.
+    const notifyByEmail = async () => {
+      const key = process.env.RESEND_API_KEY;
+      if (!key) return false;
       try {
-        const resendRes = await fetch("https://api.resend.com/emails", {
+        const response = await fetch("https://api.resend.com/emails", {
           method: "POST",
+          cache: "no-store",
+          signal: AbortSignal.timeout(7000),
           headers: {
-            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+            Authorization: "Bearer " + key,
             "Content-Type": "application/json",
+            "Idempotency-Key": "futureminds-booking/" + requestId,
           },
           body: JSON.stringify({
             from: process.env.RESEND_FROM_EMAIL || "FutureMinds AI <onboarding@resend.dev>",
             to: [SITE_CONFIG.adminEmail],
-            subject: `🚀 New Booking #${bookingId} — ${childName} (${locality}, Agra)`,
+            subject: "New FutureMinds AI request #" + bookingId,
             html: richHtmlTemplate,
           }),
         });
-
-        if (resendRes.ok) {
-          emailDispatched = true;
-          console.log(`[Resend] Successfully dispatched booking notification email to ${SITE_CONFIG.adminEmail}`);
-        } else {
-          const errText = await resendRes.text();
-          console.warn(`[Resend API Error]: ${errText}`);
+        if (!response.ok) {
+          console.warn("[booking] email provider rejected request", { status: response.status });
+          return false;
         }
-      } catch (resendErr) {
-        console.error("[Resend Dispatch Error]:", resendErr);
+        const acceptance = await response.json();
+        return typeof acceptance?.id === "string" && acceptance.id.length > 0;
+      } catch {
+        console.warn("[booking] email provider request did not complete");
+        return false;
       }
-    }
+    };
 
-    // 2. Dispatch Webhook Notification if WEBHOOK_URL / DISCORD_WEBHOOK_URL is set
-    const webhookUrl = process.env.DISCORD_WEBHOOK_URL || process.env.BOOKING_WEBHOOK_URL;
-    if (webhookUrl) {
+    const notifyByWebhook = async () => {
+      const url = process.env.DISCORD_WEBHOOK_URL || process.env.BOOKING_WEBHOOK_URL;
+      if (!url) return false;
       try {
-        await fetch(webhookUrl, {
+        const response = await fetch(url, {
           method: "POST",
+          cache: "no-store",
+          signal: AbortSignal.timeout(7000),
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            content: `🚀 **New Discovery Class Booking!**\n**ID:** ${bookingId}\n**Parent:** ${parentName} (${phone})\n**Student:** ${childName} (Age: ${childAge})\n**Locality:** ${locality}\n**Timing:** ${timing}\n**Interests:** ${(selectedInterests || []).join(", ")}`,
+            content: [
+              "New FutureMinds AI request #" + bookingId,
+              "Parent: " + parentName + " (" + phone + ")",
+              "Student: " + childName + " (age " + childAge + ")",
+              "Locality: " + locality + " | Preferred time: " + timing,
+              "Focus: " + selectedInterests.join(", "),
+            ].join("\n").slice(0, 2000),
+            allowed_mentions: { parse: [] },
           }),
         });
-      } catch (whErr) {
-        console.warn("[Webhook Dispatch Warning]:", whErr);
+        if (!response.ok) console.warn("[booking] webhook rejected request", { status: response.status });
+        return response.ok;
+      } catch {
+        console.warn("[booking] webhook request did not complete");
+        return false;
       }
+    };
+
+    const [emailAccepted, webhookAccepted] = await Promise.all([notifyByEmail(), notifyByWebhook()]);
+    if (!emailAccepted && !webhookAccepted) {
+      return NextResponse.json(
+        { error: "We couldn’t confirm your request. Please try again or contact us on WhatsApp." },
+        { status: 503 },
+      );
     }
-
-    // 3. Save lead record safely to local disk store (graceful fallback for Vercel read-only system)
-    try {
-      const dataDir = path.join(process.cwd(), "data");
-      if (!fs.existsSync(dataDir)) {
-        fs.mkdirSync(dataDir, { recursive: true });
-      }
-      const filePath = path.join(dataDir, "leads.json");
-      let leads = [];
-      if (fs.existsSync(filePath)) {
-        try {
-          const raw = fs.readFileSync(filePath, "utf-8");
-          leads = JSON.parse(raw);
-        } catch {
-          leads = [];
-        }
-      }
-      leads.unshift(leadRecord);
-      fs.writeFileSync(filePath, JSON.stringify(leads, null, 2), "utf-8");
-    } catch {
-      // Vercel serverless environment is read-only
-    }
-
-    console.log(`\n========================================`);
-    console.log(`🚀 NEW IN-HOME DISCOVERY CLASS BOOKING!`);
-    console.log(`Booking Ref: ${bookingId}`);
-    console.log(`Parent: ${parentName} (${phone})`);
-    console.log(`Student: ${childName} (Age: ${childAge})`);
-    console.log(`Locality: ${locality} | Timing: ${timing}`);
-    console.log(`Interests: ${(selectedInterests || []).join(", ")}`);
-    console.log(`Email Dispatched: ${emailDispatched ? "YES (Resend)" : "Logged (RESEND_API_KEY required for live SMTP)"}`);
-    console.log(`========================================\n`);
-
-    return NextResponse.json({
-      success: true,
-      bookingId,
-      timestamp,
-      emailDispatched,
-      message: `Booking received! Reference ID ${bookingId}.`,
-    });
-  } catch (error: unknown) {
-    console.error("Booking API error:", error);
+    return NextResponse.json({ success: true, bookingId, timestamp });
+  } catch {
+    console.error("[booking] unexpected request processing failure");
     return NextResponse.json(
-      { error: "Internal server error. Please try again or contact us via WhatsApp." },
-      { status: 500 }
+      { error: "We couldn’t confirm your request. Please try again or contact us on WhatsApp." },
+      { status: 500 },
     );
   }
 }

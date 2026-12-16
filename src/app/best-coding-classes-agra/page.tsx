@@ -14,21 +14,14 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppConcierge } from "@/components/WhatsAppConcierge";
 
 export const metadata: Metadata = {
-  title: "Best Coding & AI Classes for Kids in Agra (2026 Parent Guide)",
+  title: "Coding Classes for Kids in Agra: Parent Guide",
   description:
-    "Compare 1-on-1 in-home AI & Python tuition vs coaching institutes and online Zoom classes in Agra. Ages 8-17. Free 60-min home demo or ₹999 3-class starter pack.",
-  keywords: [
-    "best coding classes for kids in Agra",
-    "coding institutes vs home tutor Agra",
-    "AI classes for kids Agra",
-    "Python classes for school students Agra",
-    "kids coding classes Civil Lines Dayalbagh Agra",
-  ],
+    "Compare home tutoring, local coding centres and live online classes for kids in Agra. See what to ask before booking an AI or Python class.",
   alternates: {
     canonical: "https://www.futuremindsai.online/best-coding-classes-agra",
   },
   openGraph: {
-    title: "Best Coding & AI Classes for Kids in Agra (2026 Guide) | FutureMinds AI",
+    title: "Coding Classes for Kids in Agra: Parent Guide | FutureMinds AI",
     description:
       "Honest comparison of 1-on-1 in-home AI mentorship, local coaching centers, and online classes for children aged 8-17 in Agra.",
     url: "https://www.futuremindsai.online/best-coding-classes-agra",
@@ -105,13 +98,13 @@ export default function BestCodingClassesAgraPage() {
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
-          Best Coding &amp; AI Classes for Kids in{" "}
-          <span className="gradient-text-cyan">Agra (2026 Comparison)</span>
+          Choosing Coding &amp; AI Classes for Kids in{" "}
+          <span className="gradient-text-cyan">Agra</span>
         </h1>
 
         <div className="mt-6 p-4 sm:p-5 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 text-sm text-slate-200 leading-relaxed max-w-3xl">
           <strong className="text-cyan-300">Quick Answer for Agra Parents:</strong>{" "}
-          Agra families choosing coding classes for ages 8–17 have three options: local group coaching centers, generic online Zoom academies, or <strong>1-on-1 in-home mentorship</strong>. FutureMinds AI brings vetted AI &amp; Python mentors directly to your residence across Civil Lines, Dayalbagh, Tajganj, Kamla Nagar, and Khandari starting with a <strong>free 60-min demo</strong> or a <strong>₹999 3-Class Starter Pack</strong>.
+          Choose in-home tuition if you want a mentor to visit, a local centre if your child prefers a group setting, or live online if travel is difficult. FutureMinds AI offers a <strong>free 60-minute in-home discovery class</strong> in selected Agra neighbourhoods. Families outside those areas can <Link href="/online-coding-classes-for-kids" className="font-semibold text-cyan-200 underline underline-offset-4">ask about live online classes</Link>.
         </div>
 
         {/* Comparison Table */}
@@ -122,7 +115,7 @@ export default function BestCodingClassesAgraPage() {
                 <th className="p-4 font-bold">Criteria</th>
                 <th className="p-4 font-bold text-cyan-300">FutureMinds AI (In-Home)</th>
                 <th className="p-4 font-bold">Local Coaching Centers</th>
-                <th className="p-4 font-bold">Online Group Zoom</th>
+                <th className="p-4 font-bold">Online Classes</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10 text-slate-300">
@@ -131,28 +124,28 @@ export default function BestCodingClassesAgraPage() {
                 <td className="p-4 text-emerald-300 flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0" /> 1-on-1 at your home
                 </td>
-                <td className="p-4 text-slate-400">20–30 kids per batch</td>
-                <td className="p-4 text-slate-400">6–15 kids on screen</td>
+                <td className="p-4 text-slate-400">Ask about group size</td>
+                <td className="p-4 text-slate-400">Ask whether it’s one-to-one or group</td>
               </tr>
               <tr>
                 <td className="p-4 font-semibold text-white">Agra Traffic Commute</td>
                 <td className="p-4 text-emerald-300">Zero commute (mentor visits)</td>
                 <td className="p-4 text-rose-300 flex items-center gap-1.5">
-                  <XCircle className="h-4 w-4 shrink-0" /> Daily pickup/drop
+                  <XCircle className="h-4 w-4 shrink-0" /> Travel to the centre
                 </td>
                 <td className="p-4 text-slate-400">Zero commute</td>
               </tr>
               <tr>
                 <td className="p-4 font-semibold text-white">Projects &amp; AI Depth</td>
                 <td className="p-4 text-emerald-300">Python, AI Agents, OpenCV, Web</td>
-                <td className="p-4 text-slate-400">Mostly MS Office / rote syntax</td>
-                <td className="p-4 text-slate-400">Pre-recorded block slides</td>
+                <td className="p-4 text-slate-400">Ask for a sample project</td>
+                <td className="p-4 text-slate-400">Check whether lessons are live or recorded</td>
               </tr>
               <tr>
                 <td className="p-4 font-semibold text-white">Low-Risk Trial</td>
                 <td className="p-4 text-emerald-300">Free 60-min demo + ₹999 3-class pack</td>
-                <td className="p-4 text-slate-400">Upfront term fees</td>
-                <td className="p-4 text-slate-400">Sales call lock-in</td>
+                <td className="p-4 text-slate-400">Ask about trial and term fees</td>
+                <td className="p-4 text-slate-400">Ask about a demo and cancellation terms</td>
               </tr>
             </tbody>
           </table>

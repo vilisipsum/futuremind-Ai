@@ -31,19 +31,12 @@ export async function generateMetadata({ params }: LocalityPageProps): Promise<M
   if (!info) return {};
 
   const url = `https://www.futuremindsai.online/agra/${info.slug}`;
-  const title = `1-on-1 AI & Coding Home Tuition in ${info.name}, Agra (${info.pinCode}) | Free Demo`;
+  const title = `Coding Classes for Kids in ${info.name}, Agra`;
   const description = `Private in-home AI, Python & CBSE/ICSE coding classes in ${info.name}, Agra (${info.landmarks}). Ages 8-17. Free 60-min demo or ₹999 3-class starter pack. Call +91 70178 13285.`;
 
   return {
     title,
     description,
-    keywords: [
-      `AI classes for kids ${info.name} Agra`,
-      `coding home tuition ${info.name} Agra`,
-      `Python tutor ${info.name} Agra`,
-      `robotics coding classes ${info.name} Agra`,
-      `FutureMinds AI ${info.name}`,
-    ],
     alternates: {
       canonical: url,
     },

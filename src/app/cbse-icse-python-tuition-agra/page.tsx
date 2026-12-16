@@ -14,16 +14,9 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppConcierge } from "@/components/WhatsAppConcierge";
 
 export const metadata: Metadata = {
-  title: "CBSE & ICSE Python, AI (Code 417) & Coding Home Tutor in Agra",
+  title: "CBSE Python & ICSE Java Tutors in Agra",
   description:
-    "1-on-1 in-home CBSE Class 6-12 Python, AI Subject Code 417, and ICSE Java/Computer Applications home tuition in Agra. Score 95%+ in school exams and build real AI projects.",
-  keywords: [
-    "CBSE Python home tutor Agra",
-    "CBSE AI 417 tutor Agra",
-    "ICSE Computer Applications home tuition Agra",
-    "Class 11 12 Computer Science tutor Agra",
-    "Python home tuition Civil Lines Dayalbagh Agra",
-  ],
+    "Find one-to-one home tuition in Agra for CBSE Python and AI (Code 417) or ICSE Java. Ask about a free discovery class.",
   alternates: {
     canonical: "https://www.futuremindsai.online/cbse-icse-python-tuition-agra",
   },
@@ -115,7 +108,7 @@ export default function CbseIcsePythonTuitionAgraPage() {
             <BookOpen className="h-5 w-5 text-emerald-400" />
             <h2 className="text-lg font-bold text-white">Exam Marks + Real Projects</h2>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Weekly mock tests and live code reviews so students score 95%+ in school finals while deploying real GitHub projects.
+              Practice exam questions, review code with a mentor, and apply what you learn in hands-on programming projects.
             </p>
           </div>
         </div>

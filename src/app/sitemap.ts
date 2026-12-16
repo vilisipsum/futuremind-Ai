@@ -5,10 +5,11 @@ import { ONLINE_CODING_PATH } from "@/lib/jsonld";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.siteUrl;
   const lastModified = new Date("2026-11-30T00:00:00.000Z");
+  const searchPageUpdate = new Date("2026-12-16T00:00:00.000Z");
 
   const localityEntries: MetadataRoute.Sitemap = AGRA_LOCALITIES.map((loc) => ({
     url: `${baseUrl}/agra/${loc.slug}`,
-    lastModified,
+    lastModified: searchPageUpdate,
     changeFrequency: "weekly",
     priority: 0.9,
   }));
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: `${baseUrl}/`,
-      lastModified,
+      lastModified: searchPageUpdate,
       changeFrequency: "weekly",
       priority: 1.0,
     },
@@ -28,13 +29,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/best-coding-classes-agra`,
-      lastModified,
+      lastModified: searchPageUpdate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/cbse-icse-python-tuition-agra`,
-      lastModified,
+      lastModified: searchPageUpdate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
@@ -44,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    { url: baseUrl + ONLINE_CODING_PATH },
+    { url: baseUrl + ONLINE_CODING_PATH, lastModified: searchPageUpdate },
     ...localityEntries,
     {
       url: `${baseUrl}/child-safety`,

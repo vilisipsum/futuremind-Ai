@@ -19,11 +19,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.futuremindsai.online"),
   title: {
-    default: "Coding & AI Classes for Kids in Agra | Free 60-Min Home Demo | FutureMinds AI",
+    default: "Coding & AI Classes for Kids | Agra In-Home & Live Online | FutureMinds AI",
     template: "%s | FutureMinds AI Agra",
   },
   description:
-    "1-on-1 in-home AI, Python & CBSE/ICSE coding tuition in Agra (Ages 8-17). Free 60-min home demo, ₹999 3-class starter pack & Dec Winter Bootcamp. Call +91 70178 13285.",
+    "Hands-on coding, Python and AI classes for kids. Request a free in-home discovery class in selected Agra areas or enquire about live online classes.",
   keywords: [
     "coding classes for kids in Agra",
     "AI classes for kids Agra",
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "FutureMinds AI | Premier 1-on-1 AI & Coding Mentorship in Agra",
+    title: "FutureMinds AI | In-Home Agra & Live Online Coding for Kids",
     description:
-      "Teach your child to create with AI. Personalized in-home masterclasses for ages 8–17 in Agra.",
+      "Project-based coding and AI lessons for children, in selected Agra neighbourhoods or live online.",
     url: "https://www.futuremindsai.online",
     siteName: "FutureMinds AI",
     locale: "en_IN",
@@ -70,9 +70,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FutureMinds AI | Premier 1-on-1 AI & Coding Mentorship in Agra",
+    title: "FutureMinds AI | In-Home Agra & Live Online Coding for Kids",
     description:
-      "Teach your child to create with AI. Personalized in-home masterclasses for ages 8–17 in Agra.",
+      "Project-based coding and AI lessons for children, in selected Agra neighbourhoods or live online.",
     creator: "@FutureMindsAI",
     images: ["/logo.png"],
   },

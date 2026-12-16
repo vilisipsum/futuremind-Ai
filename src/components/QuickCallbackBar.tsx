@@ -27,6 +27,7 @@ export function QuickCallbackBar() {
 
     try {
       await submitBooking({
+        mode: "callback",
         parentName: "Quick Callback Lead",
         phone: cleaned,
         childName: "Agra Student",

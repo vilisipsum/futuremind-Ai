@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Sparkles,
   ArrowRight,
@@ -72,7 +73,7 @@ export function HeroSection() {
             </h1>
 
             <p className="hero-animate text-slate-300 text-sm sm:text-lg md:text-xl leading-relaxed max-w-2xl font-normal">
-              Personalized AI and technology classes at your home in Agra. No boring theory, no memorization — children learn by building real projects they are proud to show you.
+              Hands-on AI, Python and coding classes for kids. Learn at home in selected Agra neighbourhoods or join live online from your city.
             </p>
 
             {/* Buttons */}
@@ -81,14 +82,14 @@ export function HeroSection() {
                 href="#book"
                 className="px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-indigo-500 text-white font-bold text-xs sm:text-base shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
               >
-                Claim the free 60-min class <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+                Free in-home demo in Agra <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
               </a>
-              <a
-                href="#curriculum"
+              <Link
+                href="/online-coding-classes-for-kids"
                 className="px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-xs sm:text-base transition flex items-center justify-center gap-2 cursor-pointer"
               >
-                See the curriculum
-              </a>
+                Explore live online classes
+              </Link>
             </div>
 
             {/* Quick Badges Row */}

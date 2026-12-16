@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { AGRA_LOCALITIES } from "@/lib/config";
+import { AGRA_LOCALITIES, SITE_CONFIG } from "@/lib/config";
+import { ONLINE_CODING_PATH } from "@/lib/jsonld";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://www.futuremindsai.online";
+  const baseUrl = SITE_CONFIG.siteUrl;
   const lastModified = new Date("2026-11-30T00:00:00.000Z");
 
   const localityEntries: MetadataRoute.Sitemap = AGRA_LOCALITIES.map((loc) => ({
@@ -43,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    { url: baseUrl + ONLINE_CODING_PATH },
     ...localityEntries,
     {
       url: `${baseUrl}/child-safety`,

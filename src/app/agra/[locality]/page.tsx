@@ -12,6 +12,7 @@ import {
   Phone,
 } from "lucide-react";
 import { AGRA_LOCALITIES, SITE_CONFIG } from "@/lib/config";
+import { getInHomeCodingSchema, getOrganizationSchema } from "@/lib/jsonld";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppConcierge } from "@/components/WhatsAppConcierge";
@@ -71,27 +72,8 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
   )}`;
 
   const localJsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": ["EducationalOrganization", "LocalBusiness"],
-      "@id": `https://www.futuremindsai.online/agra/${info.slug}#business`,
-      name: `${SITE_CONFIG.name} - ${info.name}, Agra`,
-      url: `https://www.futuremindsai.online/agra/${info.slug}`,
-      image: "https://www.futuremindsai.online/logo.png",
-      telephone: SITE_CONFIG.displayPhone.replace(/\s+/g, ""),
-      priceRange: "₹3,399 - ₹9,999",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: `${info.name}`,
-        addressLocality: "Agra",
-        addressRegion: "Uttar Pradesh",
-        addressCountry: "IN",
-      },
-      areaServed: {
-        "@type": "AdministrativeArea",
-        name: `${info.name}, Agra, Uttar Pradesh`,
-      },
-    },
+    getOrganizationSchema(),
+    getInHomeCodingSchema(info.slug),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -105,43 +87,13 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
         },
       ],
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: `How much do 1-on-1 AI and coding home tuition classes cost in ${info.name}, Agra?`,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `In ${info.name}, Agra, FutureMinds AI starts with a free 60-minute in-home discovery class. Ongoing plans are ₹3,399/month for sibling cohorts, ₹5,949/month for VIP 1-on-1 in-home mentorship (billed quarterly), or ₹4,999 for the 2-week December Winter AI Bootcamp.`,
-          },
-        },
-        {
-          "@type": "Question",
-          name: `Do mentors visit homes near ${info.landmarks} in ${info.name}?`,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `Yes. Our vetted AI and Python mentors travel directly to residences across ${info.name} (${info.landmarks}) twice a week with all required coding roadmaps and hardware kits.`,
-          },
-        },
-        {
-          "@type": "Question",
-          name: `Which age groups and school boards are supported in ${info.name}, Agra?`,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `We teach students aged 8 to 17 (Classes 3 to 12 across CBSE, ICSE, and IB schools such as ${info.schools}) with zero prior coding experience required.`,
-          },
-        },
-      ],
-    },
   ];
 
   return (
     <main className="relative min-h-screen bg-[#04060d] text-slate-100 overflow-x-hidden">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localJsonLd).replace(/</g, "\\u003c") }}
       />
       <Navbar />
 
@@ -284,6 +236,13 @@ export default async function AgraLocalityPage({ params }: LocalityPageProps) {
             </div>
           </div>
         </div>
+
+        <p className="mt-12 text-sm text-slate-300">
+          Not looking for in-home tuition?{" "}
+          <Link href="/online-coding-classes-for-kids" className="text-cyan-200 underline underline-offset-4 hover:text-white">
+            Explore live online coding and AI classes.
+          </Link>
+        </p>
 
         {/* Other Agra Localities */}
         <div className="mt-16 pt-10 border-t border-white/10">

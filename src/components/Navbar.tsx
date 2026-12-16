@@ -35,7 +35,10 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-slate-300">
+          <nav className="hidden md:flex items-center gap-3 lg:gap-5 text-xs font-medium text-slate-300">
+            <Link href="/online-coding-classes-for-kids" className="hover:text-cyan-300 transition whitespace-nowrap">
+              Online Classes
+            </Link>
             <Link href="/#curriculum" className="hover:text-cyan-300 transition">
               Curriculum
             </Link>
@@ -98,6 +101,13 @@ export function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             className="fixed inset-x-0 top-[68px] z-40 bg-[#04060d]/95 backdrop-blur-2xl border-b border-white/10 p-6 md:hidden space-y-4 max-h-[calc(100vh-70px)] overflow-y-auto shadow-2xl shadow-black/80"
           >
+            <Link
+              href="/online-coding-classes-for-kids"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold text-cyan-300 py-2 border-b border-white/5"
+            >
+              Online Classes
+            </Link>
             <Link
               href="/#curriculum"
               onClick={() => setMobileMenuOpen(false)}

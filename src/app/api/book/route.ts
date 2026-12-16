@@ -23,7 +23,22 @@ export async function POST(request: Request) {
   const phoneDigits = phone.replace(/[^0-9]/g, "");
   const childName = cleanText(body.childName, 100);
   const childAge = cleanText(body.childAge, 16);
+  const mode = body.mode ?? "home";
+  if (mode !== "home" && mode !== "online" && mode !== "callback") {
+    return NextResponse.json({ error: "Please choose a class format." }, { status: 400 });
+  }
   const locality = cleanText(body.locality, 100);
+  const city = cleanText(body.city, 100);
+  if (mode === "online" && !city) {
+    return NextResponse.json({ error: "Please enter your city for the online class enquiry." }, { status: 400 });
+  }
+  const location = mode === "online" ? city : locality ? locality + ", Agra" : "Agra";
+  const modeLabel = mode === "online" ? "Live online" : mode === "callback" ? "Callback" : "In-home, Agra";
+  const attribution = body.attribution && typeof body.attribution === "object" ? body.attribution as Record<string, unknown> : {};
+  const sourceTags = ["utm_source", "utm_medium", "utm_campaign"].flatMap((key) => {
+    const value = attribution[key];
+    return typeof value === "string" && /^[A-Za-z0-9_-]{1,60}$/.test(value) ? [key + "=" + value] : [];
+  }).join(" / ");
   const timing = cleanText(body.timing, 100);
   const selectedInterests = Array.isArray(body.selectedInterests)
     ? body.selectedInterests.slice(0, 12).map((value) => cleanText(value, 100)).filter(Boolean)
@@ -46,7 +61,7 @@ export async function POST(request: Request) {
   const contactNumber = phoneDigits.length === 10 ? "91" + phoneDigits : phoneDigits;
 
   try {
-    const waUrl = `https://wa.me/${contactNumber}?text=${encodeURIComponent("Hello " + parentName + ", this is FutureMinds AI about your discovery-class request " + bookingId + ".")}`;
+    const waUrl = `https://wa.me/${contactNumber}?text=${encodeURIComponent("Hello " + parentName + ", this is FutureMinds AI about your " + modeLabel.toLowerCase() + " request " + bookingId + ".")}`;
 
     const interestsTags = (selectedInterests || [])
       .map(
@@ -104,8 +119,9 @@ export async function POST(request: Request) {
                 <tr>
                   <td style="padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); padding-bottom: 14px;">
                     <div style="font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; letter-spacing: 0.5px;">Location &amp; Preferred Time</div>
-                    <div style="font-size: 15px; font-weight: 600; color: #e2e8f0; margin-top: 2px;">📍 ${escapeHtml(locality)}, Agra</div>
+                    <div style="font-size: 15px; font-weight: 600; color: #e2e8f0; margin-top: 2px;">📍 ${escapeHtml(location)} · ${modeLabel}</div>
                     <div style="font-size: 13px; color: #a5b4fc; margin-top: 2px;">⏰ ${escapeHtml(timing)}</div>
+                    ${sourceTags ? '<div style="font-size:12px;color:#94a3b8">Source: ' + escapeHtml(sourceTags) + '</div>' : ''}
                   </td>
                 </tr>
                 <tr>
@@ -162,7 +178,7 @@ export async function POST(request: Request) {
           body: JSON.stringify({
             from: process.env.RESEND_FROM_EMAIL || "FutureMinds AI <onboarding@resend.dev>",
             to: [SITE_CONFIG.adminEmail],
-            subject: "New FutureMinds AI request #" + bookingId,
+            subject: (mode === "online" ? "New FutureMinds AI online enquiry #" : "New FutureMinds AI request #") + bookingId,
             html: richHtmlTemplate,
           }),
         });
@@ -192,7 +208,8 @@ export async function POST(request: Request) {
               "New FutureMinds AI request #" + bookingId,
               "Parent: " + parentName + " (" + phone + ")",
               "Student: " + childName + " (age " + childAge + ")",
-              "Locality: " + locality + " | Preferred time: " + timing,
+              "Location: " + location + " | Format: " + modeLabel + " | Preferred time: " + timing,
+              ...(sourceTags ? ["Source: " + sourceTags] : []),
               "Focus: " + selectedInterests.join(", "),
             ].join("\n").slice(0, 2000),
             allowed_mentions: { parse: [] },

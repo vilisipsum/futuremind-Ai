@@ -98,3 +98,33 @@ test("the shared browser client rejects false receipts and retains retry ID", as
   assert.equal((await client(() => Response.json(receipt))).bookingId, receipt.bookingId);
   assert.equal(attempt.current, null);
 });
+
+test("online enquiry requires a city and includes mode and safe campaign data in admissions email", async () => {
+  const env = { RESEND_API_KEY: "synthetic" };
+  const base = { ...payload, mode: "online", locality: "Civil Lines" };
+  assert.equal((await api(() => assert.fail("missing city cannot notify"), env)(post(base))).status, 400);
+  let message;
+  const response = await api(async (_url, { body }) => {
+    message = JSON.parse(body);
+    return Response.json(acceptance);
+  }, env)(post({ ...base, city: "Aligarh", attribution: { utm_source: "prelude", utm_medium: "school", utm_campaign: "bad tag <script>" } }));
+  assert.equal(response.status, 200);
+  assert.match(message.subject, /online enquiry/);
+  assert.match(message.html, /Aligarh · Live online/);
+  assert.doesNotMatch(message.html, /Civil Lines|bad tag/);
+  assert.match(message.html, /utm_source=prelude/);
+});
+
+test("existing Agra home and callback routes still reach admissions", async () => {
+  const env = { RESEND_API_KEY: "synthetic" };
+  for (const mode of [undefined, "home", "callback"]) {
+    let message;
+    const response = await api(async (_url, { body }) => {
+      message = JSON.parse(body);
+      return Response.json(acceptance);
+    }, env)(post({ ...payload, mode }));
+    assert.equal(response.status, 200);
+    assert.match(message.html, /Civil Lines, Agra/);
+    assert.doesNotMatch(message.subject, /online enquiry/);
+  }
+});

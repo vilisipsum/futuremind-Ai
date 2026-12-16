@@ -49,6 +49,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/online-coding-classes-for-kids" className="text-cyan-300 hover:text-cyan-200 font-medium transition">
+                  Live Online Coding Classes
+                </Link>
+              </li>
+              <li>
                 <Link href="/best-coding-classes-agra" className="text-cyan-300 hover:text-cyan-200 font-medium transition">
                   Best Coding Classes in Agra (Guide)
                 </Link>

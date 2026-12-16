@@ -35,26 +35,46 @@ const interests = [
   "Safe Digital Skills",
 ];
 
-export function InteractiveBooking() {
-  const [formData, setFormData] = useState({
+type Mode = "home" | "online";
+const onlineTopics = ["AI & Machine Learning", "Python & Coding", "3D Game Development", "Websites & Portfolios", "Safe Digital Skills"];
+const flexible = "Flexible / Contact to Coordinate";
+const homeTime = "Weekend Morning (10 AM - 1 PM)";
+
+function newForm(mode: Mode) {
+  return {
+    mode,
     parentName: "",
     phone: "",
     childName: "",
     childAge: "12",
     locality: "Civil Lines",
-    timing: "Weekend Morning (10 AM - 1 PM)",
+    city: "",
+    timing: mode === "online" ? flexible : homeTime,
     selectedInterests: ["AI & Machine Learning", "Python & Coding"],
-  });
+  };
+}
+
+export function InteractiveBooking({ defaultMode = "home" }: { defaultMode?: Mode }) {
+  const [formData, setFormData] = useState(() => newForm(defaultMode));
+  const online = formData.mode === "online";
+  const locationSummary = online ? formData.city : formData.locality + ", Agra";
+  const preferenceLabel = online ? "Live online" : "In-home, Agra";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingResult, setBookingResult] = useState<BookingReceipt | null>(null);
   const [submissionError, setSubmissionError] = useState("");
   const attempt = useRef<BookingAttempt | null>(null);
+  const attribution = useRef<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
+    for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
+      const value = params.get(key);
+      if (value && /^[A-Za-z0-9_-]{1,60}$/.test(value)) attribution.current[key] = value;
+    }
+    if (defaultMode === "online") return;
     const locParam = params.get("locality");
     const planParam = params.get("plan");
     if (locParam && localities.includes(locParam)) {
@@ -91,7 +111,20 @@ export function InteractiveBooking() {
         ],
       }));
     }
-  }, []);
+  }, [defaultMode]);
+
+  const chooseMode = (mode: Mode) => {
+    if (isSubmitting || mode === formData.mode) return;
+    setSubmissionError("");
+    setFormData((prev) => ({
+      ...prev,
+      mode,
+      timing: mode === "online" ? flexible : homeTime,
+      selectedInterests: mode === "online"
+        ? prev.selectedInterests.filter((interest) => onlineTopics.includes(interest))
+        : prev.selectedInterests,
+    }));
+  };
 
   const toggleInterest = (interest: string) => {
     setFormData((prev) => ({
@@ -106,10 +139,19 @@ export function InteractiveBooking() {
     e.preventDefault();
     if (isSubmitting) return;
     const submittedForm = formData;
+    if (submittedForm.mode === "online" && !submittedForm.city.trim()) {
+      setSubmissionError("Please enter your city so we can follow up about online classes.");
+      return;
+    }
     setIsSubmitting(true);
     setSubmissionError("");
     try {
-      const receipt = await submitBooking(submittedForm, attempt);
+      const receipt = await submitBooking({
+        ...submittedForm,
+        locality: submittedForm.mode === "home" ? submittedForm.locality : undefined,
+        city: submittedForm.mode === "online" ? submittedForm.city.trim() : undefined,
+        attribution: attribution.current,
+      }, attempt);
       setFormData(submittedForm);
       setBookingResult(receipt);
     } catch {
@@ -126,7 +168,8 @@ export function InteractiveBooking() {
       `Booking ID: ${bookingResult.bookingId}\n` +
       `Parent: ${formData.parentName} (${formData.phone})\n` +
       `Student: ${formData.childName} (Age: ${formData.childAge})\n` +
-      `Locality: ${formData.locality}, Agra\n` +
+      `Format: ${preferenceLabel}\n` +
+      `Location: ${locationSummary}\n` +
       `Preferred Slot: ${formData.timing}\n` +
       `Curiosity Focus: ${formData.selectedInterests.join(", ")}`
     );
@@ -142,15 +185,7 @@ export function InteractiveBooking() {
     setBookingResult(null);
     setSubmissionError("");
     attempt.current = null;
-    setFormData({
-      parentName: "",
-      phone: "",
-      childName: "",
-      childAge: "12",
-      locality: "Civil Lines",
-      timing: "Weekend Morning (10 AM - 1 PM)",
-      selectedInterests: ["AI & Machine Learning", "Python & Coding"],
-    });
+    setFormData(newForm(defaultMode));
   };
 
   return (
@@ -162,14 +197,15 @@ export function InteractiveBooking() {
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold tracking-wider uppercase mb-3 sm:mb-4">
             <Sparkles className="h-3.5 w-3.5" />
-            Limited Founding Cohort ({SITE_CONFIG.city})
+            {online ? "Live online lessons" : "In-home mentorship in " + SITE_CONFIG.city}
           </div>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            Schedule Your Free <br className="hidden sm:inline" />
-            <span className="gradient-text-cyan">60-Min In-Home Discovery Class</span>
+            {online ? "Enquire About Live Online Classes" : "Schedule Your Free In-Home Discovery Class"}
           </h2>
           <p className="mt-3 sm:mt-4 text-slate-400 text-sm sm:text-lg">
-            Our lead mentor visits your residence in Agra. Your child builds their very first AI project on the spot. Zero fee, zero obligation.
+            {online
+              ? "Tell us where you’re based and what your child wants to learn. We’ll share available options before you decide."
+              : "In eligible Agra neighbourhoods, a mentor visits your home for a free, 60-minute discovery class."}
           </p>
         </div>
 
@@ -185,6 +221,17 @@ export function InteractiveBooking() {
                 onSubmit={handleSubmit}
                 className="space-y-8"
               >
+                {defaultMode !== "online" && (
+                  <fieldset className="grid grid-cols-2 gap-3">
+                    <legend className="mb-2 text-sm font-semibold text-slate-200">Class format</legend>
+                    {(["home", "online"] as const).map((mode) => (
+                      <label key={mode} className={"flex items-center gap-2 rounded-xl border p-3 text-sm cursor-pointer " + (formData.mode === mode ? "border-cyan-400/60 bg-cyan-400/10 text-cyan-100" : "border-white/15 text-slate-300")}>
+                        <input type="radio" name="booking-mode" checked={formData.mode === mode} disabled={isSubmitting} onChange={() => chooseMode(mode)} className="accent-cyan-400" />
+                        {mode === "home" ? "In-home (Agra)" : "Live online"}
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
                 {/* 1. Parent Information */}
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-indigo-400 mb-4 flex items-center gap-2">
@@ -192,10 +239,11 @@ export function InteractiveBooking() {
                   </h3>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-2">
+                      <label htmlFor="booking-parentName" className="block text-xs font-medium text-slate-300 mb-2">
                         Parent / Guardian Name *
                       </label>
                       <input
+                        id="booking-parentName"
                         required
                         type="text"
                         placeholder="e.g. Dr. Rajesh Sharma"
@@ -205,10 +253,11 @@ export function InteractiveBooking() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-2">
+                      <label htmlFor="booking-phone" className="block text-xs font-medium text-slate-300 mb-2">
                         WhatsApp Contact Number *
                       </label>
                       <input
+                        id="booking-phone"
                         required
                         type="tel"
                         pattern="[0-9+ -]{8,15}"
@@ -228,10 +277,11 @@ export function InteractiveBooking() {
                   </h3>
                   <div className="grid sm:grid-cols-2 gap-4 mb-4">
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-2">
-                        Child&apos;s Full Name *
+                      <label htmlFor="booking-childName" className="block text-xs font-medium text-slate-300 mb-2">
+                        {online ? "Student’s first name *" : "Child’s full name *"}
                       </label>
                       <input
+                        id="booking-childName"
                         required
                         type="text"
                         placeholder="e.g. Aarav Sharma"
@@ -241,10 +291,11 @@ export function InteractiveBooking() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-2">
+                      <label htmlFor="booking-childAge" className="block text-xs font-medium text-slate-300 mb-2">
                         Child&apos;s Age: <span className="text-cyan-400 font-bold">{formData.childAge} years</span>
                       </label>
                       <select
+                        id="booking-childAge"
                         value={formData.childAge}
                         onChange={(e) => setFormData({ ...formData, childAge: e.target.value })}
                         className="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition"
@@ -264,7 +315,7 @@ export function InteractiveBooking() {
                       Primary Areas of Curiosity (Select all that apply)
                     </label>
                     <div className="flex flex-wrap gap-2">
-                      {interests.map((int) => {
+                      {(online ? onlineTopics : interests).map((int) => {
                         const isSelected = formData.selectedInterests.includes(int);
                         return (
                           <button
@@ -286,17 +337,30 @@ export function InteractiveBooking() {
                   </div>
                 </div>
 
-                {/* 3. Location & Preferred Time in Agra */}
+                {/* 3. Location and preferred time */}
                 <div className="pt-4 border-t border-white/5">
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-purple-400 mb-4 flex items-center gap-2">
-                    <MapPin className="h-4 w-4" /> 3. Agra Location &amp; Preferred Slot
+                    <MapPin className="h-4 w-4" /> 3. Location &amp; Preferred Time
                   </h3>
                   <div className="grid sm:grid-cols-2 gap-4">
+                    {online ? (
+                      <div>
+                        <label htmlFor="booking-city" className="block text-xs font-medium text-slate-300 mb-2">Your city *</label>
+                        <input
+                          id="booking-city" type="text" required maxLength={100}
+                          autoComplete="address-level2" placeholder="e.g. Mathura"
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          className="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3.5 text-sm text-white placeholder:text-slate-500 focus:border-purple-500"
+                        />
+                      </div>
+                    ) : (
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-2">
+                      <label htmlFor="booking-locality" className="block text-xs font-medium text-slate-300 mb-2">
                         Neighborhood in Agra
                       </label>
                       <select
+                        id="booking-locality"
                         value={formData.locality}
                         onChange={(e) => setFormData({ ...formData, locality: e.target.value })}
                         className="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition"
@@ -308,11 +372,13 @@ export function InteractiveBooking() {
                         ))}
                       </select>
                     </div>
+                    )}
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-2">
-                        Preferred Free Class Time
+                      <label htmlFor="booking-timing" className="block text-xs font-medium text-slate-300 mb-2">
+                        {online ? "Preferred time (IST)" : "Preferred free class time"}
                       </label>
                       <select
+                        id="booking-timing"
                         value={formData.timing}
                         onChange={(e) => setFormData({ ...formData, timing: e.target.value })}
                         className="w-full rounded-xl border border-white/10 bg-slate-950/80 px-4 py-3.5 text-sm text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition"
@@ -353,7 +419,7 @@ export function InteractiveBooking() {
                   ) : (
                     <>
                       <CalendarCheck className="h-5 w-5" />
-                      Request Free Discovery Class
+                      {online ? "Request Online Class Details" : "Request Free Discovery Class"}
                     </>
                   )}
                 </button>
@@ -408,7 +474,7 @@ export function InteractiveBooking() {
                     transition={{ delay: 0.25 }}
                     className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
                   >
-                    Discovery Class Request Received!
+                    {online ? "Online Class Enquiry Received!" : "Discovery Class Request Received!"}
                   </motion.h3>
 
                   <motion.p
@@ -417,7 +483,7 @@ export function InteractiveBooking() {
                     transition={{ delay: 0.3 }}
                     className="text-slate-300 max-w-lg mx-auto text-sm sm:text-base leading-relaxed"
                   >
-                    Thank you, <span className="text-white font-semibold">{formData.parentName}</span>. Your request for <span className="text-cyan-400 font-semibold">{formData.childName}</span> (Age {formData.childAge}) in <span className="text-indigo-400 font-semibold">{formData.locality}, Agra</span> has been received.
+                    Thank you, <span className="text-white font-semibold">{formData.parentName}</span>. Your request for <span className="text-cyan-400 font-semibold">{formData.childName}</span> (Age {formData.childAge}) in <span className="text-indigo-400 font-semibold">{locationSummary}</span> has been received.
                   </motion.p>
                 </div>
 
@@ -443,8 +509,8 @@ export function InteractiveBooking() {
                       <div className="text-white font-sans font-semibold text-sm">{formData.childName} ({formData.childAge} yrs)</div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-slate-500 uppercase">Locality</div>
-                      <div className="text-white font-sans font-semibold text-sm">{formData.locality}, Agra</div>
+                      <div className="text-[10px] text-slate-500 uppercase">{preferenceLabel}</div>
+                      <div className="text-white font-sans font-semibold text-sm">{locationSummary}</div>
                     </div>
                     <div>
                       <div className="text-[10px] text-slate-500 uppercase">Preferred Time</div>
@@ -484,10 +550,10 @@ export function InteractiveBooking() {
                   </div>
                   <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 space-y-1">
                     <div className="text-xs font-bold text-emerald-400 flex items-center gap-1">
-                      <span>3</span> In-Home Class
+                      <span>3</span> {online ? "Live online class" : "In-home class"}
                     </div>
                     <p className="text-[11px] text-slate-400 leading-tight">
-                      Once confirmed, your mentor brings the kit for your session.
+                      {online ? "The team will share joining instructions after a class is confirmed." : "Once confirmed, your mentor brings the kit for your session."}
                     </p>
                   </div>
                 </motion.div>
@@ -517,7 +583,7 @@ export function InteractiveBooking() {
 
                   <a
                     href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                      `Hello FutureMinds AI, I just submitted Discovery Class request #${bookingResult.bookingId} for ${formData.childName}.`
+                      `Hello FutureMinds AI, I submitted a ${preferenceLabel} request #${bookingResult.bookingId}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -527,6 +593,7 @@ export function InteractiveBooking() {
                     Optional: Instant WhatsApp Desk
                   </a>
 
+                  {!online && (
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(
                       `Hi! I just requested a free 1-on-1 AI & Coding Discovery Class at home in ${formData.locality}, Agra with FutureMinds AI. If you want your child (8-17) to try it too, book here: ${SITE_CONFIG.siteUrl}/?locality=${encodeURIComponent(formData.locality)}#book (Bring a friend = ₹1,000 off both!)`
@@ -538,6 +605,7 @@ export function InteractiveBooking() {
                     <Sparkles className="h-4 w-4 text-amber-400" />
                     Refer Agra Parent (₹1,000 Off)
                   </a>
+                  )}
 
                   <button
                     type="button"

@@ -16,3 +16,10 @@ export function connectLinkCopy(view){
   }
  };
 }
+
+export function lockedLesson(title,section,access){
+ const safeTitle=String(title).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const action=access.signedIn?'View full access':'Create an adult account or sign in';
+ const href=(access.signedIn?'/codelabs/upgrade':'/codelabs/signup')+'?next='+encodeURIComponent(section);
+ return `<header class="intro"><p class="eyebrow">FULL ACCESS LESSON</p><h1>${safeTitle}</h1><p class="intro-copy">${access.unavailable?'We couldn’t check your access. Try reloading in a moment.':'This lesson is part of the full CodeLabs library. An adult or a parent manages access.'}</p></header><section class="progress-card"><h2>Continue learning</h2><div class="row"><a class="primary" href="${href}">${action}</a><a class="secondary" href="#lesson-1">Try the free lesson</a><a href="#library">Course library</a></div></section>`;
+}

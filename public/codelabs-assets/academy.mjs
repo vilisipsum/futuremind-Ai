@@ -1,9 +1,9 @@
-import {linkCopyUI} from './release.mjs';
+import {linkCopyUI,lockedLesson} from './release.mjs';
 import {saveCodeCopy} from './files.mjs';
 import {tracks,bySlug,colors,coord,validPixels,checkPixels} from './tracks.mjs';
 import {runCode as runner,friendly,score} from './engine.mjs?v=codelabs-1';
 import {createProgress,drafts,draftLabel,projectsKey,recordLesson,resumeLesson} from './state.mjs';
-import {lessons as firstLessons} from './course.mjs';
+import {lessons as firstLessons,membership} from './course.mjs';
 import {buildWeb,checkWeb} from './web-lab.mjs';
 const keys=new Set(tracks.flatMap(t=>t.lessons.map((_,i)=>t.slug+'-'+(i+1))));
 export const projectStore=createProgress(projectsKey,id=>keys.has(id));
@@ -28,6 +28,7 @@ export function library(view,firstDone=0){
  view.innerHTML=`<section class="academy-hero"><div><p class="eyebrow">FUTUREMINDS CODE LAB</p><h1>Find something<br>you want to build.</h1><p>Make pixel art, code a game, design a web page or automate a real task. You’ll write and run the code yourself.</p><a class="primary" href="#lesson-1">New to coding? Start with one line</a></div><svg viewBox="0 0 340 206" class="hero-art" aria-hidden="true"><rect x="17" y="26" width="306" height="162" rx="19" fill="#211940"/><path d="M18 64h305" stroke="#67558e"/><circle cx="38" cy="46" r="4" fill="#f69a8b"/><circle cx="54" cy="46" r="4" fill="#ffdb7c"/><circle cx="70" cy="46" r="4" fill="#99e3bf"/><path d="m52 106 29 17-29 17m42 1h34" fill="none" stroke="#c8b5ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#98e4bf"><rect x="209" y="84" width="25" height="25" rx="5"/><rect x="236" y="111" width="25" height="25" rx="5"/><rect x="182" y="111" width="25" height="25" rx="5"/><rect x="209" y="138" width="25" height="25" rx="5"/><rect x="209" y="111" width="25" height="25" rx="5" fill="#f8dd82"/></g></svg></section>
  ${resumeCard()}<section class="library" aria-labelledby="library-title"><div class="lib-heading"><div><p class="eyebrow">ALL BUILDS</p><h2 id="library-title">Pick your course</h2></div><div id="filters" class="filters" role="group" aria-label="Filter courses"><button class="secondary" type="button" data-filter="all" aria-pressed="true">Everyone</button>${Object.entries(badges).map(([k,v])=>`<button class="secondary" type="button" data-filter="${k}" aria-pressed="false">${v}</button>`).join('')}</div></div>
  <div class="course-search"><label for="course-search">Search courses</label><input id="course-search" type="search" maxlength="60" placeholder="Try games, HTML or art"><button type="button" class="secondary" id="clear-search">Clear</button></div>
+ ${membership.restricted&&!membership.unlocked?`<aside class="resume-card"><div><strong>Try the first lesson free</strong><p>Full course access uses an adult or parent account.</p></div><a class="secondary" href="/codelabs/upgrade">View full access</a></aside>`:''}
  <p class="sr-only" id="course-count" aria-live="polite">5 courses</p><div class="track-grid" id="track-grid"></div></section>`;
  const grid=view.querySelector('#track-grid');
  const search=view.querySelector('#course-search');
@@ -55,7 +56,7 @@ export function library(view,firstDone=0){
 }
 export function trackHome(view,slug){
  const t=bySlug.get(slug);if(!t)return false;
- view.innerHTML=`<header class="intro"><a href="#library">Course library</a><p class="eyebrow trail">${t.topic} · ${t.level}</p><h1>${t.title}</h1><p class="intro-copy">${t.desc}</p></header><section class="unit course-unit"><div><h2>Your project</h2><p>${t.project}</p><p class="course-progress">${trackProgress(t)} of ${t.lessons.length} complete</p><a class="primary" href="${href(slug,pick(t))}">${trackProgress(t)>0&&trackProgress(t)<t.lessons.length?'Continue course':'Start course'}</a></div><ol>${t.lessons.map((lesson,i)=>`<li><a href="${href(slug,i+1)}"><span class="lesson-num">${i+1}.</span><strong>${lesson.title}</strong><span class="status">${done.has(slug+'-'+(i+1))?'Done':'Practice'}</span></a></li>`).join('')}</ol></section>`;
+ view.innerHTML=`<header class="intro"><a href="#library">Course library</a><p class="eyebrow trail">${t.topic} · ${t.level}</p><h1>${t.title}</h1><p class="intro-copy">${t.desc}</p></header><section class="unit course-unit"><div><h2>Your project</h2><p>${t.project}</p><p class="course-progress">${trackProgress(t)} of ${t.lessons.length} complete</p><a class="primary" href="${href(slug,pick(t))}">${trackProgress(t)>0&&trackProgress(t)<t.lessons.length?'Continue course':'Start course'}</a></div><ol>${t.lessons.map((lesson,i)=>`<li><a href="${href(slug,i+1)}"><span class="lesson-num">${i+1}.</span><strong>${lesson.title}</strong><span class="status">${lesson.locked?'Members':done.has(slug+'-'+(i+1))?'Done':'Practice'}</span></a></li>`).join('')}</ol></section>`;
  return true;
 }
 function board(){
@@ -67,6 +68,7 @@ function friendlyArgs(args){return args.map(a=>JSON.stringify(a)).join(', ');}
 export function project(view,slug,n){
  const t=bySlug.get(slug), lesson=t?.lessons[n-1];if(!lesson)return false;
  const id=slug+'-'+n;
+ if(lesson.locked){view.innerHTML=lockedLesson(lesson.title,'project-'+id,membership);return true;}
  rememberLesson('project-'+id);
  const next=n<t.lessons.length?href(slug,n+1):'#track-'+slug;
  const label=n<t.lessons.length?'Next lesson':'See course progress';

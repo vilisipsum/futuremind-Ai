@@ -1,8 +1,8 @@
-import {linkCopyUI,connectLinkCopy} from './release.mjs';
+import {linkCopyUI,connectLinkCopy,lockedLesson} from './release.mjs';
 import {saveCodeCopy} from './files.mjs';
-import {course,lessons} from './course.mjs';
+import {course,lessons,membership} from './course.mjs';
 import {runCode as run,friendly,score} from './engine.mjs?v=codelabs-1';
-import {library,trackHome,project,projectProgress,projectStore,rememberLesson} from './academy.mjs?v=codelabs-1';
+import {library,trackHome,project,projectProgress,projectStore,rememberLesson} from './academy.mjs?v=membership-1';
 import {createProgress,drafts,draftLabel,firstKey,projectsKey} from './state.mjs';
 const view=document.querySelector('#view');
 const firstStore=createProgress(firstKey,n=>Number.isInteger(n)&&n>=1&&n<=lessons.length);
@@ -18,7 +18,7 @@ function pageIntro(k,title,copy){
 function list(){
  return pageIntro('FIRST LINES · JAVASCRIPT','Your coding path','Start with one line. End with a chatbot you can test. All 16 lessons have code you can run and change.')+
  `<div class="catalog-cta"><a class="primary" href="${route(next())}">${done.size===16?'Revisit the final project':done.size?'Continue learning':'Start lesson 1'}</a><span>${done.size} of 16 complete</span></div>
- ${course.map((unit,i)=>`<section class="unit"><div><p class="eyebrow">PART ${i+1}</p><h2>${unit.title}</h2><p>${unit.subtitle}</p></div><ol>${unit.lessons.map((l,j)=>{const n=4*i+j+1;return `<li><a href="${route(n)}"><span class="lesson-num">${pad(n)}</span><strong>${l.title}</strong><span class="status ${done.has(n)?'finished':''}">${done.has(n)?'Done':'Practice'}</span></a></li>`}).join('')}</ol></section>`).join('')}`;
+ ${course.map((unit,i)=>`<section class="unit"><div><p class="eyebrow">PART ${i+1}</p><h2>${unit.title}</h2><p>${unit.subtitle}</p></div><ol>${unit.lessons.map((l,j)=>{const n=4*i+j+1;return `<li><a href="${route(n)}"><span class="lesson-num">${pad(n)}</span><strong>${l.title}</strong><span class="status ${done.has(n)?'finished':''}">${l.locked?'Members':done.has(n)?'Done':'Practice'}</span></a></li>`}).join('')}</ol></section>`).join('')}`;
 }
 function progress(){
  return pageIntro('YOUR PROGRESS',done.size===16?'You built a chatbot.':'Look how far you’ve come.',firstStore.saved()&&projectStore.saved()?'Progress stays in this browser. It does not sync to another device.':'Browser storage is unavailable. New progress may be lost when you reload.')+
@@ -166,8 +166,8 @@ function render(focus=false){
   wireReset(document.getElementById('reset-progress'),document.getElementById('first-reset-note'),firstStore);
   wireReset(document.getElementById('reset-projects'),document.getElementById('projects-reset-note'),projectStore);
  }else if(lesson){
-  view.innerHTML=lessonShell(lesson);bindLesson(lesson);
-  rememberLesson('lesson-'+lesson.id,lesson.title);
+  if(lesson.locked)view.innerHTML=lockedLesson(lesson.title,'lesson-'+lesson.id,membership);
+  else {view.innerHTML=lessonShell(lesson);bindLesson(lesson);rememberLesson('lesson-'+lesson.id,lesson.title);}
  }else if(!fragment||fragment==='home'||fragment==='library')library(view,done.size);
  else notFound();
  connectLinkCopy(view);

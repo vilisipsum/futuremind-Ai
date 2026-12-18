@@ -44,3 +44,8 @@ next-env.d.ts
 # agents
 .agents/
 
+
+# CodeLabs browser modules generated from pinned source/dependency
+/public/codelabs-assets/acorn.mjs
+/public/codelabs-assets/ACORN-LICENSE.txt
+/public/codelabs-assets/runtime.mjs

@@ -1,0 +1,8 @@
+.draft-note{font-size:.875rem;line-height:1.35;color:#cbbde8;padding:0 12px 11px}
+.learned-note{margin:9px 0 7px;padding:8px 10px;border-radius:8px;background:var(--mint);color:var(--mint-ink)}
+.resume-card{margin:13px 0;display:flex;align-items:center;justify-content:space-between;gap:8px 15px;flex-wrap:wrap;background:#fdfbff;border:1px solid #d5c5f1;border-radius:12px;padding:11px 15px}
+.resume-card .eyebrow{font-size:.82rem}
+#first-reset-note:not(:empty),#projects-reset-note:not(:empty){margin:10px 0 0;color:#593372;font-weight:650}
+.editor-wrap textarea{scrollbar-color:#846da9 #211934}
+.pixel-board{touch-action:manipulation}.pixel-cell:focus-visible{box-shadow:0 0 0 1px white}
+@media(max-width:340px){.mast nav a{padding-inline:5px;font-size:.94rem}.pixel-board{margin-inline:8px;gap:2px}.pixel-controls{margin-inline:8px}.pixel-cell{min-height:24px}}

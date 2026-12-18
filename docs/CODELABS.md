@@ -1,0 +1,9 @@
+# FutureMinds CodeLabs release
+
+- Public entry: /codelabs. The existing FutureMinds live classes, lead forms and pricing pages are unchanged.
+- Five self-paced courses, 28 lessons. The course library supports search and age/experience filters. Learners can resume, save their work locally, copy a lesson link without sharing their work, and try custom inputs in practical scripts.
+- No login, checkout, learner account, embedded provider, analytics tag, or backend lesson submission is used. The route disallows browser network connections for the lab, does not ask for a child's identity, and stores only local completion/last lesson plus tab-scoped code drafts. Clearing browser storage or changing devices does not sync progress.
+- JavaScript lessons use a limited Acorn-parsed language subset in a dedicated worker. They do not execute arbitrary JavaScript as browser code. Unsupported syntax gets a teaching error. The host can stop and discard a running worker. HTML/CSS previews rebuild only the teaching elements and safe style values rather than insert the learner's markup directly into the live page.
+- Build with `npm ci && npm run build`. `npm test` runs the course and booking regressions. Package scripts generate the browser runtime and pinned Acorn copy; generated files are not checked in. The Acorn license is generated alongside the browser copy.
+- Health check after deployment: fetch the canonical route, sitemap, worker and its module assets. In a signed-out browser, run/complete First Lines, then try pixel art, a web preview and custom receipt inputs. Check that the existing home page, online-classes route, and booking validation still work. Do not submit a real lead as a smoke test.
+- Before adding profiles, cross-device tracking, analytics, or payments, do a separate child privacy, retention, authentication and checkout review. This release does not implement those capabilities or certify public security/compliance.

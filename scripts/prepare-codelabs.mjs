@@ -1,0 +1,14 @@
+import { createRequire } from "node:module";
+import { copyFile, readFile, writeFile } from "node:fs/promises";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+const require = createRequire(import.meta.url);
+const repo = fileURLToPath(new URL("..", import.meta.url));
+const assets = join(repo, "public", "codelabs-assets");
+const acorn = dirname(require.resolve("acorn/package.json"));
+await copyFile(join(acorn, "dist", "acorn.mjs"), join(assets, "acorn.mjs"));
+await copyFile(join(acorn, "LICENSE"), join(assets, "ACORN-LICENSE.txt"));
+const runtime = await readFile(join(repo, "src", "codelabs", "runtime.mjs"), "utf8");
+const browserRuntime = runtime.replace(/(from\s+)(["'])acorn\2/g, '$1"./acorn.mjs"');
+if (browserRuntime === runtime) throw new Error("The CodeLabs runtime must import Acorn explicitly.");
+await writeFile(join(assets, "runtime.mjs"), browserRuntime);

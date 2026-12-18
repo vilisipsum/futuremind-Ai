@@ -39,6 +39,9 @@ export function Navbar() {
             <Link href="/online-coding-classes-for-kids" className="hover:text-cyan-300 transition whitespace-nowrap">
               Online Classes
             </Link>
+            <a href="/codelabs" className="hover:text-cyan-300 transition whitespace-nowrap">
+              CodeLabs
+            </a>
             <Link href="/#curriculum" className="hover:text-cyan-300 transition">
               Curriculum
             </Link>
@@ -108,6 +111,13 @@ export function Navbar() {
             >
               Online Classes
             </Link>
+            <a
+              href="/codelabs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-sm font-semibold text-cyan-300 py-2 border-b border-white/5"
+            >
+              CodeLabs
+            </a>
             <Link
               href="/#curriculum"
               onClick={() => setMobileMenuOpen(false)}

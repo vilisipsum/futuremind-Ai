@@ -46,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     { url: baseUrl + ONLINE_CODING_PATH, lastModified: searchPageUpdate },
+    { url: baseUrl + "/codelabs", lastModified: new Date("2026-12-18T00:00:00.000Z") },
     ...localityEntries,
     {
       url: `${baseUrl}/child-safety`,

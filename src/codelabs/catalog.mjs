@@ -1,6 +1,6 @@
 import {course as original} from "./course-data.mjs";
 import {tracks as projects} from "./track-data.mjs";
-const omitSolution=({solution,...rest})=>rest;
+const omitSolution=(lesson)=>{const copy={...lesson};delete copy.solution;return copy;};
 const meta=({title,concept})=>({title,concept,locked:true});
 const metaProject=({title})=>({title,locked:true});
 export function buildCatalog(mode,member){

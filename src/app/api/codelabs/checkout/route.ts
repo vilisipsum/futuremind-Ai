@@ -7,7 +7,7 @@ export async function POST(req:Request){
  let location="/codelabs/upgrade";
  if(!member.user&&!member.unavailable)location="/codelabs/signup";
  else if(member.user&&!member.paid&&c.canPay&&!member.unavailable){
-  const result=await startCheckout(c,member.user,new URL(req.url).origin);
+  const result=await startCheckout(c,member.user);
   if(result.url)return checkoutLinkView(result.url,c.paymentMode==="test",member.cookies);
   location="/codelabs/upgrade?checkout="+(result.status===409?"pending":"failed");
  }

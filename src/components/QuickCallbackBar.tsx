@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { PhoneCall, CheckCircle2, Loader2 } from "lucide-react";
+import { PhoneCall, CheckCircle2, Loader2, MessageCircle, Users } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 import { BOOKING_FALLBACK, submitBooking, type BookingAttempt } from "@/lib/booking-client";
 
-export function QuickCallbackBar() {
+export function QuickCallbackBar({ defaultLocality = "" }: { defaultLocality?: string }) {
   const [phone, setPhone] = useState("");
-  const [locality, setLocality] = useState("Civil Lines");
+  const [locality, setLocality] = useState(defaultLocality);
+  const [submittedPhone, setSubmittedPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -16,6 +17,10 @@ export function QuickCallbackBar() {
   const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
+    if (!locality) {
+      setError("Please select your Agra area.");
+      return;
+    }
     const requestedLocality = locality;
     const cleaned = phone.replace(/[^0-9+]/g, "");
     if (cleaned.length < 10) {
@@ -34,9 +39,10 @@ export function QuickCallbackBar() {
         childAge: "8-17",
         locality: requestedLocality,
         timing: "Callback Requested",
-        selectedInterests: ["Local Agra Callback", "Dec Winter AI Bootcamp (₹4,999)"],
+        selectedInterests: ["Local Agra Callback"],
       }, attempt);
       setLocality(requestedLocality);
+      setSubmittedPhone(cleaned);
       setSubmitted(true);
       setPhone("");
     } catch {
@@ -47,12 +53,45 @@ export function QuickCallbackBar() {
   };
 
   if (submitted) {
+    const areaLabel = locality ? `${locality}, Agra` : "Agra";
+    const fastTrackHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+      `Hi FutureMinds AI, I just requested a callback for ${areaLabel} (Phone: ${submittedPhone}). Please share available demo slots.`
+    )}`;
+    const neighbourUrl = locality
+      ? `${SITE_CONFIG.siteUrl}/?locality=${encodeURIComponent(locality)}#book`
+      : `${SITE_CONFIG.siteUrl}/#book`;
+    const splitFeesHref = `https://wa.me/?text=${encodeURIComponent(
+      `Hi! We're looking at FutureMinds AI's 1-on-1 in-home Coding & AI classes in ${areaLabel}. If 1 neighbour or classmate joins at the same home, fees drop to ₹3,399/student/mo (Boutique Cohort) + ₹1,000 off! Want to split a free demo? ${neighbourUrl}`
+    )}`;
+
     return (
-      <div className="hero-animate mt-4 p-3.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 flex items-center gap-2.5 text-xs sm:text-sm text-emerald-200 max-w-lg">
-        <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-        <span>
-          Callback request received for <strong>{locality}, Agra</strong>. Our team will contact you.
-        </span>
+      <div className="hero-animate mt-4 p-3.5 sm:p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 space-y-3 text-xs sm:text-sm text-emerald-200 max-w-lg">
+        <div className="flex items-start gap-2.5">
+          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+          <span>
+            Callback request received for <strong>{areaLabel}</strong>. Our team will contact you shortly.
+          </span>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <a
+            href={fastTrackHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition"
+          >
+            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+            Fast-Track on WhatsApp Now
+          </a>
+          <a
+            href={splitFeesHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 hover:bg-amber-500/25 text-amber-200 font-semibold text-xs transition text-center"
+          >
+            <Users className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+            Split Fees with 1 Neighbour (₹3,399/mo Cohort)
+          </a>
+        </div>
       </div>
     );
   }
@@ -69,10 +108,12 @@ export function QuickCallbackBar() {
       <div className="flex flex-col sm:flex-row gap-2">
         <select
           aria-label="Select Agra Locality"
+          required
           value={locality}
           onChange={(e) => setLocality(e.target.value)}
           className="px-3 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-white text-xs focus:outline-none focus:border-cyan-400"
         >
+          <option value="">Select Agra area</option>
           {SITE_CONFIG.primaryLocalities.map((loc) => (
             <option key={loc} value={loc}>
               {loc}

@@ -18,9 +18,9 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppConcierge } from "@/components/WhatsAppConcierge";
 
 export const metadata: Metadata = {
-  title: "Guitar, Ukulele & Singing Classes in Agra with Nitin Nigam | Free Trial",
+  title: "Guitar, Ukulele & Singing Classes in Agra",
   description:
-    "Learn Acoustic Guitar, Ukulele & Singing in Agra with Nitin Nigam (@nitinnigam_official). Genuine, approachable 1-on-1 & small-group classes for kids & teens. Free demo or ₹999 starter pack.",
+    "Learn Acoustic Guitar, Ukulele & Singing in Agra with Nitin Nigam. Free home demo with a trial instrument or ₹999 3-class starter pack.",
   keywords: [
     "guitar classes in Agra",
     "ukulele teacher Agra",
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     canonical: "https://www.futuremindsai.online/music-guitar-classes-agra",
   },
   openGraph: {
-    title: "Guitar, Ukulele & Singing Classes in Agra | Nitin Nigam — FutureMinds AI",
+    title: "Guitar, Ukulele & Singing Classes in Agra | FutureMinds AI",
     description:
-      "Friendly 1-on-1 Guitar, Ukulele & Vocal mentorship in Agra with Nitin Nigam. Book a free discovery session or ₹999 3-class starter pack.",
+      "Friendly 1-on-1 Guitar, Ukulele & Singing mentorship in Agra with Nitin Nigam. Free home demo with trial instrument or ₹999 starter pack.",
     url: "https://www.futuremindsai.online/music-guitar-classes-agra",
     siteName: SITE_CONFIG.name,
     locale: "en_IN",
@@ -48,6 +48,24 @@ export default function MusicGuitarClassesAgraPage() {
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     "Hello Nitin Nigam / FutureMinds AI! I want to book a Guitar, Ukulele, or Singing trial class in Agra."
   )}`;
+
+  const faqs = [
+    {
+      question: "Who teaches the Guitar, Ukulele and Singing classes in Agra?",
+      answer:
+        "Classes are taught by Nitin Nigam (@nitinnigam_official), a dedicated music mentor in Agra focusing on practical songs, chords, rhythm, and vocal confidence.",
+    },
+    {
+      question: "Can beginners or young kids start Ukulele or Guitar with zero experience?",
+      answer:
+        "Yes. Kids aged 6-14 often love starting with the Ukulele because of its soft nylon strings and fast song progress, while ages 8-17 can start directly on Acoustic Guitar or Singing. Nitin Nigam brings a demo guitar or ukulele to your home trial so your child can test sizing and comfort before you buy an instrument.",
+    },
+    {
+      question: "How can we try a class before joining full time?",
+      answer:
+        "Parents and students in Agra can book a free discovery session or try the ₹999 3-Class Starter Pack before choosing a custom monthly 1-on-1 or small-group schedule (cohorts start at ₹3,399/month).",
+    },
+  ];
 
   const jsonLd = [
     {
@@ -74,6 +92,38 @@ export default function MusicGuitarClassesAgraPage() {
         url: SITE_CONFIG.siteUrl,
         telephone: SITE_CONFIG.displayPhone.replace(/\s+/g, ""),
       },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "3-Class Guitar, Ukulele & Singing Starter Pack",
+          price: "999",
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: "https://www.futuremindsai.online/music-guitar-classes-agra",
+        },
+        {
+          "@type": "Offer",
+          name: "Custom Monthly In-Home Music Mentorship (Cohort / 1-on-1)",
+          price: "3399",
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: "https://www.futuremindsai.online/music-guitar-classes-agra",
+        },
+      ],
+      hasCourseInstance: {
+        "@type": "CourseInstance",
+        courseMode: "onsite",
+        location: {
+          "@type": "Place",
+          name: "Student Residence & Neighborhood Cohorts, Agra, Uttar Pradesh, India",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Agra",
+            addressRegion: "UP",
+            addressCountry: "IN",
+          },
+        },
+      },
     },
     {
       "@context": "https://schema.org",
@@ -91,32 +141,14 @@ export default function MusicGuitarClassesAgraPage() {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Who teaches the Guitar, Ukulele and Singing classes in Agra?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Classes are taught by Nitin Nigam (@nitinnigam_official), a dedicated music mentor in Agra focusing on practical songs, chords, rhythm, and vocal confidence.",
-          },
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
         },
-        {
-          "@type": "Question",
-          name: "Can beginners or young kids start Ukulele or Guitar with zero experience?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Kids aged 6-14 often love starting with the Ukulele because of its soft nylon strings and fast song progress, while ages 8-17 can start directly on Acoustic Guitar or Singing.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How can we try a class before joining full time?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Parents and students in Agra can book a free discovery session or try the ₹999 3-Class Starter Pack before choosing a regular monthly schedule.",
-          },
-        },
-      ],
+      })),
     },
   ];
 
@@ -143,8 +175,9 @@ export default function MusicGuitarClassesAgraPage() {
           <strong className="text-amber-300">Quick Summary for Agra Students &amp; Parents:</strong>{" "}
           Looking for a genuine, approachable music teacher in Agra? Alongside our flagship AI &amp; Coding programs,{" "}
           <strong>Nitin Nigam (@nitinnigam_official)</strong> mentors kids, teens, and beginners in{" "}
-          <strong>Acoustic Guitar, Ukulele, and Singing</strong>. Start with a free discovery session or our{" "}
-          <strong>₹999 3-Class Starter Pack</strong> across Civil Lines, Dayalbagh, Tajganj, Kamla Nagar, and Greater Agra.
+          <strong>Acoustic Guitar, Ukulele, and Singing</strong>.{" "}
+          <strong>Mentor brings a demo guitar or ukulele for home trials</strong>—so you don&apos;t need to buy an instrument first. Start with a free discovery session, our{" "}
+          <strong>₹999 3-Class Starter Pack</strong>, or a custom monthly plan across Civil Lines, Dayalbagh, Tajganj, Kamla Nagar, and Greater Agra.
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3.5">
@@ -216,6 +249,52 @@ export default function MusicGuitarClassesAgraPage() {
             <div className="text-xs text-emerald-300 flex items-center gap-1.5 pt-1">
               <CheckCircle2 className="h-3.5 w-3.5" /> Ages 7-17 · Mic Confidence
             </div>
+          </div>
+        </div>
+
+        {/* Home Trial Instrument & Transparent Pricing */}
+        <div className="mt-12 p-6 rounded-2xl border border-amber-500/25 bg-white/[0.03] space-y-4">
+          <h2 className="text-xl font-bold text-white">
+            Home Trial Instrument &amp; Transparent Pricing
+          </h2>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Unsure whether your child will prefer Guitar or Ukulele? For in-home discovery trials in Agra,{" "}
+            <strong className="text-amber-300">Nitin Nigam brings a sanitized demo guitar and ukulele</strong> so your child can test fret size and string comfort before you invest in an instrument.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div className="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-300">Step 1 · Trial</div>
+              <div className="text-lg font-bold text-white mt-1">Free Discovery</div>
+              <p className="text-xs text-slate-400 mt-1">30–45 min home or online voice/instrument check with demo gear.</p>
+            </div>
+            <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-amber-300">Step 2 · Starter Pack</div>
+              <div className="text-lg font-bold text-white mt-1">₹999 (3 Classes)</div>
+              <p className="text-xs text-slate-400 mt-1">Learn first chords, strumming, or vocal scales before monthly commitment.</p>
+            </div>
+            <div className="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Step 3 · Monthly Plan</div>
+              <div className="text-lg font-bold text-white mt-1">From ₹3,399/mo</div>
+              <p className="text-xs text-slate-400 mt-1">Custom monthly 1-on-1 or sibling/friend cohort schedules in Agra.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Visible FAQ Section matching FAQPage JSON-LD */}
+        <div className="mt-14 pt-10 border-t border-white/10 space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-white">
+            Frequently Asked Questions
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {faqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-2"
+              >
+                <h3 className="text-sm font-bold text-amber-300">{faq.question}</h3>
+                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
 

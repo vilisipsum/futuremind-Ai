@@ -54,6 +54,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <a href="/codelabs" className="text-cyan-300 hover:text-cyan-200 font-medium transition">
+                  Free Browser Coding Labs
+                </a>
+              </li>
+              <li>
                 <Link href="/best-coding-classes-agra" className="text-cyan-300 hover:text-cyan-200 font-medium transition">
                   Best Coding Classes in Agra (Guide)
                 </Link>

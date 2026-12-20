@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     {
-      url: `${baseUrl}/`,
+      url: baseUrl,
       lastModified: searchPageUpdate,
       changeFrequency: "weekly",
       priority: 1.0,
@@ -45,8 +45,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    { url: baseUrl + ONLINE_CODING_PATH, lastModified: searchPageUpdate },
-    { url: baseUrl + "/codelabs", lastModified: new Date("2026-12-18T00:00:00.000Z") },
+    {
+      url: baseUrl + ONLINE_CODING_PATH,
+      lastModified: searchPageUpdate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: baseUrl + "/codelabs",
+      lastModified: new Date("2026-12-18T00:00:00.000Z"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
     ...localityEntries,
     {
       url: `${baseUrl}/child-safety`,

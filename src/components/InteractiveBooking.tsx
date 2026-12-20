@@ -36,7 +36,15 @@ const interests = [
 ];
 
 type Mode = "home" | "online";
-const onlineTopics = ["AI & Machine Learning", "Python & Coding", "3D Game Development", "Websites & Portfolios", "Safe Digital Skills"];
+const onlineTopics = [
+  "AI & Machine Learning",
+  "Python & Coding",
+  "CBSE/ICSE Python & AI Tuition",
+  "₹999 3-Class Home Starter Pack",
+  "3D Game Development",
+  "Websites & Portfolios",
+  "Safe Digital Skills",
+];
 const flexible = "Flexible / Contact to Coordinate";
 const homeTime = "Weekend Morning (10 AM - 1 PM)";
 
@@ -74,10 +82,9 @@ export function InteractiveBooking({ defaultMode = "home" }: { defaultMode?: Mod
       const value = params.get(key);
       if (value && /^[A-Za-z0-9_-]{1,60}$/.test(value)) attribution.current[key] = value;
     }
-    if (defaultMode === "online") return;
     const locParam = params.get("locality");
     const planParam = params.get("plan");
-    if (locParam && localities.includes(locParam)) {
+    if (defaultMode !== "online" && locParam && localities.includes(locParam)) {
       setFormData((prev) => ({ ...prev, locality: locParam }));
     }
     if (planParam === "winter") {

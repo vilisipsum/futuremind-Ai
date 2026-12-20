@@ -94,7 +94,7 @@ export default function ChildSafetyPage() {
                   <Icon className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white mb-2">{p.title}</h3>
+                  <h2 className="text-xl font-bold text-white mb-2">{p.title}</h2>
                   <p className="text-slate-300 text-sm sm:text-base leading-relaxed">{p.desc}</p>
                 </div>
               </div>
@@ -104,10 +104,10 @@ export default function ChildSafetyPage() {
 
         {/* Parents Welcome Notice */}
         <div className="mt-12 p-8 rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-indigo-950/40 to-cyan-950/40">
-          <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
             <CheckCircle2 className="h-5 w-5 text-emerald-400" />
             Open-Door Policy for Parents
-          </h3>
+          </h2>
           <p className="text-slate-300 text-sm leading-relaxed">
             Parents in {SITE_CONFIG.city} are warmly welcomed and encouraged to observe any portion of our in-home sessions. Our mentors provide an open debrief after every class detailing exactly what concepts were explored and answered.
           </p>

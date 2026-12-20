@@ -23,15 +23,17 @@ export function HeroSection() {
 
   useGSAP(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // Keep opacity: 1 at all times so LCP (H1, hero-kids.jpg, HeroConsole) paints immediately
       gsap.fromTo(
         ".hero-animate",
-        { opacity: 0, y: 25 },
+        { y: 14 },
         {
-          opacity: 1,
           y: 0,
-          stagger: 0.1,
-          duration: 0.7,
+          stagger: 0.06,
+          duration: 0.5,
           ease: "power2.out",
+          clearProps: "transform",
         }
       );
     },
@@ -46,8 +48,8 @@ export function HeroSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Announcement Banner */}
         <div className="hero-animate text-center mb-5 sm:mb-8">
-          <a
-            href="#book"
+          <Link
+            href="/winter-bootcamp"
             className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-[11px] sm:text-xs font-semibold hover:bg-amber-500/20 transition cursor-pointer text-center"
           >
             <Flame className="h-3.5 w-3.5 text-amber-400 animate-bounce shrink-0" />
@@ -55,7 +57,7 @@ export function HeroSection() {
               Dec 2026 Winter AI Bootcamp &amp; 1-on-1 Slots Open in Agra!
             </span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-          </a>
+          </Link>
         </div>
 
         {/* Hero Main Grid */}
@@ -90,6 +92,23 @@ export function HeroSection() {
               >
                 Explore live online classes
               </Link>
+            </div>
+
+            {/* Quick Starter & Browser CodeLabs Links */}
+            <div className="hero-animate flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300">
+              <Link
+                href="/?plan=starter#book"
+                className="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold underline underline-offset-4 transition"
+              >
+                ₹999 3-Class Trial <ArrowRight className="h-3 w-3" />
+              </Link>
+              <span className="text-slate-600" aria-hidden="true">·</span>
+              <a
+                href="/codelabs"
+                className="inline-flex items-center gap-1.5 text-cyan-300 hover:text-cyan-200 font-medium underline underline-offset-4 transition"
+              >
+                Try Free Browser CodeLabs <ArrowRight className="h-3 w-3" />
+              </a>
             </div>
 
             {/* Quick Badges Row */}

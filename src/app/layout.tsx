@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.futuremindsai.online"),
   title: {
-    default: "Coding & AI Classes for Kids in Agra & Online | FutureMinds AI",
+    default: "AI & Coding Classes in Agra & Online | FutureMinds AI",
     template: "%s | FutureMinds AI",
   },
   description:
@@ -91,17 +91,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb"
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-[#04060d] text-slate-50">
         <WebMcpRegistration />
         {children}
         <Analytics />
         <SpeedInsights />
+        <Script id="chatzy-widget-styles" strategy="afterInteractive">
+          {`(function(){var h="https://chatzy-kb-store.s3.amazonaws.com/icons/5ab07987-b5db-477c-82ff-1287e0883acb";if(!document.querySelector('link[href="'+h+'"]')){var l=document.createElement("link");l.rel="stylesheet";l.href=h;document.head.appendChild(l);}})();`}
+        </Script>
         <Script
           src="https://chatzy-kb-store.s3.amazonaws.com/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c"
           id="e9687285-2e74-4f23-8560-25aa36ae7daa"

@@ -31,6 +31,7 @@
 - [Sikandra, Agra](https://www.futuremindsai.online/agra/sikandra)
 
 ## Key Pages
+- [Free Browser Coding Labs](https://www.futuremindsai.online/codelabs) — 28 free interactive browser coding lessons across 5 courses (JavaScript First Lines, Pixel Art Studio, Mini Game Lab, Build a Web Page, and Automate Everyday Tasks)
 - [Live Online Coding & AI Classes for Kids](https://www.futuremindsai.online/online-coding-classes-for-kids)
 - [Home & Free Discovery Class Booking](https://www.futuremindsai.online/)
 - [Best Coding & AI Classes in Agra (2026 Comparison Guide)](https://www.futuremindsai.online/best-coding-classes-agra)

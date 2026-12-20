@@ -27,7 +27,7 @@ export function getInHomeCodingSchema(locality?: string) {
       ? "In-home AI and coding classes in " + localityName + ", Agra"
       : "In-home AI and coding classes in Agra",
     provider: { "@id": ORGANIZATION_ID },
-    url: SITE_CONFIG.siteUrl + path,
+    url: locality ? `${SITE_CONFIG.siteUrl}/agra/${locality}` : SITE_CONFIG.siteUrl,
     areaServed: (localityName ? [localityName] : SITE_CONFIG.primaryLocalities).map((name) => ({
       "@type": "Place",
       name: name + ", Agra, Uttar Pradesh",
@@ -102,12 +102,36 @@ export function getCourseSchemas() {
       educationalRole: "student",
       audienceType: course.audience,
     },
+    offers: [
+      {
+        "@type": "Offer",
+        name: "3-Class In-Home Starter Pack",
+        price: "999",
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_CONFIG.siteUrl}/?plan=starter#book`,
+      },
+      {
+        "@type": "Offer",
+        name: "VIP In-Home 1-to-1 Mentorship (Quarterly Monthly Rate)",
+        price: "5949",
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_CONFIG.siteUrl}/#pricing`,
+      },
+    ],
     hasCourseInstance: {
       "@type": "CourseInstance",
-      courseMode: "In-Person Private In-Home Mentorship",
+      courseMode: "onsite",
       location: {
         "@type": "Place",
         name: `Student Residence (${SITE_CONFIG.city}, Uttar Pradesh, India)`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: SITE_CONFIG.city,
+          addressRegion: "UP",
+          addressCountry: "IN",
+        },
       },
     },
   }));

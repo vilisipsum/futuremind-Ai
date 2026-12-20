@@ -15,9 +15,9 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppConcierge } from "@/components/WhatsAppConcierge";
 
 export const metadata: Metadata = {
-  title: "December 2026 Winter AI & Python Bootcamp in Agra (Ages 8–17)",
+  title: "Winter AI & Python Bootcamp Agra 2026",
   description:
-    "2-Week December Winter AI & Coding Bootcamp in Agra (₹4,999/student). Small batches in Civil Lines, Dayalbagh & Tajganj. Students build & deploy a live AI project before Jan 1.",
+    "2-Week Dec 2026 Winter AI & Python Bootcamp in Agra (₹4,999). Small batches in Civil Lines, Dayalbagh & Tajganj. Build & deploy a live AI project.",
   keywords: [
     "winter coding camp Agra 2026",
     "AI winter bootcamp Agra",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     canonical: "https://www.futuremindsai.online/winter-bootcamp",
   },
   openGraph: {
-    title: "December 2026 Winter AI & Python Bootcamp in Agra | FutureMinds AI",
+    title: "Winter AI & Python Bootcamp Agra 2026 | FutureMinds AI",
     description:
       "2-Week Winter AI & Python Bootcamp for Agra students aged 8–17 (₹4,999). Build a live AI project this December.",
     url: "https://www.futuremindsai.online/winter-bootcamp",
@@ -59,10 +59,25 @@ export default function WinterBootcampPage() {
     },
     offers: {
       "@type": "Offer",
+      name: "2-Week Winter AI & Python Bootcamp",
       price: "4999",
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
       url: "https://www.futuremindsai.online/winter-bootcamp",
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "onsite",
+      location: {
+        "@type": "Place",
+        name: "Agra Neighborhood Cohorts (Civil Lines, Dayalbagh, Tajganj)",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Agra",
+          addressRegion: "UP",
+          addressCountry: "IN",
+        },
+      },
     },
   };
 

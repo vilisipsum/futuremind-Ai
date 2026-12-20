@@ -39,4 +39,3 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://www.futuremindsai.online/sitemap.xml
-Host: https://www.futuremindsai.online

@@ -83,7 +83,6 @@ const MUSIC_TRACKS: MusicTrack[] = [
 
 export function MusicMentorSection() {
   const [activeId, setActiveId] = useState<string>("guitar");
-  const [imgFailed, setImgFailed] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   const activeTrack = MUSIC_TRACKS.find((t) => t.id === activeId) || MUSIC_TRACKS[0];
@@ -127,29 +126,26 @@ export function MusicMentorSection() {
           {/* Left: Genuine Mentor Profile Card */}
           <div className="lg:col-span-5 rounded-3xl border border-amber-500/20 bg-gradient-to-b from-slate-900/90 to-slate-950/95 p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              {/* Portrait slot with intentional acoustic-studio fallback */}
+              {/* Clean acoustic monogram card until a real mentor photo is provided */}
               <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-br from-amber-950/70 via-slate-900 to-indigo-950/80 mb-6 flex items-center justify-center">
-                {!imgFailed && (
-                  // Plain <img> with onError fallback per local-business-web-design spec
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src="/nitin-nigam.jpg"
-                    alt="Nitin Nigam - Guitar, Ukulele and Singing Mentor in Agra"
-                    className="h-full w-full object-cover"
-                    onError={() => setImgFailed(true)}
-                  />
-                )}
-                {imgFailed && (
-                  <div className="text-center px-6 space-y-2">
-                    <div className="mx-auto h-16 w-16 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-extrabold text-2xl">
-                      NN
-                    </div>
-                    <div className="text-sm font-bold text-white">Nitin Nigam</div>
-                    <div className="text-xs text-amber-300/90">
-                      Guitar · Ukulele · Vocal Mentor
-                    </div>
+                <div className="text-center px-6 space-y-2.5">
+                  <div className="mx-auto h-16 w-16 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-extrabold text-2xl">
+                    NN
                   </div>
-                )}
+                  <div className="text-sm font-bold text-white">Nitin Nigam</div>
+                  <div className="text-xs text-amber-300/90">
+                    Guitar · Ukulele · Vocal Mentor
+                  </div>
+                  <a
+                    href="https://www.instagram.com/nitinnigam_official/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 hover:bg-pink-500/20 text-[11px] font-semibold transition"
+                  >
+                    <Instagram className="h-3 w-3" />
+                    @nitinnigam_official
+                  </a>
+                </div>
               </div>
 
               <div className="flex items-center justify-between gap-2 mb-2">

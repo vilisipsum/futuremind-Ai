@@ -116,7 +116,7 @@ export function HeroConsole() {
         <div className="grid md:grid-cols-12 gap-0 min-h-[300px] sm:min-h-[320px] bg-slate-950/90 text-left font-mono">
           {/* Left Code Editor */}
           <div className="md:col-span-7 p-3.5 sm:p-5 border-b md:border-b-0 md:border-r border-white/5 text-[11px] sm:text-xs text-slate-300 leading-relaxed overflow-x-auto">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               {activeTab === "agent" && (
                 <motion.div
                   key="agent-code"
